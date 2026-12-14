@@ -188,6 +188,22 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 
 **Outcome:** A decided display typeface and an interim logo. The final logo and the voice come next.
 
+### 2026-12-14 · Slice 1 wireframe updated to the agreed layout
+
+**Phase:** Design
+
+- Looked at the next match screen as it grows over slices 1 to 4 and found it was collecting too many cards. Compared layouts and agreed on one: the match title is a plain header, "What changed", My status and My duties are cards, and the squad and team duties are plain sections.
+- Considered a popup for changes and did not choose it.
+- Updated the slice 1 wireframe to match: the match details are now a header instead of a boxed card.
+- Grouped the debug menu into player, match, environment and preset changes. Each slice's wireframe shows the complete menu as of that slice and marks what is new, so the growth is visible.
+- Added a legend that separates wireframe annotations from the app's own UI, so notes don't end up in the final design.
+
+**Tools:** Claude (Claude projects), Claude Design
+
+**Evidence:** [slice 1 wireframe](Design/Wireframes/slice-01-next-match.png) · [slices](SLICES.md)
+
+**Outcome:** One agreed layout for the next match screen that later slices can build on.
+
 <!--
 Template for new entries. Copy it below the last entry.
 

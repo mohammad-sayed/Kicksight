@@ -82,4 +82,5 @@ From the slice 1 review, 2026-12-08:
 
 - **Slice 6:** indoor five-a-side sessions in the winter break are team events, not matches, since the coach doesn't pick a squad for them. They're worth showing because they help physical preparation before the season restarts. Slice 6 also adds past matches and events, where details stay visible but actions are disabled.
 - **Slice 7:** availability ("Can you play?") is the first action on the next match screen. It fits the time before the squad is announced, and it is disabled once the match is over.
+- **Next match screen layout (agreed 2026-12-14):** the match title is a plain header, not a card; then "What changed" (when there is something), My status and My duties as cards; the squad and team duties are plain sections. Duties show as chips. A popup for changes was considered and not chosen.
 - **The next match screen grows with each slice:** formation (2), what changed (3), responsibilities (4), availability (7).
