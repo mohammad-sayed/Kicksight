@@ -220,6 +220,22 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 
 **Outcome:** A reviewed slice 2 outline and its wireframe.
 
+### 2026-12-14 · Slice 3 reviewed and wireframed
+
+**Phase:** Design
+
+- Reviewed the outline of slice 3 (what changed for me) and drew its wireframe.
+- Put a "What changed" card under the match title, listing changes that affect the player first, then the match, then the squad and formation.
+- Only "Got it" clears the changes while the match is still ahead. Opening the screen doesn't, so a quick look can't hide a change.
+- Added "Changed" markers where each change is: the match detail, the status card, and the player on the pitch or bench.
+- Settled old notifications: they always open the current decision, never the old one. If the match is over, the next match opens with a short note, until slice 6 adds past matches.
+
+**Tools:** Claude (Claude projects), Claude Design
+
+**Evidence:** [slice 3 wireframe](Design/Wireframes/slice-03-what-changed.png) · [slices](SLICES.md)
+
+**Outcome:** A reviewed slice 3 outline and its wireframe, covering late changes and old notifications.
+
 <!--
 Template for new entries. Copy it below the last entry.
 

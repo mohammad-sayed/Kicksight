@@ -66,10 +66,17 @@ Outline reviewed and wireframed on 2026-12-14.
 
 ### 3. What changed for me
 
+Outline reviewed and wireframed on 2026-12-14.
+
 - **Included:**
-  - what is different since the player last looked, with changes that affect them first
-  - compared with the version saved on the device (the offline cache itself arrives in slice 1)
-  - an old notification opens the current decision
+  - what is different since the player last looked, compared with the version saved on the device (the offline cache itself arrives in slice 1)
+  - a "What changed" card on the next match screen, under the match title and above My status, in this order: for you, then the match (date, kickoff, venue), then the squad and formation; "Nothing changed for you" when only others are affected
+  - "Changed" markers where each change is: the player on the pitch or bench, the status card, the match detail (with the old value struck through)
+  - what counts as a change: the player's own status and position, the formation, players added to or removed from the squad, other players' positions, kickoff time, date and venue, and the squad being announced ("Squad announced" card)
+  - opening the screen doesn't clear the changes; "Got it" does, and the saved version becomes the new baseline; changes also clear when the match ends
+  - no card on first launch or after the cache is cleared (nothing to compare with), and none offline (the app can't know what's new)
+  - an old notification opens the current decision, never the old one; if its match is over, the next match opens with a short note
+  - debug menu: preset changes (kickoff moved, my position changed, player added, squad announced) and "Mark all as seen"
 - **Not included:** a full change history
 
 ### 4. My responsibilities
@@ -91,7 +98,7 @@ Outline reviewed and wireframed on 2026-12-14.
 
 From the slice 1 review, 2026-12-08:
 
-- **Slice 6:** indoor five-a-side sessions in the winter break are team events, not matches, since the coach doesn't pick a squad for them. They're worth showing because they help physical preparation before the season restarts. Slice 6 also adds past matches and events, where details stay visible but actions are disabled.
+- **Slice 6:** indoor five-a-side sessions in the winter break are team events, not matches, since the coach doesn't pick a squad for them. They're worth showing because they help physical preparation before the season restarts. Slice 6 also adds past matches and events, where details stay visible but actions are disabled. A notification about a match that is already over then opens that past match, with a link to the next match or event; until then (slices 3 to 5) it opens the next match with a short note.
 - **Slice 7:** availability ("Can you play?") is the first action on the next match screen. It fits the time before the squad is announced, and it is disabled once the match is over.
 - **Next match screen layout (agreed 2026-12-14):** the match title is a plain header, not a card; then "What changed" (when there is something), My status and My duties as cards; the squad and team duties are plain sections. Duties show as chips. A popup for changes was considered and not chosen.
 - **The next match screen grows with each slice:** formation (2), what changed (3), responsibilities (4), availability (7).
