@@ -236,6 +236,22 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 
 **Outcome:** A reviewed slice 3 outline and its wireframe, covering late changes and old notifications.
 
+### 2026-12-14 · Slice 4 reviewed and wireframed
+
+**Phase:** Design
+
+- Reviewed the outline of slice 4 (my responsibilities) and drew its wireframe. On screen these are called duties: captain, penalties, corners and free kicks for one match, plus any the coach adds.
+- Added a "My duties" card that shows the player's duties as chips, only when there is a duty or a note from the coach.
+- Added a "Team duties" list under the squad, visible to everyone, so each player knows who does what. The coach's note stays private to the player.
+- Marked the captain with a "C" on the profile picture wherever the player appears. Set-piece takers are listed only in Team duties, to keep the pitch readable.
+- Postponed the match shirt number override.
+
+**Tools:** Claude (Claude projects), Claude Design
+
+**Evidence:** [slice 4 wireframe](Design/Wireframes/slice-04-my-duties.png) · [slices](SLICES.md)
+
+**Outcome:** Reviewed outlines and wireframes for all of slices 1 to 4.
+
 <!--
 Template for new entries. Copy it below the last entry.
 

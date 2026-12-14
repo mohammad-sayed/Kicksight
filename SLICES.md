@@ -12,7 +12,7 @@ Importance is a judgement based on the [problem definition](.specify/assessments
 | 2 | Formation and my position | Players learn the formation only on matchday | High |
 | – | **Coach checkpoint** | | |
 | 3 | What changed for me | Players piece late changes together from chat | High; the main gap found in existing apps |
-| 4 | My responsibilities: captain, set pieces, personal note, match shirt number | Players don't know their duties, and substitutes don't know when to be ready | Medium to high |
+| 4 | My responsibilities: captain, set pieces, personal note | Players don't know their duties, and substitutes don't know when to be ready | Medium to high |
 | – | **Kotlin backend, connected to Android** | | |
 | 5 | Sign-in and my profile | The app needs to know who each player is | Required for real use |
 | 6 | Match and training events | Needed to replace SpielerPlus | Lower; SpielerPlus already does this |
@@ -81,15 +81,24 @@ Outline reviewed and wireframed on 2026-12-14.
 
 ### 4. My responsibilities
 
-- **Included:** captain, set-piece takers, the coach's note to the player, match shirt number
-- **Not included:** replying to the coach, chat
+Outline reviewed and wireframed on 2026-12-14. On screen these are called duties: jobs the coach gives a player for one match, on top of the position.
+
+- **Included:**
+  - a "My duties" card under My status, shown only when the player has a duty or a note from the coach
+  - a "Team duties" list under the squad, visible to every player, with the player's own rows highlighted, so everyone knows who does what
+  - default duties: captain, penalties, corners (left and right) and free kicks; the coach can add other duties when needed (for example marking a player), shown with an "Added by coach" tag
+  - the captain's "C" on the profile picture wherever the player appears: pitch, list, full screen and Team duties; set-piece takers appear only in Team duties, to keep the pitch readable
+  - the coach's note to the player: private, plain text, also used to tell a substitute when to be ready; revisit if chat between coach and player is added
+  - changes to the player's own duties or a new note appear in slice 3's "What changed" card, one line each; changes to other players' duties are not listed, to keep it clear
+  - debug menu: switches for captain, set pieces, the note and a coach-added duty, plus preset changes
+- **Not included:** replying to the coach, chat, vice-captain, the match shirt number override (postponed)
 
 ## Decisions that affect several slices
 
 - **No coach features in the Android app.** The coach publishes from the website in slice 8. Until then, mock data includes preset changes, such as a new formation or a starter moving to the bench. A debug-only menu can trigger them for demos and tests.
 - **Basic players come first; the profile comes later.** Slice 1 uses mock players with a name, usual position and optional usual shirt number, and treats one of them as signed in. The debug menu can switch between a starter, a substitute and a player who isn't selected.
 - **The profile holds what stays the same; the match holds what can change.** Selection, position played, captain and set pieces belong to a match.
-- **A match can override the usual shirt number.** The pilot team's numbers are fixed, but other teams assign them for each match. Slice 2 shows the usual number; slice 4 adds the override.
+- **A match can override the usual shirt number.** The pilot team's numbers are fixed, but other teams assign them for each match. Slice 2 shows the usual number; the override, planned for slice 4, is postponed.
 - **Players are added to the backend by the developer** until slice 8 lets the coach manage the list.
 - **Two different times.** "Updated" is when the coach last published a decision and is always shown. "Last checked" is when the app last reached the server and is shown only when offline. The app never claims to be "up to date", because without live updates it can't know.
 - **Publishing early has a cost.** Training is usually on Wednesdays and Fridays. Players who learn before training that they're not selected may skip it, so when to publish stays the coach's decision. Ask about it at the coach checkpoint.
