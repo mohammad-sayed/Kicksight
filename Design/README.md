@@ -1,6 +1,6 @@
 # Kicksight (Design)
 
-**Status:** Slice 1 wireframed; colours decided, rest of the brand in progress
+**Status:** Slices 1–4 wireframed; colours decided, rest of the brand in progress
 
 | Folder | Holds |
 |---|---|
@@ -14,6 +14,9 @@ Designs are drawn in Claude Design and exported here as PNG (to view) and HTML (
 ## Wireframes
 
 - Slice 1, next match and whether I'm selected: [PNG](Wireframes/slice-01-next-match.png) · [HTML](Wireframes/slice-01-next-match.html)
+- Slice 2, formation and my position: [PNG](Wireframes/slice-02-formation.png) · [HTML](Wireframes/slice-02-formation.html)
+- Slice 3, what changed for me: [PNG](Wireframes/slice-03-what-changed.png) · [HTML](Wireframes/slice-03-what-changed.html)
+- Slice 4, my duties: [PNG](Wireframes/slice-04-my-duties.png) · [HTML](Wireframes/slice-04-my-duties.html)
 
 ## Brand
 
