@@ -49,8 +49,19 @@ One screen showing only the next match, not a calendar or a list of matches. Out
 
 ### 2. Formation and my position
 
-- **Included:** the pitch with all eleven players, the player's own position highlighted, and the bench
-- **Idea from the slice 1 review:** a toggle between the formation and slice 1's list; the bench and the player's highlight appear in both views
+Outline reviewed and wireframed on 2026-12-14.
+
+- **Included:**
+  - a Formation | List switch in the squad section; Formation is the default and the app remembers the player's last choice
+  - the pitch with the starting players, attacking upwards, and the formation name shown large above it (for example 4-2-3-1); the layout comes from the formation data, not a fixed eleven
+  - a profile picture for every player, with a placeholder when there is none; on the pitch each player shows the picture, then position and match number ("AM · 10"), then initial and last name
+  - List view: the starting players in the same rows as the bench (picture, number, name, position), goalkeeper first
+  - the bench under the pitch, with each player's usual position, since bench players have no match position
+  - the player's own position in the status card ("Attacking midfield (AM) · Shirt number 10") and the player highlighted on the pitch, in the list and on the bench
+  - tapping the pitch opens the formation full screen, which leaves room for more detail in later slices
+  - the squad and the formation are published together, so there is no "positions not announced yet" state
+  - the widest row the layout must fit is five players (for example the back five of 5-3-2)
+  - debug menu: choose the formation (4-2-3-1, 4-4-2, 3-5-2, 5-3-2) and apply a preset "new formation" change
 - **Not included:** editing the formation, tactics drawings
 
 ### 3. What changed for me

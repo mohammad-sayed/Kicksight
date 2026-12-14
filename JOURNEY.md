@@ -204,6 +204,22 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 
 **Outcome:** One agreed layout for the next match screen that later slices can build on.
 
+### 2026-12-14 · Slice 2 reviewed and wireframed
+
+**Phase:** Design
+
+- Reviewed the outline of slice 2 (formation and my position) and drew its wireframe.
+- Added a Formation | List switch to the squad section. Formation is the default, and the app remembers the player's last choice.
+- Gave every player a profile picture, on the pitch, in the list and on the bench, with a placeholder when there is none.
+- Tapping the pitch opens the formation full screen, which leaves room for more detail later.
+- The pitch is drawn from the formation data instead of a fixed eleven. The wireframe includes 5-3-2 to check the widest row the layout must fit, five players.
+
+**Tools:** Claude (Claude projects), Claude Design
+
+**Evidence:** [slice 2 wireframe](Design/Wireframes/slice-02-formation.png) · [slices](SLICES.md)
+
+**Outcome:** A reviewed slice 2 outline and its wireframe.
+
 <!--
 Template for new entries. Copy it below the last entry.
 
