@@ -271,6 +271,21 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 
 **Outcome:** Slices 1 to 4 have been revised after hands-on use on a phone, not only review on a canvas.
 
+### 2026-12-14 · Android design system started; duties without chips
+
+**Phase:** Design
+
+- Started the Android design system on a new Claude Design canvas: Material 3 Expressive tokens under their Compose names (colours in light and dark, type scale, shapes), with Kicksight values only where the brand needs them. Every board and component reads one shared token file, and each token lists the components that use it.
+- Decided: lime (primary) is a fill only; brand type styles are Bold and Black; capitals only on short labels; the Outlined button label is ink; the app icon mark is 48 dp wide, to meet Android's minimum inside the safe zone.
+- Formation | List became an M3 Expressive connected button group. The selected option is ink rather than lime, because lime is kept for real actions. surfaceContainer became a neutral grey instead of M3's lavender.
+- Static labels no longer look like chips. Pills that cannot be tapped were easy to confuse with M3's tappable chips. Duties are now icon rows in My status, "League · Home" is a muted line, "Added by coach" is a second line and "Only you" is a lock with text. Wireframes for Slices 1 to 4 and SLICES.md were updated to match.
+
+**Tools:** Claude (Claude projects), Claude Design, Compose Material 3 source (androidx), Android developer docs
+
+**Evidence:** [slice 4](Design/Wireframes/slice-04-my-duties.png) · [slices](SLICES.md)
+
+**Outcome:** The design system has its token base, the first components (button, icon, toggle group) and a clear rule for labels before the final layouts start.
+
 <!--
 Template for new entries. Copy it below the last entry.
 
