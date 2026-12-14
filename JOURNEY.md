@@ -15,7 +15,7 @@ Entries are in chronological order, newest at the bottom. Each one is written at
 | Claude Code project skills (custom) | Repeatable conventions written for this project and run by the agent: `commit-message-format` keeps every commit in a title, Reasoning, Resolution format; `journey-entry` (added 2026-12-01) drafts each entry of this log from the git history and the step's files. `logo-branding` (added 2026-12-09) takes a logo from brief to a tested, exported mark, wordmark, app icon and favicon, following Satori Graphics' logo design guides. The `speckit-*` skills come with Spec Kit | 2026-11-30 |
 | Git and GitHub | Version control, public portfolio repository (Apache-2.0) | 2026-11-30 |
 | Web search and page fetching (Claude Code) | Checking competing apps and platform rules during research, with every source cited | 2026-12-02 |
-| Claude Design | Low-fidelity wireframes and screen flows on a design canvas | 2026-12-08 |
+| Claude Design | Low-fidelity wireframes and screen flows on a design canvas; from 2026-12-14 also a clickable prototype tried on a phone | 2026-12-08 |
 | Pinterest | Mood-board research for colour, logo, type and the dressing-room feel (kept out of the repository for copyright) | 2026-12-09 |
 | [TMview](https://www.tmdn.org/tmview) and RDAP lookups | Trade mark search across EU, German and other registers, and domain availability checks, before choosing the app name | 2026-12-09 |
 | Stitch | Designing the app logo, from reference logos to the interim mark | 2026-12-09 |
@@ -251,6 +251,25 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 **Evidence:** [slice 4 wireframe](Design/Wireframes/slice-04-my-duties.png) · [slices](SLICES.md)
 
 **Outcome:** Reviewed outlines and wireframes for all of slices 1 to 4.
+
+### 2026-12-14 · Clickable prototype and first feedback round
+
+**Phase:** Design
+
+- Built a clickable, phone-sized prototype of slices 1 to 4 in Claude Design, in the same grey wireframe look, with a working debug menu to switch players and trigger the preset changes. Tried it on an Android phone.
+- Venue: became a link that opens directions in a maps app.
+- My status: the shirt number is now a shirt icon, and the position shows as a short tag with its full name ("AM Attacking midfielder"), the same tag as on the pitch and in the list. The "Starting eleven" heading was removed from the pitch.
+- Duties: the "My duties" card was removed. Duties now show as chips inside My status.
+- Substitutes: My status shows the planned position the same way a starter's is shown, then "Be ready from minute 60 · planned". It is set by the coach as a plan, not a promise.
+- Coach and notes: a "Coach" section with picture and name now sits above the squad, so it is clear who picked the team. The coach's words go in one "Notes for the team" section below Team duties, as message bubbles. A private note comes first, marked with a lock and "Only you". One place for the coach's words fits the brand value Together.
+- What changed: new or edited notes now appear in the card, a private note under "For you" and a team note under "Match".
+- Chat with the coach and private tactics are left for a later slice.
+
+**Tools:** Claude (Claude projects), Claude Design
+
+**Evidence:** [slice 1](Design/Wireframes/slice-01-next-match.png) · [slice 2](Design/Wireframes/slice-02-formation.png) · [slice 3](Design/Wireframes/slice-03-what-changed.png) · [slice 4](Design/Wireframes/slice-04-my-duties.png) · [slices](SLICES.md)
+
+**Outcome:** Slices 1 to 4 have been revised after hands-on use on a phone, not only review on a canvas.
 
 <!--
 Template for new entries. Copy it below the last entry.

@@ -33,6 +33,8 @@ One screen showing only the next match, not a calendar or a list of matches. Out
 
 - **Included:**
   - opponent, date, kickoff, venue, home or away, and the match type (league, cup or friendly); friendlies count as matches
+  - tapping the venue opens directions in a maps app (Google Maps on Android and the web; Apple Maps or Google Maps on iOS), so each venue needs an address or map pin (added 2026-12-14)
+  - the shirt number shown as a shirt icon with the number in the status card (added 2026-12-14)
   - the player's own status: starting eleven, bench, not selected, or squad not announced yet
   - the squad list, shown to every player, selected or not, so nobody feels cut off from the team: names and usual shirt numbers, grouped into starting eleven and bench, with the player's own row highlighted; no positions (slice 2)
   - when the coach last published the squad ("Updated …")
@@ -54,10 +56,11 @@ Outline reviewed and wireframed on 2026-12-14.
 - **Included:**
   - a Formation | List switch in the squad section; Formation is the default and the app remembers the player's last choice
   - the pitch with the starting players, attacking upwards, and the formation name shown large above it (for example 4-2-3-1); the layout comes from the formation data, not a fixed eleven
-  - a profile picture for every player, with a placeholder when there is none; on the pitch each player shows the picture, then position and match number ("AM · 10"), then initial and last name
+  - a profile picture for every player, with a placeholder when there is none; on the pitch each player shows the picture, then a position tag and match number ("AM" tag, 10), then initial and last name; the pitch has no "Starting eleven" heading (screen readers still get one), the List view keeps it
+  - a Coach section (title, picture and name) right above the Squad section, saying who picked the line-up (added 2026-12-14)
   - List view: the starting players in the same rows as the bench (picture, number, name, position), goalkeeper first
   - the bench under the pitch, with each player's usual position, since bench players have no match position
-  - the player's own position in the status card ("Attacking midfield (AM) · Shirt number 10") and the player highlighted on the pitch, in the list and on the bench
+  - the player's own position in the status card as the same position tag plus its full name ("AM" Attacking midfielder), next to the shirt icon, and the player highlighted on the pitch, in the list and on the bench
   - tapping the pitch opens the formation full screen, which leaves room for more detail in later slices
   - the squad and the formation are published together, so there is no "positions not announced yet" state
   - the widest row the layout must fit is five players (for example the back five of 5-3-2)
@@ -84,12 +87,14 @@ Outline reviewed and wireframed on 2026-12-14.
 Outline reviewed and wireframed on 2026-12-14. On screen these are called duties: jobs the coach gives a player for one match, on top of the position.
 
 - **Included:**
-  - a "My duties" card under My status, shown only when the player has a duty or a note from the coach
+  - the player's duties as chips inside the My status card (no separate card), shown only when the player has a duty (changed 2026-12-14 after trying the prototype)
   - a "Team duties" list under the squad, visible to every player, with the player's own rows highlighted, so everyone knows who does what
   - default duties: captain, penalties, corners (left and right) and free kicks; the coach can add other duties when needed (for example marking a player), shown with an "Added by coach" tag
   - the captain's "C" on the profile picture wherever the player appears: pitch, list, full screen and Team duties; set-piece takers appear only in Team duties, to keep the pitch readable
-  - the coach's note to the player: private, plain text, also used to tell a substitute when to be ready; revisit if chat between coach and player is added
-  - changes to the player's own duties or a new note appear in slice 3's "What changed" card, one line each; changes to other players' duties are not listed, to keep it clear
+  - for a substitute, My status shows the planned position the same way a starter's position is shown ("RW Right winger"), then "Be ready from minute 60 · planned" below it; set by the coach as a plan, not a promise (added 2026-12-14)
+  - the coach's note to the player: private, plain text; shown as a one-way message bubble with the coach's picture in "Notes for the team", first, marked private with a lock and "Only you"; it grows into coach–player chat later
+  - "Notes for the team": the coach's notes for everyone (for example meeting time), under Team duties, in the same bubble style; the section is hidden when there are no notes (added 2026-12-14; one place for the coach's words fits the brand value Together)
+  - changes to the player's own duties and new or edited notes appear in slice 3's "What changed" card, one line each: my duties and my private note under "For you", a team note under "Match"; the changed bubbles get the Changed marker; changes to other players' duties are not listed, to keep it clear
   - debug menu: switches for captain, set pieces, the note and a coach-added duty, plus preset changes
 - **Not included:** replying to the coach, chat, vice-captain, the match shirt number override (postponed)
 
@@ -109,5 +114,6 @@ From the slice 1 review, 2026-12-08:
 
 - **Slice 6:** indoor five-a-side sessions in the winter break are team events, not matches, since the coach doesn't pick a squad for them. They're worth showing because they help physical preparation before the season restarts. Slice 6 also adds past matches and events, where details stay visible but actions are disabled. A notification about a match that is already over then opens that past match, with a link to the next match or event; until then (slices 3 to 5) it opens the next match with a short note.
 - **Slice 7:** availability ("Can you play?") is the first action on the next match screen. It fits the time before the squad is announced, and it is disabled once the match is over.
-- **Next match screen layout (agreed 2026-12-14):** the match title is a plain header, not a card; then "What changed" (when there is something), My status and My duties as cards; the squad and team duties are plain sections. Duties show as chips. A popup for changes was considered and not chosen.
+- **Next match screen layout (agreed 2026-12-14, updated after the prototype):** the match title is a plain header, not a card, with the venue as a directions link; then "What changed" (when there is something); then the My status card (status, position tag, shirt icon, duty chips); then Coach, Squad, Team duties and Notes for the team (my private note first, with a lock) as plain sections with the same spacing before each title. The shirt icon sits level with the status title. A popup for changes was considered and not chosen.
+- **Coach contact and chat (later slice, not yet placed):** the coach's note grows into chat and private tactics between coach and player; contacting the coach belongs there.
 - **The next match screen grows with each slice:** formation (2), what changed (3), responsibilities (4), availability (7).
