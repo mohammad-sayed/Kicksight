@@ -74,7 +74,7 @@ Outline reviewed and wireframed on 2026-12-14.
 - **Included:**
   - what is different since the player last looked, compared with the version saved on the device (the offline cache itself arrives in slice 1)
   - a "What changed" card on the next match screen, under the match title and above My status, in this order: for you, then the match (date, kickoff, venue), then the squad and formation; "Nothing changed for you" when only others are affected
-  - "Changed" markers where each change is: the player on the pitch or bench, the status card, the match detail (with the old value struck through)
+  - the card is the only place that lists changes: no "Changed" badges on the pitch, the lists, the status card or the match details, because they repeated what the card says right above them and added clutter (decided 2026-12-15, replacing the earlier markers); old values appear only in the card, as a "Was …" line, not struck through on the screen
   - what counts as a change: the player's own status and position, the formation, players added to or removed from the squad, other players' positions, kickoff time, date and venue, and the squad being announced ("Squad announced" card)
   - opening the screen doesn't clear the changes; "Got it" does, and the saved version becomes the new baseline; changes also clear when the match ends
   - no card on first launch or after the cache is cleared (nothing to compare with), and none offline (the app can't know what's new)
@@ -94,7 +94,7 @@ Outline reviewed and wireframed on 2026-12-14. On screen these are called duties
   - for a substitute, My status shows the planned position the same way a starter's position is shown ("RW Right winger"), then "Be ready from minute 60" below it with a muted second line "Could be earlier or later"; set by the coach as a plan, not a promise (added 2026-12-14; wording changed 2026-12-15 because "planned" alone was unclear)
   - the coach's note to the player: private, plain text; shown as a one-way message bubble with the coach's picture in "Notes for the team", first, marked private with a lock icon and the muted text "Only you"; it grows into coach–player chat later
   - "Notes for the team": the coach's notes for everyone (for example meeting time), under Team duties, in the same bubble style; the section is hidden when there are no notes (added 2026-12-14; one place for the coach's words fits the brand value Together)
-  - changes to the player's own duties and new or edited notes appear in slice 3's "What changed" card, one line each: my duties and my private note under "For you", a team note under "Match"; the changed bubbles get the Changed marker; changes to other players' duties are not listed, to keep it clear
+  - changes to the player's own duties and new or edited notes appear in slice 3's "What changed" card, one line each: my duties and my private note under "For you", a team note under "Match"; changes to other players' duties are not listed, to keep it clear
   - debug menu: switches for captain, set pieces, the note and a coach-added duty, plus preset changes
 - **Not included:** replying to the coach, chat, vice-captain, the match shirt number override (postponed)
 

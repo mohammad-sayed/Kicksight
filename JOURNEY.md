@@ -286,6 +286,23 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 
 **Outcome:** The design system has its token base, the first components (button, icon, toggle group) and a clear rule for labels before the final layouts start.
 
+### 2026-12-15 · Design system components and a calmer match screen
+
+**Phase:** Design
+
+- Added the components for the match screen of Slices 1–4: info row, shirt number, My status card and What changed card, next to the button, icon and toggle group from the day before. Exported every board as PNG and source to `Design/System/Android`.
+- Every colour in a component is now a Material 3 token name (for example `primary`, `surfaceContainer`), so the design inspector shows the same name a developer uses in Compose. The status-only colour tokens were removed; the status cards use Material 3 roles only.
+- The neutral "Got it" button changed to ink with a white label in light mode and the reverse in dark mode. The earlier dark grey was only 1.2:1 against cards, below the 3:1 a button shape needs.
+- Removed the "Changed" badges and struck-through old values from the screen. They repeated what the What changed card already shows right above them; the card is now the only place for changes, with old values as a "Was …" line. Same reasoning as replacing chips with rows the day before.
+- Clearer wording: a substitute reads "Be ready from minute 60" with "Could be earlier or later" below it, and "Not in the squad this match" replaced "this week", because a team can play twice in a week.
+- Wrote the design system rules into a reusable, project-independent skill for designing Android apps.
+
+**Tools:** Claude (Claude projects), Claude Design
+
+**Evidence:** [Android design system](Design/System/Android/README.md) · [slice 3](Design/Wireframes/slice-03-what-changed.png) · [slice 4](Design/Wireframes/slice-04-my-duties.png) · [slices](SLICES.md)
+
+**Outcome:** The match screen has all its main components as Compose-ready, token-only designs, and shows each change in one place only.
+
 <!--
 Template for new entries. Copy it below the last entry.
 
