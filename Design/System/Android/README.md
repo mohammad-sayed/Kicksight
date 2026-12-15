@@ -1,6 +1,6 @@
 # Android design system
 
-**Status:** Started 14 Dec 2026. Foundations are done; components are added one at a time.
+**Status:** Started 14 Dec 2026. Foundations are done; the components below cover the match screen of Slices 1–4. List rows, avatar, position tag and the coach note bubble come next.
 
 Material 3 Expressive, themed with the Kicksight brand. Every colour, type style and shape keeps its Material 3 token name, so each value maps one to one onto Jetpack Compose: `--md-sys-color-primary` is `MaterialTheme.colorScheme.primary`, `.md-typescale-title-large` is `MaterialTheme.typography.titleLarge`. Tokens start at the M3 default and change only when the design needs it; the Colours board shows the default next to every brand value.
 
@@ -36,6 +36,7 @@ Each board shows the component in light and dark, its spec (which token each par
 | Toggle group | `KicksightToggleGroup(…)` of M3 Expressive `ToggleButton`s | [PNG](toggle-group.png) · [board](source/Toggles.dc.html) · [ToggleGroup](source/ToggleGroup.dc.html) |
 | Info row | `InfoRow(label, leading, supporting, colors)` | [PNG](info-row.png) · [board](source/InfoRows.dc.html) · [InfoRow](source/InfoRow.dc.html) |
 | My status card | `MyStatusCard(status, shirtNumber) { InfoRow(…) }` and `ShirtNumber(number, numberColor)` | [PNG](my-status-card.png) · [board](source/MyStatus.dc.html) · [ShirtNumber](source/ShirtNumber.dc.html) · [MyStatusCard](source/MyStatusCard.dc.html) |
+| What changed card | `WhatChangedCard(since, forYou, match, squad, onGotIt)` | [PNG](what-changed-card.png) · [board](source/WhatChanged.dc.html) · [WhatChangedCard](source/WhatChangedCard.dc.html) |
 
 ## About the source files
 

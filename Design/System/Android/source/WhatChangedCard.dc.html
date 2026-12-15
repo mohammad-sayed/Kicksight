@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WhatChangedCard component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<section aria-label="{{ title }}" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h2 class="md-typescale-title-large" style="margin: 0; color: var(--md-sys-color-on-surface)">{{ title }}</h2>
+<span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-surface-variant)">{{ sinceLine }}</span>
+</div>
+<span aria-hidden="true" style="display: inline-flex; padding-top: 2px; color: var(--md-sys-color-on-surface)"><dc-import name="Icon" icon="notifications" size="24" hint-size="24px,24px"></dc-import></span>
+</div>
+<sc-if value="{{ show_forYou }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 4px"><span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface-variant); margin-top: 4px">For you</span><sc-if value="{{ forYouEmpty }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-surface-variant)">Nothing changed for you</span></sc-if><sc-for list="{{ forYou }}" as="c" hint-placeholder-count="1"><dc-import name="InfoRow" tone="surface" leading="icon" icon="{{ c.icon }}" label="{{ c.label }}" supporting="{{ c.was }}" hint-size="100%,48px"></dc-import></sc-for></div></sc-if>
+<sc-if value="{{ show_match }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 4px"><span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface-variant); margin-top: 4px">Match</span><sc-for list="{{ match }}" as="c" hint-placeholder-count="1"><dc-import name="InfoRow" tone="surface" leading="icon" icon="{{ c.icon }}" label="{{ c.label }}" supporting="{{ c.was }}" hint-size="100%,48px"></dc-import></sc-for></div></sc-if>
+<sc-if value="{{ show_squad }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 4px"><span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface-variant); margin-top: 4px">Squad</span><sc-for list="{{ squad }}" as="c" hint-placeholder-count="1"><dc-import name="InfoRow" tone="surface" leading="icon" icon="{{ c.icon }}" label="{{ c.label }}" supporting="{{ c.was }}" hint-size="100%,48px"></dc-import></sc-for></div></sc-if>
+<div style="margin-top: 8px"><dc-import name="Button" variant="neutral" size="s" label="Got it" fill="{{ true }}" hint-size="100%,40px"></dc-import></div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind": {"editor": "enum", "default": "changes", "options": ["changes", "announced"]}, "since": {"editor": "text", "default": "Fri 5 Mar, 21:42"}, "forYou": {"editor": "text", "default": "apparel|You moved to the bench|Was starting eleven · AM"}, "match": {"editor": "text", "default": "schedule|Kickoff moved to 14:00|Was 15:00"}, "squad": {"editor": "text", "default": "groups|E. Roth starts at AM|Was on the bench"}, "$preview": {"width": 328, "height": 420}}'>
+// Kicksight WhatChangedCard (decided 15 Dec 2026, option B "filled card"). Sits under the match title, above My status,
+// only when something changed since the player last looked (not on first launch, not offline).
+// Container = M3 Card default (CardDefaults.cardColors(): surfaceContainerHighest), corner large, padding 16.
+// Title = titleLarge (brand) like My status; "Since you last looked" line in onSurfaceVariant; bell decorative.
+// Groups in a fixed order: For you, Match, Squad (formation included). Empty groups are hidden; For you then says
+// "Nothing changed for you". Each change is an InfoRow: icon, new value, "Was ..." second line.
+// "Got it" = neutral button (onSurface fill, surface label), full width; it clears the changes.
+// kind announced: title "Squad announced", line "Published <date>".
+// Lists: "icon|text|was" items separated by ";". Icons: apparel (my status, position), schedule (kickoff, date),
+// location_on (venue), groups (squad, formation), sports_soccer (duties), lock (private note).
+const parse = (s) => String(s ?? '').split(';').map((x) => x.trim()).filter((x) => x).map((x) => {
+  const [icon, label, was] = x.split('|');
+  return { icon: (icon || 'info').trim(), label: (label || '').trim(), was: (was || '').trim() };
+});
+class Component extends DCLogic {
+renderVals() {
+const announced = this.props.kind === 'announced';
+const forYou = parse(this.props.forYou ?? 'apparel|You moved to the bench|Was starting eleven · AM');
+const match = parse(this.props.match ?? 'schedule|Kickoff moved to 14:00|Was 15:00');
+const squad = parse(this.props.squad ?? 'groups|E. Roth starts at AM|Was on the bench');
+const since = this.props.since ?? 'Fri 5 Mar, 21:42';
+return {
+title: announced ? 'Squad announced' : 'What changed',
+sinceLine: (announced ? 'Published ' : 'Since you last looked · ') + since,
+forYou: forYou, match: match, squad: squad,
+show_forYou: true, forYouEmpty: forYou.length === 0,
+show_match: match.length > 0, show_squad: squad.length > 0
+};
+}
+}
+</script>
+</body>
+</html>

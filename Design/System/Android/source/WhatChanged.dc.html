@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What changed card</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<div class="doc " style="width: 1440px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="doc-eyebrow">Section 5 · Components</div><h1 class="doc-h1">What changed card</h1><p class="doc-lead">Shows what is different since the player last looked: for them first, then the match, then the squad. Decided 15 Dec: filled card (option B), title like My status, neutral “Got it”. Every card below is the WhatChangedCard component; its rows are InfoRow and its button is Button.</p></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 840px">
+<div class="ks-theme-light" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Light</span><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">A change that affects me</span><dc-import name="WhatChangedCard"  hint-size="100%,420px"></dc-import><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Changes to others only</span><dc-import name="WhatChangedCard" for-you="" match="" squad="groups|C. Vogel starts at RW|Was on the bench;groups|N. Hofmann moves to the bench|Was starting at RW" hint-size="100%,330px"></dc-import><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Squad just announced</span><dc-import name="WhatChangedCard" kind="announced" for-you="apparel|You’re in the starting eleven|Attacking midfielder (AM)" match="" squad="" hint-size="100%,230px"></dc-import></div>
+<div class="ks-theme-dark" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Dark</span><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">A change that affects me</span><dc-import name="WhatChangedCard"  hint-size="100%,420px"></dc-import><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Changes to others only</span><dc-import name="WhatChangedCard" for-you="" match="" squad="groups|C. Vogel starts at RW|Was on the bench;groups|N. Hofmann moves to the bench|Was starting at RW" hint-size="100%,330px"></dc-import><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Squad just announced</span><dc-import name="WhatChangedCard" kind="announced" for-you="apparel|You’re in the starting eleven|Attacking midfielder (AM)" match="" squad="" hint-size="100%,230px"></dc-import></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="doc-h2">Spec</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 20%">Part</th><th scope="col" style="width: 38%">Tokens</th><th scope="col" style="width: 42%">Note</th></tr></thead>
+<tbody><tr><th scope="row" style="text-align: left; font-weight: 500">Container</th><td><span class="doc-code">surfaceContainerHighest · corner large (16 dp)</span></td><td>M3 Card default (filled card, option B, 15 Dec). Padding 16 dp, parts 8 dp apart</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Title</th><td><span class="doc-code">titleLarge (brand) · onSurface</span></td><td>Same title style as My status. A heading for TalkBack</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Since line</th><td><span class="doc-code">bodyMedium · onSurfaceVariant</span></td><td>“Since you last looked · date”; “Published date” when the squad was just announced</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Bell</th><td><span class="doc-code">Icon notifications, 24 dp · onSurface</span></td><td>Trailing, like the shirt on My status. Decorative</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Group label</th><td><span class="doc-code">labelLarge · onSurfaceVariant</span></td><td>For you, Match, Squad, always in this order. Empty groups hidden; For you then says “Nothing changed for you”</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Change row</th><td><span class="doc-code">InfoRow (tone surface)</span></td><td>Icon, new value, “Was …” as the second line</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Got it</th><td><span class="doc-code">Button neutral, S, full width · onSurface fill, surface label</span></td><td>Confirm only, no lime. Clears the changes; the saved version becomes the new baseline</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">When shown</th><td><span class="doc-code">—</span></td><td>Under the match title, above My status. Not on first launch, after clearing the cache, or offline</td></tr></tbody>
+</table>
+<p class="doc-p doc-muted">The neutral button changed with this card (15 Dec): onSurface fill and surface label in both modes. The old dark grey (#262626 with a #3A3A3A edge) was 1.2:1 against this card, below the 3:1 a button shape needs.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="doc-h2">Code</h2>
+<pre class="doc-code" style="margin: 0; padding: 16px; border-radius: 12px; background: var(--doc-panel, #F6F5F2); white-space: pre-wrap; font-size: 12px; line-height: 18px">data class Change(val icon: ImageVector, val text: String, val was: String)
+
+@Composable
+fun WhatChangedCard(
+    since: String, forYou: List&lt;Change&gt;, match: List&lt;Change&gt;, squad: List&lt;Change&gt;,
+    onGotIt: () -&gt; Unit, modifier: Modifier = Modifier,
+) {
+    val cs = MaterialTheme.colorScheme
+    Card(modifier, shape = MaterialTheme.shapes.large) { // CardDefaults.cardColors(): surfaceContainerHighest
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.Top) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.what_changed), style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.semantics { heading() })
+                    Text(since, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
+                }
+                Icon(Icons.Outlined.Notifications, contentDescription = null)
+            }
+            ChangeGroup(R.string.for_you, forYou, emptyText = R.string.nothing_changed_for_you)
+            if (match.isNotEmpty()) ChangeGroup(R.string.match, match)
+            if (squad.isNotEmpty()) ChangeGroup(R.string.squad, squad)
+            Button(
+                onClick = onGotIt, modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = cs.onSurface, contentColor = cs.surface),
+            ) { Text(stringResource(R.string.got_it)) }
+        }
+    }
+}
+
+@Composable
+private fun ChangeGroup(@StringRes label: Int, changes: List&lt;Change&gt;, @StringRes emptyText: Int? = null) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(label), style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+        if (changes.isEmpty() &amp;&amp; emptyText != null) Text(stringResource(emptyText),
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        changes.forEach { InfoRow(it.text, leading = { Icon(it.icon, null) }, supporting = it.was) }
+    }
+}</pre>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2460}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
