@@ -16,9 +16,9 @@ a{color:#151515}a:hover{color:#5E5E5E}
 </style>
 </helmet>
 <sc-if value="{{ is_surface }}" hint-placeholder-val="{{ true }}"><div style="box-sizing: border-box; display: flex; align-items: center; gap: 12px; min-height: 32px; width: 100%; color: var(--md-sys-color-on-surface)">
-<span aria-hidden="true" style="flex: none; width: 28px; display: flex; align-items: center; justify-content: center">
+<span aria-hidden="true" style="flex: none; width: 36px; display: flex; align-items: center; justify-content: center">
 <sc-if value="{{ isIcon }}" hint-placeholder-val="{{ true }}"><dc-import name="Icon" icon="{{ icon }}" size="24" hint-size="24px,24px"></dc-import></sc-if>
-<sc-if value="{{ isPosition }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-label-medium" style="box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 20px; padding: 0 3px; border: 1.5px solid var(--md-sys-color-on-surface); border-radius: var(--md-sys-shape-corner-extra-small); color: var(--md-sys-color-on-surface); font-weight: 700">{{ tag }}</span></sc-if>
+<sc-if value="{{ isPosition }}" hint-placeholder-val="{{ false }}"><dc-import name="PositionTag" tag="{{ tag }}" tone="surface" hint-size="36px,20px"></dc-import></sc-if>
 <sc-if value="{{ isCaptain }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-label-medium" style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-on-surface); color: var(--md-sys-color-surface); font-weight: 700">C</span></sc-if>
 </span>
 <div style="display: flex; flex-direction: column; min-width: 0">
@@ -27,9 +27,9 @@ a{color:#151515}a:hover{color:#5E5E5E}
 </div>
 </div></sc-if>
 <sc-if value="{{ is_primary }}" hint-placeholder-val="{{ false }}"><div style="box-sizing: border-box; display: flex; align-items: center; gap: 12px; min-height: 32px; width: 100%; color: var(--md-sys-color-on-primary)">
-<span aria-hidden="true" style="flex: none; width: 28px; display: flex; align-items: center; justify-content: center">
+<span aria-hidden="true" style="flex: none; width: 36px; display: flex; align-items: center; justify-content: center">
 <sc-if value="{{ isIcon }}" hint-placeholder-val="{{ true }}"><dc-import name="Icon" icon="{{ icon }}" size="24" hint-size="24px,24px"></dc-import></sc-if>
-<sc-if value="{{ isPosition }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-label-medium" style="box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 20px; padding: 0 3px; border: 1.5px solid var(--md-sys-color-on-primary); border-radius: var(--md-sys-shape-corner-extra-small); color: var(--md-sys-color-on-primary); font-weight: 700">{{ tag }}</span></sc-if>
+<sc-if value="{{ isPosition }}" hint-placeholder-val="{{ false }}"><dc-import name="PositionTag" tag="{{ tag }}" tone="primary" hint-size="36px,20px"></dc-import></sc-if>
 <sc-if value="{{ isCaptain }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-label-medium" style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-on-primary); color: var(--md-sys-color-primary); font-weight: 700">C</span></sc-if>
 </span>
 <div style="display: flex; flex-direction: column; min-width: 0">
@@ -45,7 +45,7 @@ a{color:#151515}a:hover{color:#5E5E5E}
 // but compact: min 32 dp high (ListItem: 56), no side padding (the card gives 16 dp), no divider.
 // tone = the container it sits on: surface (onSurface, onSurfaceVariant) | primary (onPrimary). Every colour is a
 // literal token name in the markup, so the inspector shows it (Compose: InfoRowColors).
-// leading: icon | position | captain. The leading content is decorative; the label says it in words.
+// leading slot 36 dp (fits PositionTag, decided 15 Dec; was 28). leading: icon | position | captain. The leading content is decorative; the label says it in words.
 class Component extends DCLogic {
 renderVals() {
 const leading = this.props.leading ?? 'icon';

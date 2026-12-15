@@ -1,6 +1,6 @@
 # Android design system
 
-**Status:** Started 14 Dec 2026. Foundations are done; the components below cover the match screen of Slices 1–4.
+**Status:** Started 14 Dec 2026. Foundations and all components for the match screen of Slices 1–4 are done (15 Dec 2026). Screens come next.
 
 Material 3 Expressive, themed with the Kicksight brand. Every colour, type style and shape keeps its Material 3 token name, so each value maps one to one onto Jetpack Compose: `--md-sys-color-primary` is `MaterialTheme.colorScheme.primary`, `.md-typescale-title-large` is `MaterialTheme.typography.titleLarge`. Tokens start at the M3 default and change only when the design needs it; the Colours board shows the default next to every brand value.
 
@@ -39,7 +39,9 @@ Each board shows the component in light and dark, its spec (which token each par
 | What changed card | `WhatChangedCard(since, forYou, match, squad, onGotIt)` | [PNG](what-changed-card.png) · [board](source/WhatChanged.dc.html) · [WhatChangedCard](source/WhatChangedCard.dc.html) |
 | Squad list row | `SquadRow(player, isYou)`, an M3 `ListItem`, with `Avatar(player, captain, isYou)` | [PNG](squad-list-row.png) · [board](source/SquadList.dc.html) · [SquadRow](source/SquadRow.dc.html) · [Avatar](source/Avatar.dc.html) |
 | Pitch spot | One player on the Formation pitch: picture, split plate with shirt number and surname, cut by width inside equal slots | [PNG](pitch-spot.png) · [source](source/PitchSpots.dc.html) |
-| Pitch board | `PitchBoard(formation, you, onExpand)`: the Formation view. A formation is its lines from the attack down; lines of one or two players stay central | [board](source/Pitch.dc.html) · [PitchBoard](source/PitchBoard.dc.html) (no PNG yet) |
+| Pitch board | `PitchBoard(formation, you, onExpand)`: the Formation view. A formation is its lines from the attack down; lines of one or two players stay central | [PNG](pitch-board.png) · [board](source/Pitch.dc.html) · [PitchBoard](source/PitchBoard.dc.html) |
+| Position tag | `PositionTag(short)`: outlined, fixed 36 × 20 dp, used by the squad row and the My status position row | [PNG](position-tag.png) · [board](source/PositionTags.dc.html) · [PositionTag](source/PositionTag.dc.html) |
+| Formation full screen | `FormationScreen(formation, bench, duties, you, onClose)`: landscape pitch with no toolbar; bench and team duties in an M3 modal side sheet | [PNG](formation-full-screen.png) · [board](source/FormationFull.dc.html) · [FormationScreen](source/FormationScreen.dc.html) |
 | Coach row and coach note | The coach row, and coach notes as grey bubbles with a lime Only you badge on a private note | [PNG](coach-row-and-coach-note.png) · [source](source/Coach.dc.html) |
 
 ## About the source files

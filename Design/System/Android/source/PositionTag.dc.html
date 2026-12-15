@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PositionTag component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<sc-if value="{{ is_surface }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" class="md-typescale-label-medium" style="box-sizing: border-box; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 20px; padding: 0 3px; border: 1.5px solid var(--md-sys-color-on-surface); border-radius: var(--md-sys-shape-corner-extra-small); color: var(--md-sys-color-on-surface); font-weight: 700; white-space: nowrap">{{ tag }}</span></sc-if>
+<sc-if value="{{ is_primary }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="md-typescale-label-medium" style="box-sizing: border-box; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 20px; padding: 0 3px; border: 1.5px solid var(--md-sys-color-on-primary); border-radius: var(--md-sys-shape-corner-extra-small); color: var(--md-sys-color-on-primary); font-weight: 700; white-space: nowrap">{{ tag }}</span></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tag": {"editor": "text", "default": "AM"}, "tone": {"editor": "enum", "default": "surface", "options": ["surface", "primary"]}, "$preview": {"width": 36, "height": 20}}'>
+// Kicksight PositionTag (decided 15 Dec 2026, option A "outlined, 36 dp"): position code next to a player.
+// Fixed 36 x 20 dp so every tag is the same width (CDM needs 35.7 dp), 1.5 dp border, extraSmall corners (4 dp),
+// labelMedium Bold. tone = the container it sits on: surface (onSurface) | primary (onPrimary, My status on lime).
+// Decorative: the row's label or merged description says the position in words. Not a chip, not tappable.
+// Used by SquadRow (trailing) and InfoRow leading="position" (My status). Not on the pitch (decided: no tag there).
+class Component extends DCLogic {
+renderVals() {
+const tone = this.props.tone ?? 'surface';
+return { is_surface: tone !== 'primary', is_primary: tone === 'primary', tag: String(this.props.tag ?? 'AM') };
+}
+}
+</script>
+</body>
+</html>

@@ -29,7 +29,7 @@
   --md-sys-color-tertiary-container: #FFD8E4; /* M3 default */
   --md-sys-color-on-tertiary-container: #633B48; /* M3 default */
   /* Error */
-  --md-sys-color-error: #B3261E; /* M3 default, brand value open */
+  --md-sys-color-error: #B3261E; /* M3 default */
   --md-sys-color-on-error: #FFFFFF; /* M3 default */
   --md-sys-color-error-container: #F9DEDC; /* M3 default */
   --md-sys-color-on-error-container: #8C1D18; /* M3 default */
@@ -96,7 +96,7 @@
   --md-sys-color-tertiary-container: #633B48; /* M3 default */
   --md-sys-color-on-tertiary-container: #FFD8E4; /* M3 default */
   /* Error */
-  --md-sys-color-error: #F2B8B5; /* M3 default, brand value open */
+  --md-sys-color-error: #F2B8B5; /* M3 default */
   --md-sys-color-on-error: #601410; /* M3 default */
   --md-sys-color-error-container: #8C1D18; /* M3 default */
   --md-sys-color-on-error-container: #F9DEDC; /* M3 default */
