@@ -16,3 +16,4 @@ T-20261215-01,tooling,Set up token usage monitoring,Monitor and optimize token s
 T-20261215-02,ds-component,"Coach row, pitch spot and coach note",Build coach and pitch components,general,,,cloud,task,A1,done,2026-12-15,2026-12-15,4513,110011,35689391,404688,12.6700,23,0
 T-20261215-03,ds-component,Full-screen formation view,Build the full pitch board,general,claude-opus-5-5,low,cloud,task,A2,done,2026-12-15,2026-12-15,48107,57701,9992177,158942,4.4065,13,3
 T-20261215-04,ds-component,Error colour token,Decide the Error colour token,general,claude-opus-5-5,low,cloud,task,A2,done,2026-12-15,2026-12-15,84,16258,3920299,71950,1.6968,4,0
+T-20261215-05,ds-component,Long-surname label padding,Fix long-surname label padding,general,claude-opus-5-5,medium,cloud,task,A2,done,2026-12-15,2026-12-15,0,0,0,0,0.0000,2,0
