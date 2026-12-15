@@ -17,4 +17,13 @@ Start with the Spec Kit discussion. Walk through a recent match week with the us
 
 After each milestone (an assessment or Spec Kit step finished, a slice merged, a measurement or pilot result recorded, or a new tool adopted), append an entry to [JOURNEY.md](JOURNEY.md) using the template at the end of that file, and add any newly used tool to its tools table. The `journey-entry` skill does this. Keep entries factual and public-safe: no real names, places, or private links.
 
-Keep PROJECT_INSTRUCTIONS.md identical to this file when updating project instructions.
+## Token usage
+
+Token spend is measured per task in [`AIWorkflow/TokenUsage`](AIWorkflow/TokenUsage/README.md), to show which ways of working use fewer tokens without lowering the quality of the output.
+
+- A task is one unit of work with a clear deliverable, of a type listed in that README. Prefer one task per thread or session.
+- **Start:** before working on a task, record it with `task.py start`. A cloud thread passes its thread title plus the usage totals and reply count from its own session record; a Claude Code session on this machine passes `--source cli`, and the script reads the local log.
+- **Finish:** when the project owner accepts the deliverable, run `task.py finish` with the number of correction rounds. A correction round is each time the owner asked to fix or redo the delivered output; new scope is a new task, not a correction.
+- **Abandoned:** run `task.py abandon`. The row is kept.
+- **Current action:** before starting a task, read the latest action in `AIWorkflow/TokenUsage/actions.md` and follow it. If its checks include `context_tokens`, check your own context after each deliverable (a cloud thread reads `context_usage.used_tokens` from its session record; in Claude Code a hook does this). When it is over the limit, tell the project owner and suggest finishing the task and continuing in a fresh thread with a handoff note.
+- Do not read the CSV files in `AIWorkflow/TokenUsage/data/` into the conversation. Read the latest file in `AIWorkflow/TokenUsage/analysis/` instead.

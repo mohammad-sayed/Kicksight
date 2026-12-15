@@ -1,0 +1,23 @@
+name,kind,source,model,effort,first_seen,last_snapshot,last_active_date,context_tokens,input,output,cache_read,cache_write,cost_usd,replies
+Point CLAUDE.md to shared AGENTS.md,thread,cloud,claude-opus-5-5,medium,2026-11-30,2026-12-15T14:00:00Z,,85933,1270,3516,1086847,41537,0.6200,1
+Evaluate the FC team management idea,thread,cloud,claude-opus-5-5,medium,2026-11-30,2026-12-15T14:00:00Z,,97490,1895,15296,1442350,80959,0.9354,3
+Plan how to use spec-kit SDD,thread,cloud,claude-opus-5-5,medium,2026-11-30,2026-12-15T14:00:00Z,,189626,122,36799,8782147,266720,4.6756,14
+Write the project README,thread,cloud,claude-opus-5-5,medium,2026-11-30,2026-12-15T14:00:00Z,,139603,1755,24878,6137637,173682,3.1411,15
+Coordinator from 2026-11-30,coordinator,cloud,claude-opus-5-5,low,2026-11-30,2026-12-15T14:00:00Z,,122600,133,8702,6129774,146522,2.5745,0
+Track planning timeline and tools used,thread,cloud,claude-opus-5-5,medium,2026-12-01,2026-12-15T14:00:00Z,,118356,50,11996,2783778,73960,1.4100,7
+Coordinator from 2026-12-01,coordinator,cloud,claude-opus-5-5,low,2026-12-01,2026-12-15T14:00:00Z,,76469,32,2546,1087978,39678,0.5878,0
+Shape Slice 1 of the MVP,thread,cloud,claude-opus-5-5,medium,2026-12-08,2026-12-15T14:00:00Z,,273891,218,75647,19150416,639395,10.5766,29
+Define the brand strategy,thread,cloud,claude-opus-5-5,medium,2026-12-08,2026-12-15T14:00:00Z,,271853,61907,71294,35866551,560338,13.2077,55
+Coordinator from 2026-12-08,coordinator,cloud,claude-opus-5-5,low,2026-12-08,2026-12-15T14:00:00Z,,219657,329,14509,23406557,265588,7.1935,0
+Audit competitor app visuals,thread,cloud,claude-opus-5-5,medium,2026-12-09,2026-12-15T14:00:00Z,,225680,19163,124788,39374788,1572275,23.1054,64
+Choose the app name,thread,cloud,claude-opus-5-5,medium,2026-12-09,2026-12-15T14:00:00Z,,241370,19201,50689,16779405,351692,7.2475,62
+Design the Kicksight logo and typography,thread,cloud,claude-opus-5-5,medium,2026-12-09,2026-12-15T14:00:00Z,,315626,231,107638,24433794,280115,9.4252,54
+Coordinator from 2026-12-09 (morning),coordinator,cloud,claude-opus-5-5,low,2026-12-09,2026-12-15T14:00:00Z,,181553,240,12399,14785052,362698,6.1798,0
+Coordinator from 2026-12-09 (evening),coordinator,cloud,claude-opus-5-5,low,2026-12-09,2026-12-15T14:00:00Z,,250791,427,20315,34423507,210977,9.1088,0
+Sketch sportier versions of the eye-K logo,thread,cloud,claude-opus-5-5,xhigh,2026-12-13,2026-12-15T14:00:00Z,,375207,354,176916,38975755,888026,18.5396,42
+Coordinator from 2026-12-13,coordinator,cloud,claude-opus-5-5,medium,2026-12-13,2026-12-15T14:00:00Z,,117849,98,6090,4714321,77759,1.7257,0
+Wireframe Slices 2 to 4,thread,cloud,claude-opus-5-5,medium,2026-12-14,2026-12-15T14:00:00Z,,144646,11177,282749,73366283,1115913,29.4565,69
+Build the Android design system,thread,cloud,claude-opus-5-5,medium,2026-12-14,2026-12-15T14:00:00Z,,308716,168862,538377,176720859,1948179,61.8498,88
+Coordinator from 2026-12-14,coordinator,cloud,claude-opus-5-5,medium,2026-12-14,2026-12-15T14:00:00Z,,207828,287,19069,20516183,259098,6.6612,0
+Monitor and optimize token spending,thread,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T14:00:00Z,,97263,50,11894,1989805,66467,1.2029,6
+Coordinator from 2026-12-15,coordinator,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T14:00:00Z,,176016,186,11958,10470296,272530,4.5506,0

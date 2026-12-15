@@ -20,6 +20,7 @@ Entries are in chronological order, newest at the bottom. Each one is written at
 | [TMview](https://www.tmdn.org/tmview) and RDAP lookups | Trade mark search across EU, German and other registers, and domain availability checks, before choosing the app name | 2026-12-09 |
 | Stitch | Designing the app logo, from reference logos to the interim mark | 2026-12-09 |
 | potrace | Tracing the logo image to SVG in the exact palette colours | 2026-12-09 |
+| Token usage monitoring ([`AIWorkflow/TokenUsage`](AIWorkflow/TokenUsage/README.md), Python) | Measuring AI token spend per day and per task from Claude session records and Claude Code logs, and comparing it before and after each optimization | 2026-12-15 |
 
 Update this table when a tool is first used. Android, Kotlin, Ktor, testing and profiling tools will be added as those phases start.
 
@@ -302,6 +303,22 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 **Evidence:** [Android design system](Design/System/Android/README.md) · [slice 3](Design/Wireframes/slice-03-what-changed.png) · [slice 4](Design/Wireframes/slice-04-my-duties.png) · [slices](SLICES.md)
 
 **Outcome:** The match screen has all its main components as Compose-ready, token-only designs, and shows each change in one place only.
+
+### 2026-12-15 · Token usage monitoring and a baseline
+
+**Phase:** Setup
+
+- Added `AIWorkflow/TokenUsage`: a daily record of AI token spend, a per-task record, a log of optimization actions, and an analyzer that compares the same kind of task before and after an action. Costs are API-equivalent estimates, because raw token counts mix kinds that differ in price by 10x or more.
+- Recorded a baseline from every project session so far: about $224 across 13 threads and 8 project-chat sessions. Half of it is re-reading cached conversation and a third is writing to the cache, so the size of what a conversation carries matters more than what the model writes.
+- Decided to measure per task rather than per day for comparisons: a task's cost is the difference in its thread's totals between start and finish, so it does not depend on how many days it spans. Correction rounds per task are recorded as a rough quality check.
+- Added a rule to `AGENTS.md` so every agent records task start and finish, and Claude Code hooks that collect local CLI usage when a session ends.
+- Started the first optimization, one task per thread with a handoff note. Each optimization has measurable checks (such as a context limit of 200k tokens), so a skipped improvement is reported by the daily run, or flagged at once when a conversation grows past the limit.
+
+**Tools:** Claude (Claude projects), Python
+
+**Evidence:** [token usage](AIWorkflow/TokenUsage/README.md) · [first analysis](AIWorkflow/TokenUsage/analysis/2026-12-15.md) · [actions](AIWorkflow/TokenUsage/actions.md)
+
+**Outcome:** Token spend is measured per day and per task, with a baseline to compare the first optimization against.
 
 <!--
 Template for new entries. Copy it below the last entry.
