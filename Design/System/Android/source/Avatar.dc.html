@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Avatar component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<sc-if value="{{ notYou }}" hint-placeholder-val="{{ true }}"><span style="position: relative; display: inline-flex; flex: none; width: 40px; height: 40px">
+<span class="md-typescale-label-large" style="box-sizing: border-box; width: 40px; height: 40px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface-variant); display: flex; align-items: center; justify-content: center; ">{{ initials }}</span>
+<sc-if value="{{ captain }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-label-small" style="position: absolute; right: -3px; bottom: -3px; box-sizing: border-box; width: 18px; height: 18px; border-radius: var(--md-sys-shape-corner-full); border: 2px solid var(--md-sys-color-surface); background: var(--md-sys-color-on-surface); color: var(--md-sys-color-surface); display: flex; align-items: center; justify-content: center; font-weight: 700">C</span></sc-if>
+</span></sc-if>
+<sc-if value="{{ isYou }}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: inline-flex; flex: none; width: 40px; height: 40px">
+<span class="md-typescale-label-large" style="box-sizing: border-box; width: 40px; height: 40px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface-variant); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1px var(--md-sys-color-on-surface), 0 0 0 4px var(--md-sys-color-primary), 0 0 0 5px var(--md-sys-color-on-surface);">{{ initials }}</span>
+<sc-if value="{{ captain }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-label-small" style="position: absolute; right: -3px; bottom: -3px; box-sizing: border-box; width: 18px; height: 18px; border-radius: var(--md-sys-shape-corner-full); border: 2px solid var(--md-sys-color-surface); background: var(--md-sys-color-on-surface); color: var(--md-sys-color-surface); display: flex; align-items: center; justify-content: center; font-weight: 700">C</span></sc-if>
+</span></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"player": {"editor": "text", "default": "M. Weber"}, "captain": {"editor": "boolean", "default": false}, "you": {"editor": "boolean", "default": false}, "$preview": {"width": 48, "height": 48}}'>
+// Kicksight Avatar (15 Dec 2026): the profile picture, 40 dp circle (M3 ListItem leading avatar size).
+// Until a photo exists: initials on surfaceContainer, labelLarge, onSurfaceVariant. Decorative for TalkBack (the row says the name).
+// captain: 18 dp ink badge "C" bottom right, with a 2 dp surface edge so it separates from a photo.
+// you (decided 15 Dec, option E): 3 dp lime ring with 1 dp ink edges on both sides. The ink edges carry the contrast on
+// white (lime alone is 1.5:1), so the ring reads in light and dark, the same sign as your spot on the pitch.
+class Component extends DCLogic {
+renderVals() {
+const name = String(this.props.player ?? 'M. Weber');
+const initials = name.replace(/\./g, '').split(/\s+/).filter((s) => s).slice(0, 2).map((s) => s[0]).join('').toUpperCase();
+const you = this.props.you === true || this.props.you === 'true';
+return { initials: initials, isYou: you, notYou: !you, captain: this.props.captain === true || this.props.captain === 'true' };
+}
+}
+</script>
+</body>
+</html>

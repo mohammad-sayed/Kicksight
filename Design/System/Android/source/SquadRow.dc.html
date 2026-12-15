@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SquadRow component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<sc-if value="{{ notYou }}" hint-placeholder-val="{{ true }}"><div role="listitem" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; min-height: 56px; display: flex; align-items: center; gap: 16px; padding: 8px 16px; color: var(--md-sys-color-on-surface)">
+<dc-import name="Avatar" player="{{ name }}" captain="{{ captain }}" you="false" hint-size="40px,40px"></dc-import>
+<span style="flex: 1; min-width: 0"><span class="md-typescale-body-large" style="color: var(--md-sys-color-on-surface)">{{ name }}</span></span>
+<span aria-hidden="true" style="flex: none; width: 28px; text-align: center; font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 22px; line-height: 1; color: var(--md-sys-color-on-surface)">{{ number }}</span>
+<span aria-hidden="true" class="md-typescale-label-medium" style="box-sizing: border-box; flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 20px; padding: 0 3px; border: 1.5px solid var(--md-sys-color-on-surface); border-radius: var(--md-sys-shape-corner-extra-small); color: var(--md-sys-color-on-surface); font-weight: 700">{{ tag }}</span>
+</div></sc-if>
+<sc-if value="{{ isYou }}" hint-placeholder-val="{{ false }}"><div role="listitem" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; min-height: 56px; display: flex; align-items: center; gap: 16px; padding: 8px 16px; color: var(--md-sys-color-on-surface)">
+<dc-import name="Avatar" player="{{ name }}" captain="{{ captain }}" you="true" hint-size="40px,40px"></dc-import>
+<span style="flex: 1; min-width: 0"><span class="md-typescale-body-large" style="color: var(--md-sys-color-on-surface); font-weight: 700">{{ name }}<span style="font-weight: 400; color: var(--md-sys-color-on-surface-variant)"> · You</span></span></span>
+<span aria-hidden="true" style="flex: none; width: 28px; text-align: center; font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 22px; line-height: 1; color: var(--md-sys-color-on-surface)">{{ number }}</span>
+<span aria-hidden="true" class="md-typescale-label-medium" style="box-sizing: border-box; flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 20px; padding: 0 3px; border: 1.5px solid var(--md-sys-color-on-surface); border-radius: var(--md-sys-shape-corner-extra-small); color: var(--md-sys-color-on-surface); font-weight: 700">{{ tag }}</span>
+</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"player": {"editor": "text", "default": "M. Weber"}, "number": {"editor": "int", "default": 10, "min": 1, "max": 99}, "tag": {"editor": "text", "default": "AM"}, "position": {"editor": "text", "default": "Attacking midfielder"}, "captain": {"editor": "boolean", "default": false}, "you": {"editor": "boolean", "default": false}, "$preview": {"width": 360, "height": 56}}'>
+// Kicksight SquadRow (decided 15 Dec 2026, option C sizes): one player in the squad List view (Slice 2).
+// M3 one-line ListItem: min 56 dp, 16 dp side padding, 40 dp Avatar leading (picture first, like the coach row),
+// 16 dp gap, name in bodyLarge; trailing = shirt number (brand typeface Black 900, 22, 28 dp slot) and position tag.
+// No shirt icon (decided: plain number; the shirt stays special for My status). No dividers. Not tappable yet.
+// you: Avatar ring (lime with ink edges), name bold + muted "· You". TalkBack reads one merged label (spoken).
+class Component extends DCLogic {
+renderVals() {
+const you = this.props.you === true || this.props.you === 'true';
+const captain = this.props.captain === true || this.props.captain === 'true';
+const name = String(this.props.player ?? 'M. Weber'), num = Number(this.props.number ?? 10), pos = String(this.props.position ?? 'Attacking midfielder');
+return {
+isYou: you, notYou: !you, name: name, number: num, tag: this.props.tag ?? 'AM', captain: captain,
+spoken: name + (you ? ', you' : '') + ', number ' + num + ', ' + pos + (captain ? ', captain' : '')
+};
+}
+}
+</script>
+</body>
+</html>

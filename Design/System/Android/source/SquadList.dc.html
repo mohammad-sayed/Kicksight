@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Squad list row</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<div class="doc " style="width: 1440px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="doc-eyebrow">Section 5 · Components</div><h1 class="doc-h1">Squad list row</h1><p class="doc-lead">One player in the squad List view (Slice 2): picture first, name, then shirt number and position. Decided 15 Dec: M3 one-line sizes (56 dp, 40 dp picture), plain number in the brand font, and you marked by a lime ring with ink edges. Every row below is the SquadRow component; its picture is the Avatar component.</p></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 840px">
+<div class="ks-theme-light" style="background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border-radius: 12px; padding: 16px 0; display: flex; flex-direction: column; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant); padding: 0 16px 8px">Light</span><h2 class="md-typescale-title-large" style="margin: 0; padding: 0 16px">Squad</h2><span class="md-typescale-title-small" style="color: var(--md-sys-color-on-surface-variant); padding: 16px 16px 4px">Starting eleven</span><div role="list" aria-label="Starting eleven" style="display: flex; flex-direction: column"><dc-import name="SquadRow" player="L. Brandt" number="1" tag="GK" position="Goalkeeper" hint-size="100%,56px"></dc-import><dc-import name="SquadRow" player="J. Keller" number="4" tag="CB" position="Centre-back" captain="true" hint-size="100%,56px"></dc-import><dc-import name="SquadRow" player="M. Weber" number="10" tag="AM" position="Attacking midfielder" you="true" hint-size="100%,56px"></dc-import><dc-import name="SquadRow" player="T. Schulz" number="9" tag="ST" position="Striker" hint-size="100%,56px"></dc-import></div><span class="md-typescale-title-small" style="color: var(--md-sys-color-on-surface-variant); padding: 16px 16px 4px">Bench</span><div role="list" aria-label="Bench" style="display: flex; flex-direction: column"><dc-import name="SquadRow" player="R. Krause" number="12" tag="GK" position="Goalkeeper" hint-size="100%,56px"></dc-import><dc-import name="SquadRow" player="C. Vogel" number="16" tag="RW" position="Right winger" hint-size="100%,56px"></dc-import></div></div>
+<div class="ks-theme-dark" style="background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border-radius: 12px; padding: 16px 0; display: flex; flex-direction: column; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant); padding: 0 16px 8px">Dark</span><h2 class="md-typescale-title-large" style="margin: 0; padding: 0 16px">Squad</h2><span class="md-typescale-title-small" style="color: var(--md-sys-color-on-surface-variant); padding: 16px 16px 4px">Starting eleven</span><div role="list" aria-label="Starting eleven" style="display: flex; flex-direction: column"><dc-import name="SquadRow" player="L. Brandt" number="1" tag="GK" position="Goalkeeper" hint-size="100%,56px"></dc-import><dc-import name="SquadRow" player="J. Keller" number="4" tag="CB" position="Centre-back" captain="true" hint-size="100%,56px"></dc-import><dc-import name="SquadRow" player="M. Weber" number="10" tag="AM" position="Attacking midfielder" you="true" hint-size="100%,56px"></dc-import><dc-import name="SquadRow" player="T. Schulz" number="9" tag="ST" position="Striker" hint-size="100%,56px"></dc-import></div><span class="md-typescale-title-small" style="color: var(--md-sys-color-on-surface-variant); padding: 16px 16px 4px">Bench</span><div role="list" aria-label="Bench" style="display: flex; flex-direction: column"><dc-import name="SquadRow" player="R. Krause" number="12" tag="GK" position="Goalkeeper" hint-size="100%,56px"></dc-import><dc-import name="SquadRow" player="C. Vogel" number="16" tag="RW" position="Right winger" hint-size="100%,56px"></dc-import></div></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="doc-h2">Spec</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 18%">Part</th><th scope="col" style="width: 42%">Tokens</th><th scope="col" style="width: 40%">Note</th></tr></thead>
+<tbody><tr><th scope="row" style="text-align: left; font-weight: 500">Row</th><td><span class="doc-code">M3 one-line ListItem · min 56 dp · padding 16 dp</span></td><td>No dividers, not tappable yet. Container stays the screen colour</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Picture</th><td><span class="doc-code">Avatar 40 dp · surfaceContainer · labelLarge onSurfaceVariant</span></td><td>Photo when the player has one, initials until then. First in the row, like the coach</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Captain</th><td><span class="doc-code">Avatar badge 18 dp · onSurface fill · surface letter and edge</span></td><td>Same C as in My status</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">You</th><td><span class="doc-code">Ring 1 dp onSurface + 3 dp primary + 1 dp onSurface · name bold + “· You” onSurfaceVariant</span></td><td>Decided 15 Dec (option E). Same sign as your spot on the pitch; the ink edges make it read on white</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Name</th><td><span class="doc-code">bodyLarge · onSurface</span></td><td>Initial and last name</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Number</th><td><span class="doc-code">brand typeface Black 900, 22 · onSurface · 28 dp slot</span></td><td>Plain number, no shirt (decided 15 Dec)</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Position</th><td><span class="doc-code">Tag: labelMedium Bold · 1.5 dp onSurface border · corner extraSmall</span></td><td>Same tag as My status</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Group label</th><td><span class="doc-code">titleSmall · onSurfaceVariant</span></td><td>Starting eleven, Bench. A heading for TalkBack</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">TalkBack</th><td><span class="doc-code">One merged label</span></td><td>“M. Weber, you, number 10, Attacking midfielder, captain”</td></tr></tbody>
+</table>
+<p class="doc-p doc-muted">A lime-only ring was rejected: a thin lime line is 1.5:1 on white and breaks the lime-as-fill rule. The ink edges carry the contrast; the lime keeps the link to your spot on the pitch.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="doc-h2">Code</h2>
+<pre class="doc-code" style="margin: 0; padding: 16px; border-radius: 12px; background: var(--doc-panel, #F6F5F2); white-space: pre-wrap; font-size: 12px; line-height: 18px">@Composable
+fun SquadRow(player: Player, isYou: Boolean, modifier: Modifier = Modifier) {
+    val cs = MaterialTheme.colorScheme
+    ListItem(
+        modifier = modifier.clearAndSetSemantics { contentDescription = player.spokenLabel(isYou) },
+        leadingContent = { Avatar(player, captain = player.isCaptain, isYou = isYou) },
+        headlineContent = {
+            Text(buildAnnotatedString {
+                withStyle(SpanStyle(fontWeight = if (isYou) FontWeight.Bold else null)) { append(player.shortName) }
+                if (isYou) withStyle(SpanStyle(color = cs.onSurfaceVariant)) { append(&quot; · &quot;, stringResource(R.string.you)) }
+            })
+        },
+        trailingContent = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(&quot;${player.number}&quot;, Modifier.width(28.dp), textAlign = TextAlign.Center,
+                    style = KicksightTheme.typography.listNumber) // brand typeface, Black 900, 22 sp
+                PositionTag(player.position.short)
+            }
+        },
+    )
+}
+
+@Composable
+fun Avatar(player: Player, captain: Boolean, isYou: Boolean, modifier: Modifier = Modifier) {
+    val cs = MaterialTheme.colorScheme
+    Box(modifier.size(40.dp)) {
+        val ring = if (isYou) Modifier.drawBehind { // outside the 40 dp picture: 1 dp ink, 3 dp lime, 1 dp ink
+            val r = size.minDimension / 2
+            drawCircle(cs.onSurface, r + 5.dp.toPx())
+            drawCircle(cs.primary, r + 4.dp.toPx())
+            drawCircle(cs.onSurface, r + 1.dp.toPx())
+        } else Modifier
+        PlayerPicture(player, Modifier.matchParentSize().then(ring).clip(CircleShape)) // initials on surfaceContainer
+        if (captain) CaptainBadge(Modifier.align(Alignment.BottomEnd).offset(3.dp, 3.dp))
+    }
+}</pre>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1880}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
