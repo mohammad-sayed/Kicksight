@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buttons</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<div class="doc " style="width: 1440px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="doc-eyebrow">Section 5 · Components</div><h1 class="doc-h1">Buttons</h1><p class="doc-lead">Every button here is the Button component with props (variant, size, shape, label, icon, disabled). It reads only tokens, so a token change shows up in every row at once. Sizes and shapes follow the Compose Material 3 Expressive button tokens.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: grid; grid-template-columns: 320px minmax(0, 1fr) minmax(0, 1fr); gap: 16px"><span class="doc-small doc-muted">Variant</span><span class="doc-small doc-muted">Light · default, with icon, square, disabled</span><span class="doc-small doc-muted">Dark · same</span></div>
+<div style="display: grid; grid-template-columns: 320px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 0">
+<span class="doc-h3">Filled</span>
+<span class="doc-code doc-muted">Button</span>
+<span class="doc-small">Tokens: primary, onPrimary</span>
+<span class="doc-small doc-muted">Real primary actions (COLORS.md button-primary).</span>
+
+</div>
+<div class="ks-theme-light" style="background: var(--md-sys-color-surface); border: 1px solid var(--doc-line); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><dc-import name="Button" variant="filled" size="s" label="Confirm"  hint-size="120px,40px"></dc-import><dc-import name="Button" variant="filled" size="s" label="Confirm" icon="check" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="filled" size="s" label="Confirm" shape="square" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="filled" size="s" label="Confirm" disabled="{{ true }}" hint-size="120px,40px"></dc-import></div>
+<div class="ks-theme-dark" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><dc-import name="Button" variant="filled" size="s" label="Confirm"  hint-size="120px,40px"></dc-import><dc-import name="Button" variant="filled" size="s" label="Confirm" icon="check" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="filled" size="s" label="Confirm" shape="square" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="filled" size="s" label="Confirm" disabled="{{ true }}" hint-size="120px,40px"></dc-import></div>
+</div><div style="display: grid; grid-template-columns: 320px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 0">
+<span class="doc-h3">Tonal</span>
+<span class="doc-code doc-muted">FilledTonalButton</span>
+<span class="doc-small">Tokens: secondaryContainer, onSecondaryContainer</span>
+<span class="doc-small doc-muted">Not in Slices 1–4. Still the M3 default colours.</span>
+
+</div>
+<div class="ks-theme-light" style="background: var(--md-sys-color-surface); border: 1px solid var(--doc-line); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><dc-import name="Button" variant="tonal" size="s" label="Confirm"  hint-size="120px,40px"></dc-import><dc-import name="Button" variant="tonal" size="s" label="Confirm" icon="check" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="tonal" size="s" label="Confirm" shape="square" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="tonal" size="s" label="Confirm" disabled="{{ true }}" hint-size="120px,40px"></dc-import></div>
+<div class="ks-theme-dark" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><dc-import name="Button" variant="tonal" size="s" label="Confirm"  hint-size="120px,40px"></dc-import><dc-import name="Button" variant="tonal" size="s" label="Confirm" icon="check" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="tonal" size="s" label="Confirm" shape="square" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="tonal" size="s" label="Confirm" disabled="{{ true }}" hint-size="120px,40px"></dc-import></div>
+</div><div style="display: grid; grid-template-columns: 320px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 0">
+<span class="doc-h3">Outlined</span>
+<span class="doc-code doc-muted">OutlinedButton</span>
+<span class="doc-small">Tokens: outlineVariant, onSurface</span>
+<span class="doc-small doc-muted">Secondary actions, e.g. Directions (COLORS.md button-outline).</span>
+<div class="doc-small doc-muted" style="margin-top: 4px">Kicksight: label in ink (onSurface), not Expressive’s onSurfaceVariant; border stays M3 width (decided 14 Dec).</div>
+</div>
+<div class="ks-theme-light" style="background: var(--md-sys-color-surface); border: 1px solid var(--doc-line); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><dc-import name="Button" variant="outlined" size="s" label="Directions"  hint-size="120px,40px"></dc-import><dc-import name="Button" variant="outlined" size="s" label="Directions" icon="location_on" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="outlined" size="s" label="Directions" shape="square" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="outlined" size="s" label="Directions" disabled="{{ true }}" hint-size="120px,40px"></dc-import></div>
+<div class="ks-theme-dark" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><dc-import name="Button" variant="outlined" size="s" label="Directions"  hint-size="120px,40px"></dc-import><dc-import name="Button" variant="outlined" size="s" label="Directions" icon="location_on" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="outlined" size="s" label="Directions" shape="square" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="outlined" size="s" label="Directions" disabled="{{ true }}" hint-size="120px,40px"></dc-import></div>
+</div><div style="display: grid; grid-template-columns: 320px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 0">
+<span class="doc-h3">Text</span>
+<span class="doc-code doc-muted">TextButton</span>
+<span class="doc-small">Tokens: onSurface</span>
+<span class="doc-small doc-muted">Not in Slices 1–4.</span>
+<div class="doc-small doc-muted" style="margin-top: 4px">Kicksight: label uses onSurface, not primary (lime is a fill only, decided 14 Dec).</div>
+</div>
+<div class="ks-theme-light" style="background: var(--md-sys-color-surface); border: 1px solid var(--doc-line); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><dc-import name="Button" variant="text" size="s" label="Show all"  hint-size="120px,40px"></dc-import><dc-import name="Button" variant="text" size="s" label="Show all" icon="chevron_right" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="text" size="s" label="Show all" shape="square" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="text" size="s" label="Show all" disabled="{{ true }}" hint-size="120px,40px"></dc-import></div>
+<div class="ks-theme-dark" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><dc-import name="Button" variant="text" size="s" label="Show all"  hint-size="120px,40px"></dc-import><dc-import name="Button" variant="text" size="s" label="Show all" icon="chevron_right" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="text" size="s" label="Show all" shape="square" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="text" size="s" label="Show all" disabled="{{ true }}" hint-size="120px,40px"></dc-import></div>
+</div><div style="display: grid; grid-template-columns: 320px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 0">
+<span class="doc-h3">Elevated</span>
+<span class="doc-code doc-muted">ElevatedButton</span>
+<span class="doc-small">Tokens: surfaceContainerLow, onSurface</span>
+<span class="doc-small doc-muted">Not in Slices 1–4. Still the M3 default container.</span>
+<div class="doc-small doc-muted" style="margin-top: 4px">Kicksight: label uses onSurface, not primary (lime is a fill only, decided 14 Dec).</div>
+</div>
+<div class="ks-theme-light" style="background: var(--md-sys-color-surface); border: 1px solid var(--doc-line); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><dc-import name="Button" variant="elevated" size="s" label="Confirm"  hint-size="120px,40px"></dc-import><dc-import name="Button" variant="elevated" size="s" label="Confirm" icon="check" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="elevated" size="s" label="Confirm" shape="square" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="elevated" size="s" label="Confirm" disabled="{{ true }}" hint-size="120px,40px"></dc-import></div>
+<div class="ks-theme-dark" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><dc-import name="Button" variant="elevated" size="s" label="Confirm"  hint-size="120px,40px"></dc-import><dc-import name="Button" variant="elevated" size="s" label="Confirm" icon="check" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="elevated" size="s" label="Confirm" shape="square" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="elevated" size="s" label="Confirm" disabled="{{ true }}" hint-size="120px,40px"></dc-import></div>
+</div><div style="display: grid; grid-template-columns: 320px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 0">
+<span class="doc-h3">Neutral (Kicksight)</span>
+<span class="doc-code doc-muted">Button with colors = ButtonDefaults.buttonColors(onSurface, surface)</span>
+<span class="doc-small">Tokens: onSurface, surface</span>
+<span class="doc-small doc-muted">Confirm only, e.g. Got it on What changed.</span>
+<div class="doc-small doc-muted" style="margin-top: 4px">Kicksight: ink in light, white in dark (decided 15 Dec; the dark grey #262626 was 1.2:1 against cards).</div>
+</div>
+<div class="ks-theme-light" style="background: var(--md-sys-color-surface); border: 1px solid var(--doc-line); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><dc-import name="Button" variant="neutral" size="s" label="Got it"  hint-size="120px,40px"></dc-import><dc-import name="Button" variant="neutral" size="s" label="Got it" icon="check" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="neutral" size="s" label="Got it" shape="square" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="neutral" size="s" label="Got it" disabled="{{ true }}" hint-size="120px,40px"></dc-import></div>
+<div class="ks-theme-dark" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><dc-import name="Button" variant="neutral" size="s" label="Got it"  hint-size="120px,40px"></dc-import><dc-import name="Button" variant="neutral" size="s" label="Got it" icon="check" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="neutral" size="s" label="Got it" shape="square" hint-size="120px,40px"></dc-import><dc-import name="Button" variant="neutral" size="s" label="Got it" disabled="{{ true }}" hint-size="120px,40px"></dc-import></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="doc-h2">Sizes (Expressive)</h2>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, auto)); gap: 32px; align-items: start; justify-content: start"><div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span class="doc-h3">XS · 32 dp</span>
+<dc-import name="Button" variant="filled" size="xs" label="Got it" hint-size="160px,32px"></dc-import>
+<dc-import name="Button" variant="filled" size="xs" shape="square" label="Got it" icon="check" hint-size="200px,32px"></dc-import>
+<span class="doc-small doc-muted">Padding 12 · icon 20 · gap 4<br>Label: labelLarge<br>Square: medium · pressed: small</span>
+</div><div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span class="doc-h3">S · 40 dp</span>
+<dc-import name="Button" variant="filled" size="s" label="Got it" hint-size="160px,40px"></dc-import>
+<dc-import name="Button" variant="filled" size="s" shape="square" label="Got it" icon="check" hint-size="200px,40px"></dc-import>
+<span class="doc-small doc-muted">Padding 16 · icon 20 · gap 8<br>Label: labelLarge<br>Square: medium · pressed: small</span>
+</div><div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span class="doc-h3">M · 56 dp</span>
+<dc-import name="Button" variant="filled" size="m" label="Got it" hint-size="160px,56px"></dc-import>
+<dc-import name="Button" variant="filled" size="m" shape="square" label="Got it" icon="check" hint-size="200px,56px"></dc-import>
+<span class="doc-small doc-muted">Padding 24 · icon 24 · gap 8<br>Label: titleMedium<br>Square: large · pressed: medium</span>
+</div><div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span class="doc-h3">L · 96 dp</span>
+<dc-import name="Button" variant="filled" size="l" label="Got it" hint-size="160px,96px"></dc-import>
+<dc-import name="Button" variant="filled" size="l" shape="square" label="Got it" icon="check" hint-size="200px,96px"></dc-import>
+<span class="doc-small doc-muted">Padding 48 · icon 32 · gap 12<br>Label: headlineSmall<br>Square: extraLarge · pressed: large</span>
+</div><div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span class="doc-h3">XL · 136 dp</span>
+<dc-import name="Button" variant="filled" size="xl" label="Got it" hint-size="160px,136px"></dc-import>
+<dc-import name="Button" variant="filled" size="xl" shape="square" label="Got it" icon="check" hint-size="200px,136px"></dc-import>
+<span class="doc-small doc-muted">Padding 64 · icon 40 · gap 16<br>Label: headlineLarge<br>Square: extraLarge · pressed: large</span>
+</div></div>
+<p class="doc-p doc-muted">Small (40 dp) is the default. Labels up to M are Roboto. L and XL use Headline styles, so they get the brand font at Bold 700.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1720}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

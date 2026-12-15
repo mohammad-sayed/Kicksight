@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Button component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<sc-if value="{{ is_filled }}" hint-placeholder-val="{{ true }}"><button type="button" disabled="{{ disabled }}" aria-label="{{ ariaLabel }}" class="{{ typeClass }}" style="box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: {{ gap }}px; width: {{ width }}; height: {{ h }}px; min-width: {{ minW }}px; padding: 0 {{ pad }}px; border-radius: {{ radius }}; white-space: nowrap; margin: 0; background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border: 0; box-shadow: none; cursor: pointer"><sc-if value="{{ hasIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" size="{{ iconSize }}" hint-size="24px,24px"></dc-import></sc-if><sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ true }}"><span>{{ label }}</span></sc-if></button></sc-if>
+<sc-if value="{{ is_tonal }}" hint-placeholder-val="{{ false }}"><button type="button" disabled="{{ disabled }}" aria-label="{{ ariaLabel }}" class="{{ typeClass }}" style="box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: {{ gap }}px; width: {{ width }}; height: {{ h }}px; min-width: {{ minW }}px; padding: 0 {{ pad }}px; border-radius: {{ radius }}; white-space: nowrap; margin: 0; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border: 0; box-shadow: none; cursor: pointer"><sc-if value="{{ hasIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" size="{{ iconSize }}" hint-size="24px,24px"></dc-import></sc-if><sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ true }}"><span>{{ label }}</span></sc-if></button></sc-if>
+<sc-if value="{{ is_outlined }}" hint-placeholder-val="{{ false }}"><button type="button" disabled="{{ disabled }}" aria-label="{{ ariaLabel }}" class="{{ typeClass }}" style="box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: {{ gap }}px; width: {{ width }}; height: {{ h }}px; min-width: {{ minW }}px; padding: 0 {{ pad }}px; border-radius: {{ radius }}; white-space: nowrap; margin: 0; background: transparent; color: var(--md-sys-color-on-surface); border-style: solid; border-width: {{ ow }}px; border-color: var(--md-sys-color-outline-variant); box-shadow: none; cursor: pointer"><sc-if value="{{ hasIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" size="{{ iconSize }}" hint-size="24px,24px"></dc-import></sc-if><sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ true }}"><span>{{ label }}</span></sc-if></button></sc-if>
+<sc-if value="{{ is_text }}" hint-placeholder-val="{{ false }}"><button type="button" disabled="{{ disabled }}" aria-label="{{ ariaLabel }}" class="{{ typeClass }}" style="box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: {{ gap }}px; width: {{ width }}; height: {{ h }}px; min-width: {{ minW }}px; padding: 0 {{ pad }}px; border-radius: {{ radius }}; white-space: nowrap; margin: 0; background: transparent; color: var(--md-sys-color-on-surface); border: 0; box-shadow: none; cursor: pointer"><sc-if value="{{ hasIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" size="{{ iconSize }}" hint-size="24px,24px"></dc-import></sc-if><sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ true }}"><span>{{ label }}</span></sc-if></button></sc-if>
+<sc-if value="{{ is_elevated }}" hint-placeholder-val="{{ false }}"><button type="button" disabled="{{ disabled }}" aria-label="{{ ariaLabel }}" class="{{ typeClass }}" style="box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: {{ gap }}px; width: {{ width }}; height: {{ h }}px; min-width: {{ minW }}px; padding: 0 {{ pad }}px; border-radius: {{ radius }}; white-space: nowrap; margin: 0; background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface); border: 0; box-shadow: var(--md-sys-elevation-level1); cursor: pointer"><sc-if value="{{ hasIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" size="{{ iconSize }}" hint-size="24px,24px"></dc-import></sc-if><sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ true }}"><span>{{ label }}</span></sc-if></button></sc-if>
+<sc-if value="{{ is_neutral }}" hint-placeholder-val="{{ false }}"><button type="button" disabled="{{ disabled }}" aria-label="{{ ariaLabel }}" class="{{ typeClass }}" style="box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: {{ gap }}px; width: {{ width }}; height: {{ h }}px; min-width: {{ minW }}px; padding: 0 {{ pad }}px; border-radius: {{ radius }}; white-space: nowrap; margin: 0; background: var(--md-sys-color-on-surface); color: var(--md-sys-color-surface); border: 0; box-shadow: none; cursor: pointer"><sc-if value="{{ hasIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" size="{{ iconSize }}" hint-size="24px,24px"></dc-import></sc-if><sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ true }}"><span>{{ label }}</span></sc-if></button></sc-if>
+<sc-if value="{{ is_disabledContainer }}" hint-placeholder-val="{{ false }}"><button type="button" disabled="{{ disabled }}" aria-label="{{ ariaLabel }}" class="{{ typeClass }}" style="box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: {{ gap }}px; width: {{ width }}; height: {{ h }}px; min-width: {{ minW }}px; padding: 0 {{ pad }}px; border-radius: {{ radius }}; white-space: nowrap; margin: 0; background: transparent; border: 0; box-shadow: none; cursor: default"><span aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; background: var(--md-sys-color-on-surface); opacity: 0.1"></span><span style="position: relative; display: inline-flex; align-items: center; gap: {{ gap }}px; color: var(--md-sys-color-on-surface); opacity: 0.38"><sc-if value="{{ hasIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" size="{{ iconSize }}" hint-size="24px,24px"></dc-import></sc-if><sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ true }}"><span>{{ label }}</span></sc-if></span></button></sc-if>
+<sc-if value="{{ is_disabledOutlined }}" hint-placeholder-val="{{ false }}"><button type="button" disabled="{{ disabled }}" aria-label="{{ ariaLabel }}" class="{{ typeClass }}" style="box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: {{ gap }}px; width: {{ width }}; height: {{ h }}px; min-width: {{ minW }}px; padding: 0 {{ pad }}px; border-radius: {{ radius }}; white-space: nowrap; margin: 0; background: transparent; border-style: solid; border-width: {{ ow }}px; border-color: var(--md-sys-color-outline-variant); box-shadow: none; cursor: default"><span style="position: relative; display: inline-flex; align-items: center; gap: {{ gap }}px; color: var(--md-sys-color-on-surface); opacity: 0.38"><sc-if value="{{ hasIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" size="{{ iconSize }}" hint-size="24px,24px"></dc-import></sc-if><sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ true }}"><span>{{ label }}</span></sc-if></span></button></sc-if>
+<sc-if value="{{ is_disabledText }}" hint-placeholder-val="{{ false }}"><button type="button" disabled="{{ disabled }}" aria-label="{{ ariaLabel }}" class="{{ typeClass }}" style="box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: {{ gap }}px; width: {{ width }}; height: {{ h }}px; min-width: {{ minW }}px; padding: 0 {{ pad }}px; border-radius: {{ radius }}; white-space: nowrap; margin: 0; background: transparent; border: 0; box-shadow: none; cursor: default"><span style="position: relative; display: inline-flex; align-items: center; gap: {{ gap }}px; color: var(--md-sys-color-on-surface); opacity: 0.38"><sc-if value="{{ hasIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" size="{{ iconSize }}" hint-size="24px,24px"></dc-import></sc-if><sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ true }}"><span>{{ label }}</span></sc-if></span></button></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant": {"editor": "enum", "default": "filled", "options": ["filled", "tonal", "outlined", "text", "elevated", "neutral"]}, "size": {"editor": "enum", "default": "s", "options": ["xs", "s", "m", "l", "xl"]}, "shape": {"editor": "enum", "default": "round", "options": ["round", "square"]}, "label": {"editor": "text", "default": "Label"}, "icon": {"editor": "text", "default": ""}, "disabled": {"editor": "boolean", "default": false}, "fill": {"editor": "boolean", "default": false}, "$preview": {"width": 160, "height": 64}}'>
+// Kicksight Button = Material 3 Expressive Button (Compose Material 3 1.5).
+// Every colour, shape and type style is a token from theme/m3-tokens.css; no raw values. Each colour state is its
+// own markup branch with the token written out, so the canvas inspector shows the token name.
+// Kicksight rule (decided 14 Dec 2026): lime (primary) is a fill only. Where M3 draws primary as text
+// (Text and Elevated button labels), Kicksight uses onSurface.
+// Outlined label is onSurface (ink, COLORS.md), not M3 Expressive's onSurfaceVariant (decided 14 Dec 2026).
+// Disabled = M3: onSurface container at 10 % and onSurface content at 38 % (token + opacity).
+// variant: filled | tonal | outlined | text | elevated | neutral (Kicksight: onSurface fill + surface label, decided 15 Dec 2026)
+// size: xs | s | m | l | xl (ButtonXSmallTokens ... ButtonXLargeTokens); shape: round | square; fill = Modifier.fillMaxWidth()
+const SIZES = {"xs": {"h": 32, "pad": 12, "icon": 20, "gap": 4, "type": "md-typescale-label-large", "square": "var(--md-sys-shape-corner-medium)", "ow": 1}, "s": {"h": 40, "pad": 16, "icon": 20, "gap": 8, "type": "md-typescale-label-large", "square": "var(--md-sys-shape-corner-medium)", "ow": 1}, "m": {"h": 56, "pad": 24, "icon": 24, "gap": 8, "type": "md-typescale-title-medium", "square": "var(--md-sys-shape-corner-large)", "ow": 1}, "l": {"h": 96, "pad": 48, "icon": 32, "gap": 12, "type": "md-typescale-headline-small", "square": "var(--md-sys-shape-corner-extra-large)", "ow": 2}, "xl": {"h": 136, "pad": 64, "icon": 40, "gap": 16, "type": "md-typescale-headline-large", "square": "var(--md-sys-shape-corner-extra-large)", "ow": 3}};
+const VARIANTS = ["filled", "tonal", "outlined", "text", "elevated", "neutral"];
+class Component extends DCLogic {
+renderVals() {
+const v = VARIANTS.includes(this.props.variant) ? this.props.variant : 'filled';
+const s = SIZES[this.props.size ?? 's'] ?? SIZES.s;
+const shape = this.props.shape ?? 'round';
+const disabled = this.props.disabled === true || this.props.disabled === 'true';
+const label = this.props.label ?? 'Label';
+const icon = this.props.icon ?? '';
+const branch = !disabled ? v : v === 'outlined' ? 'disabledOutlined' : v === 'text' ? 'disabledText' : 'disabledContainer';
+const out = {
+h: s.h, pad: icon && !label ? 0 : s.pad, gap: s.gap, iconSize: s.icon, typeClass: s.type, ow: s.ow,
+minW: icon && !label ? s.h : 0,
+width: this.props.fill === true || this.props.fill === 'true' ? '100%' : 'auto',
+radius: shape === 'square' ? s.square : 'var(--md-sys-shape-corner-full)',
+disabled: disabled,
+hasIcon: icon !== '', icon: icon, hasLabel: label !== '', label: label, ariaLabel: label || icon
+};
+for (const k of [...VARIANTS, 'disabledContainer', 'disabledOutlined', 'disabledText']) out['is_' + k] = k === branch;
+return out;
+}
+}
+</script>
+</body>
+</html>

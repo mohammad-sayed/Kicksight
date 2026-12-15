@@ -32,6 +32,7 @@ Each board shows the component in light and dark, its spec (which token each par
 | Component | In Compose | Files |
 |---|---|---|
 | Icon | `Icon(…)` with Material Symbols; colour comes from `LocalContentColor` | [PNG](icons.png) · [board](source/Icons.dc.html) · [Icon](source/Icon.dc.html) |
+| Button | `KicksightButton(…)` wrapping the M3 buttons, plus the neutral "Got it" button | [PNG](buttons.png) · [board](source/Buttons.dc.html) · [Button](source/Button.dc.html) |
 
 ## About the source files
 
