@@ -59,9 +59,8 @@ Fixed in light and dark mode, so a board looks the same everywhere.
 |---|---|---|
 | `pitch` | #2E4A3B | Pitch background |
 | `pitch-lines` | #F7F2EA at 70% opacity | Markings |
-| `player-dot` | #F4F4C8 | Other players' spots (photo replaces it) |
-| `player-dot-text` | #2E4A3B | Initials on a dot (8.6:1) |
-| `player-self` | 4px `primary` ring, #151515 fill, #FFFFFF initials; label filled `primary` | The current user's spot, visible over a photo too |
+| `player-number` | #FFFFFF | Number segment of a player's pitch label (yours: fill #151515, number white) |
+| `player-number-text` | #151515 | Number on that segment (18:1) |
 | `player-label` | rgba(0,0,0,0.55), text #FFFFFF | Number and position under each spot |
 
 ## Open

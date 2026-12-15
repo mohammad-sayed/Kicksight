@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CoachNote component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<sc-if value="{{ isTeam }}" hint-placeholder-val="{{ true }}"><div role="listitem" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; display: flex; align-items: flex-end; gap: 8px; padding-right: 24px">
+<dc-import name="Avatar" player="{{ coach }}" photo="{{ photo }}" size="32" hint-size="32px,32px"></dc-import>
+<div style="box-sizing: border-box; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface)">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 20px"><span class="md-typescale-label-medium" style="white-space: nowrap; color: var(--md-sys-color-on-surface-variant)">{{ coach }} · Coach</span></div>
+<span class="md-typescale-body-large" style="color: var(--md-sys-color-on-surface)">{{ text }}</span>
+</div>
+</div></sc-if>
+<sc-if value="{{ isPrivate }}" hint-placeholder-val="{{ false }}"><div role="listitem" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; display: flex; align-items: flex-end; gap: 8px; padding-right: 24px">
+<dc-import name="Avatar" player="{{ coach }}" photo="{{ photo }}" size="32" hint-size="32px,32px"></dc-import>
+<div style="box-sizing: border-box; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface)">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 20px"><span class="md-typescale-label-medium" style="white-space: nowrap; color: var(--md-sys-color-on-surface-variant)">{{ coach }} · Coach</span><span style="box-sizing: border-box; margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px 0 6px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); white-space: nowrap; line-height: 16px"><span style="display: flex; flex: none; align-items: center; width: 16px; height: 16px"><dc-import name="Icon" icon="lock" size="16" hint-size="16px,16px"></dc-import></span><span class="md-typescale-label-medium" style="font-weight: 700; color: var(--md-sys-color-on-primary)">Only you</span></span></div>
+<span class="md-typescale-body-large" style="color: var(--md-sys-color-on-surface)">{{ text }}</span>
+</div>
+</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"coach": {"editor": "text", "default": "M. Richter"}, "text": {"editor": "text", "default": "Meet at 13:45 in the changing room. Bring both kits, it may rain."}, "private": {"editor": "boolean", "default": false}, "photo": {"editor": "text", "default": ""}, "$preview": {"width": 328, "height": 120}}'>
+// Kicksight CoachNote (decided 15 Dec 2026, option A): one note in "Notes for the team" (Slice 4). One-way, no replies yet.
+// Coach Avatar 32 dp, bottom aligned; bubble surfaceContainer, corners 16 dp with 4 dp next to the picture, 10/14 dp padding;
+// header "<coach> · Coach" labelMedium onSurfaceVariant; text bodyLarge onSurface; 24 dp free on the right (chat feel).
+// private: lime "Only you" badge (primary fill, onPrimary lock + labelMedium Bold, 20 dp, full corner). Accepted exception
+// to the no-badges rule (decided 15 Dec): lime already means "you" (your ring on the pitch and in the list).
+// The private note comes first in the section. TalkBack: "Note from M. Richter, coach, only for you: <text>".
+class Component extends DCLogic {
+renderVals() {
+const priv = this.props.private === true || this.props.private === 'true';
+const coach = String(this.props.coach ?? 'M. Richter'), text = String(this.props.text ?? '');
+return {
+isPrivate: priv, isTeam: !priv, coach: coach, text: text, photo: String(this.props.photo ?? ''),
+spoken: 'Note from ' + coach + ', coach' + (priv ? ', only for you' : '') + ': ' + text
+};
+}
+}
+</script>
+</body>
+</html>

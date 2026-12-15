@@ -12,3 +12,5 @@ B-10,brand,Design the Kicksight logo and typography,Design the Kicksight logo an
 B-11,brand,Sketch sportier versions of the eye-K logo,Sketch sportier versions of the eye-K logo,general,claude-opus-5-5,xhigh,cloud,thread,A0,done,2026-12-13,2026-12-13,354,176916,38975755,888026,18.5396,42,
 B-12,wireframe-screen,Wireframe Slices 2 to 4,Wireframe Slices 2 to 4,general,claude-opus-5-5,medium,cloud,thread,A0,done,2026-12-14,2026-12-14,11177,282749,73366283,1115913,29.4565,69,
 B-13,ds-component,Build the Android design system,Build the Android design system,general,claude-opus-5-5,medium,cloud,thread,A0,done,2026-12-14,2026-12-15,168862,538377,176720859,1948179,61.8498,88,
+T-20261215-01,tooling,Set up token usage monitoring,Monitor and optimize token spending,general,claude-opus-5-5,medium,cloud,task,A0,done,2026-12-15,2026-12-15,253,104408,28633027,295817,10.2780,20,0
+T-20261215-02,ds-component,"Coach row, pitch spot and coach note",Build coach and pitch components,general,,,cloud,task,A1,done,2026-12-15,2026-12-15,4513,110011,35689391,404688,12.6700,23,0

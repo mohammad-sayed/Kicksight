@@ -1,6 +1,6 @@
 # Android design system
 
-**Status:** Started 14 Dec 2026. Foundations are done; the components below cover the match screen of Slices 1–4. The coach row, the pitch spot and the coach note bubble come next.
+**Status:** Started 14 Dec 2026. Foundations are done; the components below cover the match screen of Slices 1–4.
 
 Material 3 Expressive, themed with the Kicksight brand. Every colour, type style and shape keeps its Material 3 token name, so each value maps one to one onto Jetpack Compose: `--md-sys-color-primary` is `MaterialTheme.colorScheme.primary`, `.md-typescale-title-large` is `MaterialTheme.typography.titleLarge`. Tokens start at the M3 default and change only when the design needs it; the Colours board shows the default next to every brand value.
 
@@ -38,9 +38,15 @@ Each board shows the component in light and dark, its spec (which token each par
 | My status card | `MyStatusCard(status, shirtNumber) { InfoRow(…) }` and `ShirtNumber(number, numberColor)` | [PNG](my-status-card.png) · [board](source/MyStatus.dc.html) · [ShirtNumber](source/ShirtNumber.dc.html) · [MyStatusCard](source/MyStatusCard.dc.html) |
 | What changed card | `WhatChangedCard(since, forYou, match, squad, onGotIt)` | [PNG](what-changed-card.png) · [board](source/WhatChanged.dc.html) · [WhatChangedCard](source/WhatChangedCard.dc.html) |
 | Squad list row | `SquadRow(player, isYou)`, an M3 `ListItem`, with `Avatar(player, captain, isYou)` | [PNG](squad-list-row.png) · [board](source/SquadList.dc.html) · [SquadRow](source/SquadRow.dc.html) · [Avatar](source/Avatar.dc.html) |
+| Pitch spot | One player on the Formation pitch: picture, split plate with shirt number and surname, cut by width inside equal slots | [PNG](pitch-spot.png) · [source](source/PitchSpots.dc.html) |
+| Coach row and coach note | The coach row, and coach notes as grey bubbles with a lime Only you badge on a private note | [PNG](coach-row-and-coach-note.png) · [source](source/Coach.dc.html) |
 
 ## About the source files
 
 The `.dc.html` files are Claude Design canvas files: components are imported with `dc-import`, and every file links the shared token file. They render only on the canvas (the canvas runtime and uploaded images, such as the logo, are not in the repository), so use the PNGs to look and the source to see exactly what changed.
 
 All names, clubs and venues in the designs are fictional.
+
+## Credits
+
+Stand-in player pictures on the Pitch spot and Coach boards: [football player icon from Flaticon](https://www.flaticon.com/free-icon/football-player_607445), recoloured. They are under Flaticon's licence, not this repository's Apache-2.0 licence.

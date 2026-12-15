@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PitchSpot component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<sc-if value="{{ notYou }}" hint-placeholder-val="{{ true }}"><div aria-label="{{ spoken }}" style="box-sizing: border-box; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; max-width: {{ slot }}px">
+<dc-import name="Avatar" player="{{ name }}" captain="{{ captain }}" you="false" photo="{{ photo }}" size="40" hint-size="40px,40px"></dc-import>
+<span aria-hidden="true" style="box-sizing: border-box; display: flex; align-items: center; max-width: 100%; height: 20px; border-radius: 6px; overflow: hidden; background: var(--ks-color-player-label); color: var(--ks-color-on-player-label)">
+<span style="box-sizing: border-box; flex: none; display: flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; background: var(--ks-color-player-number); color: var(--ks-color-on-player-number); font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 14px; line-height: 16px">{{ number }}</span>
+<span class="md-typescale-label-small" style="min-width: 0; padding: 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ks-color-on-player-label)">{{ surname }}</span>
+</span>
+</div></sc-if>
+<sc-if value="{{ isYou }}" hint-placeholder-val="{{ false }}"><div aria-label="{{ spoken }}" style="box-sizing: border-box; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; max-width: {{ slot }}px">
+<dc-import name="Avatar" player="{{ name }}" captain="{{ captain }}" you="true" photo="{{ photo }}" size="40" hint-size="40px,40px"></dc-import>
+<span aria-hidden="true" style="box-sizing: border-box; display: flex; align-items: center; max-width: 100%; height: 20px; border-radius: 6px; overflow: hidden; background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary)">
+<span style="box-sizing: border-box; flex: none; display: flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; background: var(--ks-color-on-player-number); color: var(--ks-color-player-number); font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 14px; line-height: 16px">{{ number }}</span>
+<span class="md-typescale-label-small" style="min-width: 0; padding: 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--md-sys-color-on-primary); font-weight: 700">{{ surname }}</span>
+</span>
+</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"player": {"editor": "text", "default": "D. Weber"}, "number": {"editor": "int", "default": 10, "min": 1, "max": 99}, "position": {"editor": "text", "default": "Attacking midfielder"}, "captain": {"editor": "boolean", "default": false}, "you": {"editor": "boolean", "default": false}, "photo": {"editor": "text", "default": ""}, "slot": {"editor": "int", "default": 75, "min": 56, "max": 160}, "$preview": {"width": 96, "height": 72}}'>
+// Kicksight PitchSpot (decided 15 Dec 2026): one player on the Formation pitch (Slices 2-4).
+// Avatar 40 dp (photo or initials, C badge, your ring), then a one-line label 20 dp high, corner 6 dp:
+// split plate (option B2): number segment playerNumber/onPlayerNumber in the brand typeface Black 900, 14; then the
+// SURNAME only (labelSmall, onPlayerLabel) on playerLabel (black 55 %). Yours: plate primary/onPrimary, name bold,
+// number segment flipped (onPlayerNumber fill, playerNumber text).
+// Width: each line of the formation splits the pitch into equal slots (8 dp from the pitch edge, 4 dp between slots);
+// the label never grows past its slot (slot prop, dp) and the name is cut with an ellipsis BY WIDTH
+// (Compose: maxLines = 1, overflow = TextOverflow.Ellipsis), never by character count.
+// The pitch is drawn in the light scheme in both modes (KicksightTheme(darkTheme = false) around the pitch).
+// TalkBack: one label per spot with the full name and position (spoken).
+class Component extends DCLogic {
+renderVals() {
+const you = this.props.you === true || this.props.you === 'true';
+const captain = this.props.captain === true || this.props.captain === 'true';
+const name = String(this.props.player ?? 'D. Weber'), num = Number(this.props.number ?? 10), pos = String(this.props.position ?? 'Attacking midfielder');
+const surname = name.includes('. ') ? name.split('. ').slice(1).join('. ') : name;
+return {
+isYou: you, notYou: !you, name: name, surname: surname, number: num, captain: captain,
+photo: String(this.props.photo ?? ''), slot: Number(this.props.slot ?? 75),
+spoken: name + (you ? ', you' : '') + ', number ' + num + ', ' + pos + (captain ? ', captain' : '')
+};
+}
+}
+</script>
+</body>
+</html>

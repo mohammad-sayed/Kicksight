@@ -320,6 +320,21 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 
 **Outcome:** Token spend is measured per day and per task, with a baseline to compare the first optimization against.
 
+### 2026-12-15 · Coach and pitch components
+
+**Phase:** Design
+
+- Added the coach row, the pitch spot and the coach note to the Android design system.
+- The pitch spot has a split plate below the picture: shirt number on its own segment, so it is easy to notice, and surname beside it. Only surnames are used, and a long one is cut by width with an ellipsis. Every player gets an equal slot with padding, so a label never touches the pitch edge.
+- Coach notes are grey bubbles. A private note carries a lime "Only you" badge, so it stands out from notes to the whole team.
+- Added 2 colour tokens for the number segment and removed 5 unused ones.
+
+**Tools:** Claude Design canvas, Claude Code (cloud thread + Remote Control)
+
+**Evidence:** [Android design system](Design/System/Android/README.md) · [pitch spot](Design/System/Android/pitch-spot.png) · [coach row and coach note](Design/System/Android/coach-row-and-coach-note.png)
+
+**Outcome:** The coach row, pitch spot and coach note, the last components listed as coming next, now have boards and source.
+
 <!--
 Template for new entries. Copy it below the last entry.
 

@@ -71,13 +71,10 @@
   /* Kicksight extended colours (KicksightTheme.colors) */
   --ks-color-pitch: #2E4A3B;
   --ks-color-pitch-lines: rgba(247, 242, 234, 0.7);
-  --ks-color-player-dot: #F4F4C8;
-  --ks-color-on-player-dot: #2E4A3B;
-  --ks-color-player-self-ring: var(--md-sys-color-primary);
-  --ks-color-player-self-fill: #151515;
-  --ks-color-on-player-self: #FFFFFF;
   --ks-color-player-label: rgba(0, 0, 0, 0.55);
   --ks-color-on-player-label: #FFFFFF;
+  --ks-color-player-number: #FFFFFF;
+  --ks-color-on-player-number: #151515;
 }
 
 .ks-theme-dark {
@@ -141,13 +138,10 @@
   /* Kicksight extended colours (KicksightTheme.colors) */
   --ks-color-pitch: #2E4A3B;
   --ks-color-pitch-lines: rgba(247, 242, 234, 0.7);
-  --ks-color-player-dot: #F4F4C8;
-  --ks-color-on-player-dot: #2E4A3B;
-  --ks-color-player-self-ring: var(--md-sys-color-primary);
-  --ks-color-player-self-fill: #151515;
-  --ks-color-on-player-self: #FFFFFF;
   --ks-color-player-label: rgba(0, 0, 0, 0.55);
   --ks-color-on-player-label: #FFFFFF;
+  --ks-color-player-number: #FFFFFF;
+  --ks-color-on-player-number: #151515;
 }
 
 :root {
