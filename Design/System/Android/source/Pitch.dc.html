@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pitch board</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<div class="doc " style="width: 1440px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="doc-eyebrow">Section 5 · Components</div><h1 class="doc-h1">Pitch board</h1><p class="doc-lead">The Formation view of the Squad section (Slices 2–4), attacking upwards. Decided 15 Dec (option B): the layout comes from the formation’s lines, and lines of one or two players stay central. Each pitch below is the PitchBoard component with the four debug formations; every player on it is a PitchSpot. You are D. Weber (captain).</p></div>
+<div style="display: flex; gap: 24px; flex-wrap: wrap">
+<div class="ks-theme-light" style="width: 328px; box-sizing: content-box; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant); padding-bottom: 8px">4-2-3-1</span><div style="display: flex; align-items: baseline"><h2 class="md-typescale-title-medium" style="margin: 0; font-weight: 700">Squad</h2><span style="margin-left: auto; font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 28px; line-height: 32px">4-2-3-1</span></div><span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-surface-variant); padding-bottom: 12px">Updated Fri 5 Mar, 21:42</span><dc-import name="PitchBoard" formation="4-2-3-1" expand="true" hint-size="328px,480px"></dc-import></div><div class="ks-theme-light" style="width: 328px; box-sizing: content-box; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant); padding-bottom: 8px">4-4-2</span><div style="display: flex; align-items: baseline"><h2 class="md-typescale-title-medium" style="margin: 0; font-weight: 700">Squad</h2><span style="margin-left: auto; font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 28px; line-height: 32px">4-4-2</span></div><span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-surface-variant); padding-bottom: 12px">Updated Fri 5 Mar, 21:42</span><dc-import name="PitchBoard" formation="4-4-2" expand="true" hint-size="328px,480px"></dc-import></div><div class="ks-theme-light" style="width: 328px; box-sizing: content-box; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant); padding-bottom: 8px">3-5-2</span><div style="display: flex; align-items: baseline"><h2 class="md-typescale-title-medium" style="margin: 0; font-weight: 700">Squad</h2><span style="margin-left: auto; font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 28px; line-height: 32px">3-5-2</span></div><span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-surface-variant); padding-bottom: 12px">Updated Fri 5 Mar, 21:42</span><dc-import name="PitchBoard" formation="3-5-2" expand="true" hint-size="328px,480px"></dc-import></div><div class="ks-theme-light" style="width: 328px; box-sizing: content-box; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant); padding-bottom: 8px">5-3-2</span><div style="display: flex; align-items: baseline"><h2 class="md-typescale-title-medium" style="margin: 0; font-weight: 700">Squad</h2><span style="margin-left: auto; font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 28px; line-height: 32px">5-3-2</span></div><span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-surface-variant); padding-bottom: 12px">Updated Fri 5 Mar, 21:42</span><dc-import name="PitchBoard" formation="5-3-2" expand="true" hint-size="328px,480px"></dc-import></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="doc-h2">Spec</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 16%">Part</th><th scope="col" style="width: 42%">Tokens and values</th><th scope="col" style="width: 42%">Note</th></tr></thead>
+<tbody><tr><th scope="row" style="text-align: left; font-weight: 500">Pitch</th><td><span class="doc-code">ks pitch · corner medium · fillMaxWidth + aspectRatio(0.68f)</span></td><td>328 × 480 dp on a 360 dp screen; a real pitch is 68:105</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Markings</th><td><span class="doc-code">ks pitchLines · 1.5 dp</span></td><td>Touchline 8 dp in, halfway line, centre circle 80 dp, both penalty boxes</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Scheme</th><td><span class="doc-code">light scheme in both modes</span></td><td>KicksightTheme(darkTheme = false) around the pitch</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Formation data</th><td><span class="doc-code">lines from the attack down + goalkeeper</span></td><td>No x/y per player; the layout comes from the data, not a fixed eleven</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Rows</th><td><span class="doc-code">attack 9 % · back line 71 % · goalkeeper 87 %</span></td><td>Lines in between are spaced evenly (4-2-3-1: 9, 30, 50, 71)</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Slots</th><td><span class="doc-code">16 dp from the pitch edge · 4 dp between</span></td><td>Lines of 3 or more split the width equally (5 across: 56 dp)</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Short lines</th><td><span class="doc-code">lines of 1–2 use the 4-across slot (71 dp), centred</span></td><td>Decided 15 Dec (option B): pairs stand at about 38 % / 62 %, not out on the wings</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Line of five</th><td><span class="doc-code">surname gets about 24 dp, ellipsis</span></td><td>Accepted 15 Dec; full name stays in the List view and TalkBack</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Expand</th><td><span class="doc-code">IconButton · ks playerLabel 32 dp · open_in_full 20 dp · ks onPlayerLabel</span></td><td>48 dp touch target, top right; opens the full-screen formation. Tapping the pitch does the same</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">TalkBack</th><td><span class="doc-code">heading “Starting eleven” (screen readers only) · one list item per spot</span></td><td>The pitch has no visible “Starting eleven” heading; the List view keeps it</td></tr></tbody>
+</table>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="doc-h2">Code</h2>
+<pre class="doc-code" style="margin: 0; padding: 16px; border-radius: 12px; background: var(--doc-panel, #F6F5F2); white-space: pre-wrap; font-size: 12px; line-height: 18px">data class Formation(
+    val name: String,                     // &quot;4-2-3-1&quot;
+    val lines: List&lt;List&lt;MatchPlayer&gt;&gt;,   // from the attack down
+    val goalkeeper: MatchPlayer,
+)
+
+private val Inset = 16.dp
+private val Gutter = 4.dp
+
+/** Lines of 1-2 keep the 4-across slot and stay central (decided 15 Dec, option B). */
+fun slotWidth(pitchWidth: Dp, count: Int): Dp {
+    val n = if (count &lt;= 2) 4 else count
+    return (pitchWidth - Inset * 2 - Gutter * (n - 1)) / n
+}
+
+/** Vertical centre of each line as a fraction of the pitch height, keeper last. */
+fun rowFractions(lineCount: Int): List&lt;Float&gt; =
+    List(lineCount) { i -&gt; 0.09f + i * (0.71f - 0.09f) / (lineCount - 1) } + 0.87f
+
+@Composable
+fun PitchBoard(formation: Formation, you: PlayerId?, onExpand: () -&gt; Unit, modifier: Modifier = Modifier) {
+    KicksightTheme(darkTheme = false) {
+        val ks = KicksightTheme.colors
+        BoxWithConstraints(
+            modifier.fillMaxWidth().aspectRatio(0.68f)
+                .clip(MaterialTheme.shapes.medium).background(ks.pitch)
+                .clickable(onClickLabel = &quot;Open full screen&quot;, onClick = onExpand),
+        ) {
+            PitchMarkings(Modifier.matchParentSize())    // Canvas, ks.pitchLines, 1.5 dp
+            val lines = formation.lines + listOf(listOf(formation.goalkeeper))
+            lines.zip(rowFractions(formation.lines.size)).forEach { (line, y) -&gt;
+                val slot = slotWidth(maxWidth, line.size)
+                val rowWidth = slot * line.size + Gutter * (line.size - 1)
+                Row(
+                    Modifier.align(Alignment.TopCenter).width(rowWidth)
+                        .offset { IntOffset(0, (constraints.maxHeight * y).roundToInt() - 19.dp.roundToPx()) },
+                    horizontalArrangement = Arrangement.spacedBy(Gutter),
+                ) {
+                    line.forEach { p -&gt;
+                        Box(Modifier.width(slot), contentAlignment = Alignment.TopCenter) {
+                            PitchSpot(p.player, isYou = p.player.id == you, slot = slot)
+                        }
+                    }
+                }
+            }
+            IconButton(
+                onClick = onExpand, modifier = Modifier.align(Alignment.TopEnd).padding(12.dp),
+                colors = IconButtonDefaults.iconButtonColors(containerColor = ks.playerLabel, contentColor = ks.onPlayerLabel),
+            ) { Icon(Icons.Outlined.OpenInFull, contentDescription = &quot;Open the formation full screen&quot;, Modifier.size(20.dp)) }
+        }
+    }
+}</pre>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

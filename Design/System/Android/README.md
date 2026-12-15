@@ -39,6 +39,7 @@ Each board shows the component in light and dark, its spec (which token each par
 | What changed card | `WhatChangedCard(since, forYou, match, squad, onGotIt)` | [PNG](what-changed-card.png) · [board](source/WhatChanged.dc.html) · [WhatChangedCard](source/WhatChangedCard.dc.html) |
 | Squad list row | `SquadRow(player, isYou)`, an M3 `ListItem`, with `Avatar(player, captain, isYou)` | [PNG](squad-list-row.png) · [board](source/SquadList.dc.html) · [SquadRow](source/SquadRow.dc.html) · [Avatar](source/Avatar.dc.html) |
 | Pitch spot | One player on the Formation pitch: picture, split plate with shirt number and surname, cut by width inside equal slots | [PNG](pitch-spot.png) · [source](source/PitchSpots.dc.html) |
+| Pitch board | `PitchBoard(formation, you, onExpand)`: the Formation view. A formation is its lines from the attack down; lines of one or two players stay central | [board](source/Pitch.dc.html) · [PitchBoard](source/PitchBoard.dc.html) (no PNG yet) |
 | Coach row and coach note | The coach row, and coach notes as grey bubbles with a lime Only you badge on a private note | [PNG](coach-row-and-coach-note.png) · [source](source/Coach.dc.html) |
 
 ## About the source files
