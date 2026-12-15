@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MyStatusCard component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<sc-if value="{{ is_starting }}" hint-placeholder-val="{{ true }}"><section aria-label="My status" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border: 0">
+<span class="md-typescale-label-large" style="color: var(--md-sys-color-on-primary)">My status</span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 class="md-typescale-title-large" style="margin: 0; color: var(--md-sys-color-on-primary)">You’re in the starting eleven</h2>
+<dc-import name="ShirtNumber" tone="primary" number="{{ number }}" hint-size="48px,48px"></dc-import>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+<sc-if value="{{ hasPosition }}" hint-placeholder-val="{{ true }}"><dc-import name="InfoRow" tone="primary" leading="position" tag="{{ tag }}" label="{{ position }}" hint-size="100%,32px"></dc-import></sc-if>
+<sc-if value="{{ captain }}" hint-placeholder-val="{{ false }}"><dc-import name="InfoRow" tone="primary" leading="captain" label="Captain" hint-size="100%,32px"></dc-import></sc-if>
+<sc-for list="{{ duties }}" as="d" hint-placeholder-count="1"><dc-import name="InfoRow" tone="primary" leading="icon" icon="sports_soccer" label="{{ d.label }}" supporting="{{ d.sup }}" hint-size="100%,32px"></dc-import></sc-for>
+<sc-if value="{{ hasReady }}" hint-placeholder-val="{{ false }}"><dc-import name="InfoRow" tone="primary" leading="icon" icon="timer" label="{{ readyLabel }}" supporting="Could be earlier or later" hint-size="100%,48px"></dc-import></sc-if>
+</div>
+</section></sc-if>
+<sc-if value="{{ is_bench }}" hint-placeholder-val="{{ false }}"><section aria-label="My status" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border: 2px solid var(--md-sys-color-primary)">
+<span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface-variant)">My status</span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 class="md-typescale-title-large" style="margin: 0; color: var(--md-sys-color-on-surface)">You’re on the bench</h2>
+<dc-import name="ShirtNumber" tone="surface" number="{{ number }}" hint-size="48px,48px"></dc-import>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+<sc-if value="{{ hasPosition }}" hint-placeholder-val="{{ true }}"><dc-import name="InfoRow" tone="surface" leading="position" tag="{{ tag }}" label="{{ position }}" hint-size="100%,32px"></dc-import></sc-if>
+<sc-if value="{{ captain }}" hint-placeholder-val="{{ false }}"><dc-import name="InfoRow" tone="surface" leading="captain" label="Captain" hint-size="100%,32px"></dc-import></sc-if>
+<sc-for list="{{ duties }}" as="d" hint-placeholder-count="1"><dc-import name="InfoRow" tone="surface" leading="icon" icon="sports_soccer" label="{{ d.label }}" supporting="{{ d.sup }}" hint-size="100%,32px"></dc-import></sc-for>
+<sc-if value="{{ hasReady }}" hint-placeholder-val="{{ false }}"><dc-import name="InfoRow" tone="surface" leading="icon" icon="timer" label="{{ readyLabel }}" supporting="Could be earlier or later" hint-size="100%,48px"></dc-import></sc-if>
+</div>
+</section></sc-if>
+<sc-if value="{{ is_notSelected }}" hint-placeholder-val="{{ false }}"><section aria-label="My status" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); border: 0">
+<span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface-variant)">My status</span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 class="md-typescale-title-large" style="margin: 0; color: var(--md-sys-color-on-surface)">Not in the squad this match</h2>
+
+</div>
+<p class="md-typescale-body-medium" style="margin: 0; color: var(--md-sys-color-on-surface-variant)">You can still see who’s playing below.</p>
+
+</section></sc-if>
+<sc-if value="{{ is_notAnnounced }}" hint-placeholder-val="{{ false }}"><section aria-label="My status" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); border: 0">
+<span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface-variant)">My status</span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 class="md-typescale-title-large" style="margin: 0; color: var(--md-sys-color-on-surface)">Squad not announced yet</h2>
+
+</div>
+<p class="md-typescale-body-medium" style="margin: 0; color: var(--md-sys-color-on-surface-variant)">The squad and your status appear here as soon as the coach publishes them.</p>
+
+</section></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"status": {"editor": "enum", "default": "starting", "options": ["starting", "bench", "notSelected", "notAnnounced"]}, "number": {"editor": "int", "default": 10, "min": 1, "max": 99}, "tag": {"editor": "text", "default": "AM"}, "position": {"editor": "text", "default": "Attacking midfielder"}, "captain": {"editor": "boolean", "default": true}, "duties": {"editor": "text", "default": "Free kicks"}, "readyFrom": {"editor": "int", "default": 0, "min": 0, "max": 90}, "$preview": {"width": 328, "height": 220}}'>
+// Kicksight MyStatusCard (decided 15 Dec 2026, option B "status colours"). Every colour is a literal token name:
+// starting     = primary fill, onPrimary content (Compose: colorScheme.primary / onPrimary)
+// bench        = surface fill, onSurface content, 2 dp primary outline (accepted exception to "lime is a fill only")
+// notSelected  = surfaceContainer fill, onSurface content (decided 15 Dec, replaces the ks warm grey). No shirt (no shirt in this match)
+// notAnnounced = surfaceContainerHighest, onSurface. Assumption, not decided yet. No shirt.
+// Shape corner large (16 dp), padding 16 dp. Rows are InfoRow (tone primary on the lime card), the shirt is ShirtNumber.
+// duties: comma separated; "Long throws|Added by coach" adds a second line.
+class Component extends DCLogic {
+renderVals() {
+const status = this.props.status ?? 'starting';
+const playing = status === 'starting' || status === 'bench';
+const duties = String(this.props.duties ?? '').split(',').map((s) => s.trim()).filter((s) => s)
+.map((s) => { const p = s.split('|'); return { label: p[0], sup: p[1] ?? '' }; });
+const ready = Number(this.props.readyFrom ?? 0);
+const tag = String(this.props.tag ?? '');
+return {
+is_starting: status === 'starting', is_bench: status === 'bench', is_notSelected: status === 'notSelected', is_notAnnounced: status === 'notAnnounced',
+number: Number(this.props.number ?? 10), hasPosition: tag !== '', tag: tag, position: this.props.position ?? '',
+captain: playing && (this.props.captain === true || this.props.captain === 'true'),
+duties: playing ? duties : [], hasReady: status === 'bench' && ready > 0, readyLabel: 'Be ready from minute ' + ready
+};
+}
+}
+</script>
+</body>
+</html>

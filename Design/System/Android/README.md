@@ -35,6 +35,7 @@ Each board shows the component in light and dark, its spec (which token each par
 | Button | `KicksightButton(…)` wrapping the M3 buttons, plus the neutral "Got it" button | [PNG](buttons.png) · [board](source/Buttons.dc.html) · [Button](source/Button.dc.html) |
 | Toggle group | `KicksightToggleGroup(…)` of M3 Expressive `ToggleButton`s | [PNG](toggle-group.png) · [board](source/Toggles.dc.html) · [ToggleGroup](source/ToggleGroup.dc.html) |
 | Info row | `InfoRow(label, leading, supporting, colors)` | [PNG](info-row.png) · [board](source/InfoRows.dc.html) · [InfoRow](source/InfoRow.dc.html) |
+| My status card | `MyStatusCard(status, shirtNumber) { InfoRow(…) }` and `ShirtNumber(number, numberColor)` | [PNG](my-status-card.png) · [board](source/MyStatus.dc.html) · [ShirtNumber](source/ShirtNumber.dc.html) · [MyStatusCard](source/MyStatusCard.dc.html) |
 
 ## About the source files
 

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My status card</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<div class="doc " style="width: 1440px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="doc-eyebrow">Section 5 · Components</div><h1 class="doc-h1">My status card</h1><p class="doc-lead">The card that tells a player where they stand for the next match. Its colour follows the status (decided 15 Dec, from COLORS.md); inside it are the ShirtNumber and InfoRow components. Every card below is the MyStatusCard component: change its status prop to see the others.</p></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 840px">
+<div class="ks-theme-light" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Light</span><dc-import name="MyStatusCard" status="starting" number="{{ 10 }}" tag="AM" position="Attacking midfielder" captain="{{ true }}" duties="Free kicks,Long throws|Added by coach" hint-size="100%,196px"></dc-import><dc-import name="MyStatusCard" status="bench" number="{{ 15 }}" tag="RW" position="Right winger" captain="{{ false }}" duties="" ready-from="{{ 60 }}" hint-size="100%,196px"></dc-import><dc-import name="MyStatusCard" status="notSelected" number="{{ 7 }}" hint-size="100%,110px"></dc-import><dc-import name="MyStatusCard" status="notAnnounced"  hint-size="100%,110px"></dc-import></div>
+<div class="ks-theme-dark" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Dark</span><dc-import name="MyStatusCard" status="starting" number="{{ 10 }}" tag="AM" position="Attacking midfielder" captain="{{ true }}" duties="Free kicks,Long throws|Added by coach" hint-size="100%,196px"></dc-import><dc-import name="MyStatusCard" status="bench" number="{{ 15 }}" tag="RW" position="Right winger" captain="{{ false }}" duties="" ready-from="{{ 60 }}" hint-size="100%,196px"></dc-import><dc-import name="MyStatusCard" status="notSelected" number="{{ 7 }}" hint-size="100%,110px"></dc-import><dc-import name="MyStatusCard" status="notAnnounced"  hint-size="100%,110px"></dc-import></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="doc-h2">Spec</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 22%">Part</th><th scope="col" style="width: 38%">Tokens</th><th scope="col" style="width: 40%">Note</th></tr></thead>
+<tbody><tr><th scope="row" style="text-align: left; font-weight: 500">Starting</th><td><span class="doc-code">primary fill · onPrimary</span></td><td>Lime (COLORS.md). Rows and shirt use tone primary</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Bench</th><td><span class="doc-code">surface fill · onSurface · 2 dp primary outline</span></td><td>Lime outline: accepted exception to “lime is a fill only” (15 Dec). Low contrast on white, so the title carries the status</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Not selected</th><td><span class="doc-code">surfaceContainer · onSurface</span></td><td>Neutral grey, an M3 role (decided 15 Dec; replaced the Kicksight warm grey). No shirt: there is no shirt in this match</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Squad not announced</th><td><span class="doc-code">surfaceContainerHighest · onSurface</span></td><td>Assumption, not decided yet. No shirt</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Muted text</th><td><span class="doc-code">onSurfaceVariant; onPrimary on lime</span></td><td>onSurfaceVariant on lime is 4.3:1, below 4.5:1, so lime cards use onPrimary only</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Shape, padding</th><td><span class="doc-code">corner large (16 dp), 16 dp</span></td><td>Header gap 6 dp, rows 4 dp apart</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Title</th><td><span class="doc-code">titleLarge (brand, Bold 700)</span></td><td>Sentence case</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Shirt</th><td><span class="doc-code">ShirtNumber, 48 dp, filled</span></td><td>Number in the container colour, brand Black 900 at 20</td></tr></tbody>
+</table>
+<p class="doc-p doc-muted">Decided 15 Dec: status colours (option B) over a neutral card or lime for starters only. Shirt number hidden when not selected. Copy: “Not in the squad this match”, because a team can play twice in one week.</p>
+<p class="doc-p doc-muted">Every colour in these components is written as its token name (no computed values), so the inspector shows the token. Accessibility: status is never colour alone, the title says it in words. The card title is a heading for TalkBack; the shirt reads “Shirt number 10”.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="doc-h2">Code</h2>
+<pre class="doc-code" style="margin: 0; padding: 16px; border-radius: 12px; background: var(--doc-panel, #F6F5F2); white-space: pre-wrap; font-size: 12px; line-height: 18px">enum class SquadStatus { Starting, Bench, NotSelected, NotAnnounced }
+
+@Composable
+fun MyStatusCard(status: SquadStatus, shirtNumber: Int, modifier: Modifier = Modifier,
+                 rows: @Composable ColumnScope.(InfoRowColors) -&gt; Unit = {}) {
+    val cs = MaterialTheme.colorScheme
+    val (container, content, muted) = when (status) {
+        Starting -&gt; Triple(cs.primary, cs.onPrimary, cs.onPrimary)
+        Bench -&gt; Triple(cs.surface, cs.onSurface, cs.onSurfaceVariant)
+        NotSelected -&gt; Triple(cs.surfaceContainer, cs.onSurface, cs.onSurfaceVariant)
+        NotAnnounced -&gt; Triple(cs.surfaceContainerHighest, cs.onSurface, cs.onSurfaceVariant)
+    }
+    Card(
+        modifier = modifier.semantics { heading() },
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = container, contentColor = content),
+        border = if (status == Bench) BorderStroke(2.dp, cs.primary) else null,
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(R.string.my_status), style = MaterialTheme.typography.labelLarge, color = muted)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(status.title(), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                if (status == Starting || status == Bench) ShirtNumber(shirtNumber, numberColor = container)
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                rows(InfoRowDefaults.colors(content = content, supporting = muted, badgeLetter = container))
+            }
+        }
+    }
+}</pre>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2020}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
