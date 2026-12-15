@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ToggleGroup component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<div role="radiogroup" aria-label="{{ groupLabel }}" style="display: flex; gap: 2px; width: {{ width }}">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="2">
+<sc-if value="{{ it.on }}" hint-placeholder-val="{{ true }}"><button type="button" role="radio" aria-checked="true" onClick="{{ it.pick }}" class="md-typescale-label-large" style="box-sizing: border-box; flex: {{ flex }}; display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; margin: 0; border: 0; border-radius: {{ it.radius }}; background: var(--md-sys-color-on-surface); color: var(--md-sys-color-surface); white-space: nowrap; cursor: pointer">{{ it.label }}</button></sc-if>
+<sc-if value="{{ it.off }}" hint-placeholder-val="{{ false }}"><button type="button" role="radio" aria-checked="false" onClick="{{ it.pick }}" class="md-typescale-label-large" style="box-sizing: border-box; flex: {{ flex }}; display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; margin: 0; border: 0; border-radius: {{ it.radius }}; background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface-variant); white-space: nowrap; cursor: pointer">{{ it.label }}</button></sc-if>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"options": {"editor": "text", "default": "Formation,List"}, "selected": {"editor": "int", "default": 0, "min": 0, "max": 4}, "fill": {"editor": "boolean", "default": true}, "groupLabel": {"editor": "text", "default": "Squad view"}, "$preview": {"width": 358, "height": 40}}'>
+// Kicksight ToggleGroup = M3 Expressive connected button group, small (Compose Material 3 1.5):
+// ToggleButton per option, shapes from ButtonGroupDefaults.connectedLeading/Middle/TrailingButtonShapes(),
+// 40 dp high, 2 dp between (ConnectedButtonGroupSmallTokens), checked = full round, inner corners = shape small.
+// Single select: semantics role = RadioButton. Replaces the old SegmentedButton.
+// Colours (decided 14 Dec 2026): checked = onSurface fill + surface label (ink, white in dark),
+// unchecked = surfaceContainer (Kicksight neutral grey) + onSurfaceVariant. Lime stays for real actions only.
+// Compose: ToggleButtonDefaults.toggleButtonColors(containerColor = surfaceContainer, contentColor = onSurfaceVariant,
+//          checkedContainerColor = onSurface, checkedContentColor = surface)
+const FULL = 'var(--md-sys-shape-corner-full)', SMALL = 'var(--md-sys-shape-corner-small)';
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { picked: null }; }
+renderVals() {
+const opts = String(this.props.options ?? 'Formation,List').split(',').map((s) => s.trim()).filter((s) => s);
+const start = Number(this.props.selected ?? 0);
+const sel = this.state.picked ?? start;
+const last = opts.length - 1;
+return {
+groupLabel: this.props.groupLabel ?? 'Squad view',
+width: (this.props.fill ?? true) === true || this.props.fill === 'true' ? '100%' : 'auto',
+flex: (this.props.fill ?? true) === true || this.props.fill === 'true' ? '1 1 0' : '0 0 auto',
+items: opts.map((label, i) => {
+const checked = i === sel;
+let radius = SMALL;
+if (checked) radius = FULL;
+else if (i === 0 && last > 0) radius = FULL + ' ' + SMALL + ' ' + SMALL + ' ' + FULL;
+else if (i === last && last > 0) radius = SMALL + ' ' + FULL + ' ' + FULL + ' ' + SMALL;
+else if (last === 0) radius = FULL;
+return {
+label: label, on: checked, off: !checked, radius: radius,
+pick: () => this.setState({ picked: i })
+};
+})
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Toggle group</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<div class="doc " style="width: 1440px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="doc-eyebrow">Section 5 · Components</div><h1 class="doc-h1">Toggle group</h1><p class="doc-lead">The Formation | List switch. Material 3 Expressive replaces segmented buttons with a connected button group (one ToggleButton per option). Size and shape are the M3 defaults; only the colours are Kicksight. Every toggle here is the ToggleGroup component; click one to try it.</p></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div class="ks-theme-light" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Light · on the page</span><div style="width: 100%; display: flex; flex-direction: column; gap: 16px"><dc-import name="ToggleGroup"  hint-size="100%,40px"></dc-import><dc-import name="ToggleGroup" selected="{{ 1 }}" hint-size="100%,40px"></dc-import><dc-import name="ToggleGroup" options="Formation,List,Bench" group-label="Shape example" hint-size="100%,40px"></dc-import><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Third row: middle-button shape only, not used yet.</span></div></div>
+<div class="ks-theme-dark" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Dark · on the page</span><div style="width: 100%; display: flex; flex-direction: column; gap: 16px"><dc-import name="ToggleGroup"  hint-size="100%,40px"></dc-import><dc-import name="ToggleGroup" selected="{{ 1 }}" hint-size="100%,40px"></dc-import><dc-import name="ToggleGroup" options="Formation,List,Bench" group-label="Shape example" hint-size="100%,40px"></dc-import><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Third row: middle-button shape only, not used yet.</span></div></div>
+<div class="ks-theme-light" style="background: var(--md-sys-color-surface-container-highest); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Light · on a card</span><div style="width: 100%; display: flex; flex-direction: column; gap: 16px"><dc-import name="ToggleGroup"  hint-size="100%,40px"></dc-import><dc-import name="ToggleGroup" selected="{{ 1 }}" hint-size="100%,40px"></dc-import><dc-import name="ToggleGroup" options="Formation,List,Bench" group-label="Shape example" hint-size="100%,40px"></dc-import><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Third row: middle-button shape only, not used yet.</span></div></div>
+<div class="ks-theme-dark" style="background: var(--md-sys-color-surface-container-highest); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Dark · on a card</span><div style="width: 100%; display: flex; flex-direction: column; gap: 16px"><dc-import name="ToggleGroup"  hint-size="100%,40px"></dc-import><dc-import name="ToggleGroup" selected="{{ 1 }}" hint-size="100%,40px"></dc-import><dc-import name="ToggleGroup" options="Formation,List,Bench" group-label="Shape example" hint-size="100%,40px"></dc-import><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Third row: middle-button shape only, not used yet.</span></div></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="doc-h2">Tokens</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 24%">Part</th><th scope="col" style="width: 24%">Kicksight</th><th scope="col" style="width: 22%">M3 default</th><th scope="col" style="width: 30%">Note</th></tr></thead>
+<tbody><tr><th scope="row" style="text-align: left; font-weight: 500">Selected fill</th><td><span class="doc-code">onSurface</span></td><td><span class="doc-code">primary</span></td><td>Ink in light, near-white in dark</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Selected label</th><td><span class="doc-code">surface</span></td><td><span class="doc-code">onPrimary</span></td><td>White in light, black in dark</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Unselected fill</th><td><span class="doc-code">surfaceContainer</span></td><td><span class="doc-code">surfaceContainer</span></td><td>Kicksight neutral grey (#EFEEEA / #262626), not lavender</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Unselected label</th><td><span class="doc-code">onSurfaceVariant</span></td><td><span class="doc-code">onSurfaceVariant</span></td><td>Brand ink-muted</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Outer corners, selected button</th><td><span class="doc-code">shape corner full</span></td><td><span class="doc-code">same</span></td><td>M3 default</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Inner corners</th><td><span class="doc-code">shape corner small (8 dp)</span></td><td><span class="doc-code">same</span></td><td>M3 default</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Height, gap</th><td><span class="doc-code">40 dp, 2 dp</span></td><td><span class="doc-code">same</span></td><td>ConnectedButtonGroupSmallTokens</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Label</th><td><span class="doc-code">labelLarge (Roboto 500)</span></td><td><span class="doc-code">same</span></td><td>M3 default</td></tr></tbody>
+</table>
+<p class="doc-p doc-muted">Decided 14 Dec: the selected button is ink, not lime, because lime is kept for real actions and switching a view is not one. The unselected grey is quiet on a card; the selected button carries the state.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="doc-h2">Use and code</h2>
+<p class="doc-p">Slice 2, Squad: Formation | List. Formation is the default and the last choice is remembered. Use it only when one option is always selected.</p>
+<pre class="doc-code" style="margin: 0; padding: 16px; border-radius: 12px; background: var(--doc-panel, #F6F5F2); white-space: pre-wrap; font-size: 12px; line-height: 18px">ToggleButton(
+    checked = selected == index,
+    onCheckedChange = { onSelect(index) },
+    // first: connectedLeadingButtonShapes(), last: connectedTrailingButtonShapes()
+    shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(),
+    colors = ToggleButtonDefaults.toggleButtonColors(
+        containerColor = colorScheme.surfaceContainer,
+        contentColor = colorScheme.onSurfaceVariant,
+        checkedContainerColor = colorScheme.onSurface,
+        checkedContentColor = colorScheme.surface,
+    ),
+    modifier = Modifier.weight(1f).semantics { role = Role.RadioButton },
+) { Text(label) }</pre>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1220}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
