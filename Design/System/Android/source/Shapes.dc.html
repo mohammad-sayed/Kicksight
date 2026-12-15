@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shapes</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<div class="doc " style="width: 1440px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="doc-eyebrow">Section 4</div><h1 class="doc-h1">Shapes</h1><p class="doc-lead">The Material 3 Expressive corner scale as in Compose’s Shapes class. All values are still the M3 default. largeIncreased, extraLargeIncreased and extraExtraLarge are the Expressive additions.</p></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px"><div class="doc-card" style="display: flex; flex-direction: column; gap: 12px; padding: 20px">
+<div style="height: 136px; display: flex; align-items: center; justify-content: center"><div style="width: 136px; height: 136px; background: var(--md-sys-color-primary); border-radius: var(--md-sys-shape-corner-none)"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="doc-h3">none · 0 dp</span>
+<span class="doc-code doc-muted">shapes.none</span>
+<span class="doc-code doc-muted">--md-sys-shape-corner-none</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="badge badge-default">M3 default</span></div>
+<span class="doc-small"><span class="doc-muted">Not used yet</span></span>
+</div>
+</div><div class="doc-card" style="display: flex; flex-direction: column; gap: 12px; padding: 20px">
+<div style="height: 136px; display: flex; align-items: center; justify-content: center"><div style="width: 136px; height: 136px; background: var(--md-sys-color-primary); border-radius: var(--md-sys-shape-corner-extra-small)"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="doc-h3">extraSmall · 4 dp</span>
+<span class="doc-code doc-muted">shapes.extraSmall</span>
+<span class="doc-code doc-muted">--md-sys-shape-corner-extra-small</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="badge badge-default">M3 default</span></div>
+<span class="doc-small"><span class="doc-muted">Not used yet</span></span>
+</div>
+</div><div class="doc-card" style="display: flex; flex-direction: column; gap: 12px; padding: 20px">
+<div style="height: 136px; display: flex; align-items: center; justify-content: center"><div style="width: 136px; height: 136px; background: var(--md-sys-color-primary); border-radius: var(--md-sys-shape-corner-small)"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="doc-h3">small · 8 dp</span>
+<span class="doc-code doc-muted">shapes.small</span>
+<span class="doc-code doc-muted">--md-sys-shape-corner-small</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="badge badge-default">M3 default</span></div>
+<span class="doc-small"><span>Button / XS, S pressed</span></span>
+</div>
+</div><div class="doc-card" style="display: flex; flex-direction: column; gap: 12px; padding: 20px">
+<div style="height: 136px; display: flex; align-items: center; justify-content: center"><div style="width: 136px; height: 136px; background: var(--md-sys-color-primary); border-radius: var(--md-sys-shape-corner-medium)"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="doc-h3">medium · 12 dp</span>
+<span class="doc-code doc-muted">shapes.medium</span>
+<span class="doc-code doc-muted">--md-sys-shape-corner-medium</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="badge badge-default">M3 default</span></div>
+<span class="doc-small"><span>Button / XS, S square, Button / M pressed</span></span>
+</div>
+</div><div class="doc-card" style="display: flex; flex-direction: column; gap: 12px; padding: 20px">
+<div style="height: 136px; display: flex; align-items: center; justify-content: center"><div style="width: 136px; height: 136px; background: var(--md-sys-color-primary); border-radius: var(--md-sys-shape-corner-large)"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="doc-h3">large · 16 dp</span>
+<span class="doc-code doc-muted">shapes.large</span>
+<span class="doc-code doc-muted">--md-sys-shape-corner-large</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="badge badge-default">M3 default</span></div>
+<span class="doc-small"><span>Button / M square, Button / L, XL pressed</span></span>
+</div>
+</div><div class="doc-card" style="display: flex; flex-direction: column; gap: 12px; padding: 20px">
+<div style="height: 136px; display: flex; align-items: center; justify-content: center"><div style="width: 136px; height: 136px; background: var(--md-sys-color-primary); border-radius: var(--md-sys-shape-corner-large-increased)"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="doc-h3">largeIncreased · 20 dp</span>
+<span class="doc-code doc-muted">shapes.largeIncreased</span>
+<span class="doc-code doc-muted">--md-sys-shape-corner-large-increased</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="badge badge-default">M3 default</span><span class="badge badge-expressive">Expressive</span></div>
+<span class="doc-small"><span class="doc-muted">Not used yet</span></span>
+</div>
+</div><div class="doc-card" style="display: flex; flex-direction: column; gap: 12px; padding: 20px">
+<div style="height: 136px; display: flex; align-items: center; justify-content: center"><div style="width: 136px; height: 136px; background: var(--md-sys-color-primary); border-radius: var(--md-sys-shape-corner-extra-large)"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="doc-h3">extraLarge · 28 dp</span>
+<span class="doc-code doc-muted">shapes.extraLarge</span>
+<span class="doc-code doc-muted">--md-sys-shape-corner-extra-large</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="badge badge-default">M3 default</span></div>
+<span class="doc-small"><span>Button / L, XL square</span></span>
+</div>
+</div><div class="doc-card" style="display: flex; flex-direction: column; gap: 12px; padding: 20px">
+<div style="height: 136px; display: flex; align-items: center; justify-content: center"><div style="width: 136px; height: 136px; background: var(--md-sys-color-primary); border-radius: var(--md-sys-shape-corner-extra-large-increased)"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="doc-h3">extraLargeIncreased · 32 dp</span>
+<span class="doc-code doc-muted">shapes.extraLargeIncreased</span>
+<span class="doc-code doc-muted">--md-sys-shape-corner-extra-large-increased</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="badge badge-default">M3 default</span><span class="badge badge-expressive">Expressive</span></div>
+<span class="doc-small"><span class="doc-muted">Not used yet</span></span>
+</div>
+</div><div class="doc-card" style="display: flex; flex-direction: column; gap: 12px; padding: 20px">
+<div style="height: 136px; display: flex; align-items: center; justify-content: center"><div style="width: 136px; height: 136px; background: var(--md-sys-color-primary); border-radius: var(--md-sys-shape-corner-extra-extra-large)"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="doc-h3">extraExtraLarge · 48 dp</span>
+<span class="doc-code doc-muted">shapes.extraExtraLarge</span>
+<span class="doc-code doc-muted">--md-sys-shape-corner-extra-extra-large</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="badge badge-default">M3 default</span><span class="badge badge-expressive">Expressive</span></div>
+<span class="doc-small"><span class="doc-muted">Not used yet</span></span>
+</div>
+</div><div class="doc-card" style="display: flex; flex-direction: column; gap: 12px; padding: 20px">
+<div style="height: 136px; display: flex; align-items: center; justify-content: center"><div style="width: 136px; height: 136px; background: var(--md-sys-color-primary); border-radius: var(--md-sys-shape-corner-full)"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="doc-h3">full · Full</span>
+<span class="doc-code doc-muted">shapes.full</span>
+<span class="doc-code doc-muted">--md-sys-shape-corner-full</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="badge badge-default">M3 default</span></div>
+<span class="doc-small"><span>Button / round (all sizes)</span></span>
+</div>
+</div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div class="doc-panel" style="display: flex; flex-direction: column; gap: 16px">
+<span class="doc-h3">Component-only corners</span>
+<p class="doc-p doc-muted">Used inside M3 components (sheets, drawers, menus) and not part of MaterialTheme.shapes. Shown for reference.</p>
+<div style="display: flex; gap: 24px; flex-wrap: wrap"><div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><div style="width: 96px; height: 64px; background: var(--md-sys-color-on-surface); border-radius: 4px 4px 0 0"></div><span class="doc-code">extraSmallTop</span><span class="doc-small doc-muted">4 4 0 0 dp</span></div><div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><div style="width: 96px; height: 64px; background: var(--md-sys-color-on-surface); border-radius: 16px 16px 0 0"></div><span class="doc-code">largeTop</span><span class="doc-small doc-muted">16 16 0 0 dp</span></div><div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><div style="width: 96px; height: 64px; background: var(--md-sys-color-on-surface); border-radius: 16px 0 0 16px"></div><span class="doc-code">largeStart</span><span class="doc-small doc-muted">16 0 0 16 dp</span></div><div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><div style="width: 96px; height: 64px; background: var(--md-sys-color-on-surface); border-radius: 0 16px 16px 0"></div><span class="doc-code">largeEnd</span><span class="doc-small doc-muted">0 16 16 0 dp</span></div><div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><div style="width: 96px; height: 64px; background: var(--md-sys-color-on-surface); border-radius: 28px 28px 0 0"></div><span class="doc-code">extraLargeTop</span><span class="doc-small doc-muted">28 28 0 0 dp</span></div></div>
+</div>
+<div class="doc-panel" style="display: flex; flex-direction: column; gap: 8px">
+<span class="doc-h3">Expressive shape library</span>
+<p class="doc-p">Material 3 Expressive also adds 35 morphable shapes in Compose (MaterialShapes: Cookie, Clover, Sunny, Pill, Burst and others) for avatars, image crops and loading indicators. None is used yet; pick one only when a screen needs it.</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

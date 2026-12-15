@@ -1,13 +1,13 @@
 # Kicksight (Design)
 
-**Status:** Slices 1–4 wireframed; colours decided, rest of the brand in progress
+**Status:** Slices 1–4 wireframed; brand decided except the error colour; Android design system in progress
 
 | Folder | Holds |
 |---|---|
 | [`Brand/`](Brand/README.md) | App name, colours, typography, app icon and voice, shared by every client |
 | [`Wireframes/`](Wireframes/) | Low-fidelity screen flows, one per slice |
 | `Layout/` | Final screen layouts, one per slice, once the brand is set |
-| `System/` | Design tokens and shared components that each client maps to its own UI toolkit |
+| [`System/`](System/Android/README.md) | Design tokens and shared components that each client maps to its own UI toolkit (Android first) |
 
 Designs are drawn in Claude Design and exported here as PNG (to view) and HTML (to diff). The canvas is the editing source; re-export after each change.
 
@@ -17,6 +17,10 @@ Designs are drawn in Claude Design and exported here as PNG (to view) and HTML (
 - Slice 2, formation and my position: [PNG](Wireframes/slice-02-formation.png) · [HTML](Wireframes/slice-02-formation.html)
 - Slice 3, what changed for me: [PNG](Wireframes/slice-03-what-changed.png) · [HTML](Wireframes/slice-03-what-changed.html)
 - Slice 4, my duties: [PNG](Wireframes/slice-04-my-duties.png) · [HTML](Wireframes/slice-04-my-duties.html)
+
+## Android design system
+
+- [Tokens, foundations and components](System/Android/README.md), Material 3 Expressive with the Kicksight brand
 
 ## Brand
 

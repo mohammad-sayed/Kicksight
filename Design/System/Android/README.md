@@ -1,0 +1,32 @@
+# Android design system
+
+**Status:** Started 14 Dec 2026. Foundations are done; components are added one at a time.
+
+Material 3 Expressive, themed with the Kicksight brand. Every colour, type style and shape keeps its Material 3 token name, so each value maps one to one onto Jetpack Compose: `--md-sys-color-primary` is `MaterialTheme.colorScheme.primary`, `.md-typescale-title-large` is `MaterialTheme.typography.titleLarge`. Tokens start at the M3 default and change only when the design needs it; the Colours board shows the default next to every brand value.
+
+Drawn in Claude Design. Each board is exported here as a PNG (to view) and its source (to diff), like the [wireframes](../../Wireframes/). The canvas stays the editing source.
+
+## Rules
+
+1. Components and screens use tokens only, never a raw colour or size. Raw values live only in the Colours, Typography and Shapes boards.
+2. Each token lives once, in [`source/theme/m3-tokens.css`](source/theme/m3-tokens.css). Change it there and every board follows, in light and dark.
+3. Before changing a token, check the components listed under "Used by" on the Colours board.
+4. Names must compile in Compose: Material 3 role names, plus a few `KicksightTheme.colors` extras for the pitch. No invented aliases.
+5. Dynamic colour is off: the brand palette is fixed on every device.
+6. Lime (`primary`) is a fill only. Where M3 draws primary as text or a thin line, Kicksight uses `onSurface`.
+
+## Foundations
+
+| Board | Shows | Files |
+|---|---|---|
+| Overview | What the system is, its rules, and how design names map to Compose | [PNG](overview.png) · [source](source/Main.dc.html) |
+| App icon | Adaptive, themed and small sizes, splash screen | [PNG](app-icon.png) · [source](source/AppIcon.dc.html) |
+| Typography | The 15 M3 type styles and their Expressive emphasized twins, brand font on Display, Headline and Title Large | [PNG](typography.png) · [source](source/Typography.dc.html) |
+| Colours | Every M3 colour role in light and dark, the M3 default next to each brand value, plus the pitch colours | [PNG](colours.png) · [source](source/Colors.dc.html) |
+| Shapes | The M3 Expressive corner scale | [PNG](shapes.png) · [source](source/Shapes.dc.html) |
+
+## About the source files
+
+The `.dc.html` files are Claude Design canvas files: components are imported with `dc-import`, and every file links the shared token file. They render only on the canvas (the canvas runtime and uploaded images, such as the logo, are not in the repository), so use the PNGs to look and the source to see exactly what changed.
+
+All names, clubs and venues in the designs are fictional.

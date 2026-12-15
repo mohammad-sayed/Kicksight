@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colours</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<div class="doc " style="width: 1440px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="doc-eyebrow">Section 3</div><h1 class="doc-h1">Colours</h1><p class="doc-lead">Every Material 3 colour role, in light and dark, with the same names Compose uses. Nine roles carry decided brand values from COLORS.md; the rest show their Material 3 default until the design needs them. Dynamic colour is off.</p></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px"><div class="ks-theme-light" style="background: #FFFFFF; color: #151515; border: 1px solid var(--doc-line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
+<span class="doc-h2" style="color: #151515">Light scheme</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column; gap: 4px"><div class="tile" style="background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); height: 72px"><span style="font-weight: 500">primary ·  Brand</span><span class="doc-code" style="opacity: 0.85">#CDDC39</span></div><div class="tile" style="background: var(--md-sys-color-on-primary); color: var(--md-sys-color-primary); height: 44px"><span style="font-weight: 500">onPrimary ·  Brand</span><span class="doc-code" style="opacity: 0.85">#151515</span></div><div class="tile" style="background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); height: 72px"><span style="font-weight: 500">primaryContainer</span><span class="doc-code" style="opacity: 0.85">#EADDFF</span></div><div class="tile" style="background: var(--md-sys-color-on-primary-container); color: var(--md-sys-color-primary-container); height: 44px"><span style="font-weight: 500">onPrimaryContainer</span><span class="doc-code" style="opacity: 0.85">#4F378B</span></div></div><div style="display: flex; flex-direction: column; gap: 4px"><div class="tile" style="background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary); height: 72px"><span style="font-weight: 500">secondary</span><span class="doc-code" style="opacity: 0.85">#625B71</span></div><div class="tile" style="background: var(--md-sys-color-on-secondary); color: var(--md-sys-color-secondary); height: 44px"><span style="font-weight: 500">onSecondary</span><span class="doc-code" style="opacity: 0.85">#FFFFFF</span></div><div class="tile" style="background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); height: 72px"><span style="font-weight: 500">secondaryContainer</span><span class="doc-code" style="opacity: 0.85">#E8DEF8</span></div><div class="tile" style="background: var(--md-sys-color-on-secondary-container); color: var(--md-sys-color-secondary-container); height: 44px"><span style="font-weight: 500">onSecondaryContainer</span><span class="doc-code" style="opacity: 0.85">#4A4458</span></div></div><div style="display: flex; flex-direction: column; gap: 4px"><div class="tile" style="background: var(--md-sys-color-tertiary); color: var(--md-sys-color-on-tertiary); height: 72px"><span style="font-weight: 500">tertiary</span><span class="doc-code" style="opacity: 0.85">#7D5260</span></div><div class="tile" style="background: var(--md-sys-color-on-tertiary); color: var(--md-sys-color-tertiary); height: 44px"><span style="font-weight: 500">onTertiary</span><span class="doc-code" style="opacity: 0.85">#FFFFFF</span></div><div class="tile" style="background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); height: 72px"><span style="font-weight: 500">tertiaryContainer</span><span class="doc-code" style="opacity: 0.85">#FFD8E4</span></div><div class="tile" style="background: var(--md-sys-color-on-tertiary-container); color: var(--md-sys-color-tertiary-container); height: 44px"><span style="font-weight: 500">onTertiaryContainer</span><span class="doc-code" style="opacity: 0.85">#633B48</span></div></div><div style="display: flex; flex-direction: column; gap: 4px"><div class="tile" style="background: var(--md-sys-color-error); color: var(--md-sys-color-on-error); height: 72px"><span style="font-weight: 500">error</span><span class="doc-code" style="opacity: 0.85">#B3261E</span></div><div class="tile" style="background: var(--md-sys-color-on-error); color: var(--md-sys-color-error); height: 44px"><span style="font-weight: 500">onError</span><span class="doc-code" style="opacity: 0.85">#FFFFFF</span></div><div class="tile" style="background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); height: 72px"><span style="font-weight: 500">errorContainer</span><span class="doc-code" style="opacity: 0.85">#F9DEDC</span></div><div class="tile" style="background: var(--md-sys-color-on-error-container); color: var(--md-sys-color-error-container); height: 44px"><span style="font-weight: 500">onErrorContainer</span><span class="doc-code" style="opacity: 0.85">#8C1D18</span></div></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div class="tile" style="background: var(--md-sys-color-surface-dim); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceDim</span><span class="doc-code" style="opacity: 0.85">#DED8E1</span></div><div class="tile" style="background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surface ·  Brand</span><span class="doc-code" style="opacity: 0.85">#FFFFFF</span></div><div class="tile" style="background: var(--md-sys-color-surface-bright); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceBright</span><span class="doc-code" style="opacity: 0.85">#FEF7FF</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px"><div class="tile" style="background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceContainerLowest</span><span class="doc-code" style="opacity: 0.85">#FFFFFF</span></div><div class="tile" style="background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceContainerLow</span><span class="doc-code" style="opacity: 0.85">#F7F2FA</span></div><div class="tile" style="background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceContainer ·  Brand</span><span class="doc-code" style="opacity: 0.85">#EFEEEA</span></div><div class="tile" style="background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceContainerHigh</span><span class="doc-code" style="opacity: 0.85">#ECE6F0</span></div><div class="tile" style="background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceContainerHighest ·  Brand</span><span class="doc-code" style="opacity: 0.85">#F6F5F2</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><div class="tile" style="background: var(--md-sys-color-on-surface); color: var(--md-sys-color-surface); height: 56px"><span style="font-weight: 500">onSurface ·  Brand</span><span class="doc-code" style="opacity: 0.85">#151515</span></div><div class="tile" style="background: var(--md-sys-color-on-surface-variant); color: var(--md-sys-color-surface); height: 56px"><span style="font-weight: 500">onSurfaceVariant ·  Brand</span><span class="doc-code" style="opacity: 0.85">#5E5E5E</span></div><div class="tile" style="background: var(--md-sys-color-outline); color: var(--md-sys-color-surface); height: 56px"><span style="font-weight: 500">outline</span><span class="doc-code" style="opacity: 0.85">#79747E</span></div><div class="tile" style="background: var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">outlineVariant ·  Brand</span><span class="doc-code" style="opacity: 0.85">#E6E4DF</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><div class="tile" style="background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); height: 56px"><span style="font-weight: 500">inverseSurface</span><span class="doc-code" style="opacity: 0.85">#322F35</span></div><div class="tile" style="background: var(--md-sys-color-inverse-on-surface); color: var(--md-sys-color-inverse-surface); height: 56px"><span style="font-weight: 500">inverseOnSurface</span><span class="doc-code" style="opacity: 0.85">#F5EFF7</span></div><div class="tile" style="background: var(--md-sys-color-inverse-primary); color: var(--md-sys-color-inverse-surface); height: 56px"><span style="font-weight: 500">inversePrimary</span><span class="doc-code" style="opacity: 0.85">#D0BCFF</span></div><div class="tile" style="background: var(--md-sys-color-scrim); color: var(--md-sys-color-inverse-on-surface); height: 56px"><span style="font-weight: 500">scrim</span><span class="doc-code" style="opacity: 0.85">#000000</span></div></div>
+</div><div class="ks-theme-dark" style="background: #000000; color: #F5F5F5;  border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
+<span class="doc-h2" style="color: #F5F5F5">Dark scheme</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column; gap: 4px"><div class="tile" style="background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); height: 72px"><span style="font-weight: 500">primary ·  Brand</span><span class="doc-code" style="opacity: 0.85">#CDDC39</span></div><div class="tile" style="background: var(--md-sys-color-on-primary); color: var(--md-sys-color-primary); height: 44px"><span style="font-weight: 500">onPrimary ·  Brand</span><span class="doc-code" style="opacity: 0.85">#151515</span></div><div class="tile" style="background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); height: 72px"><span style="font-weight: 500">primaryContainer</span><span class="doc-code" style="opacity: 0.85">#4F378B</span></div><div class="tile" style="background: var(--md-sys-color-on-primary-container); color: var(--md-sys-color-primary-container); height: 44px"><span style="font-weight: 500">onPrimaryContainer</span><span class="doc-code" style="opacity: 0.85">#EADDFF</span></div></div><div style="display: flex; flex-direction: column; gap: 4px"><div class="tile" style="background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary); height: 72px"><span style="font-weight: 500">secondary</span><span class="doc-code" style="opacity: 0.85">#CCC2DC</span></div><div class="tile" style="background: var(--md-sys-color-on-secondary); color: var(--md-sys-color-secondary); height: 44px"><span style="font-weight: 500">onSecondary</span><span class="doc-code" style="opacity: 0.85">#332D41</span></div><div class="tile" style="background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); height: 72px"><span style="font-weight: 500">secondaryContainer</span><span class="doc-code" style="opacity: 0.85">#4A4458</span></div><div class="tile" style="background: var(--md-sys-color-on-secondary-container); color: var(--md-sys-color-secondary-container); height: 44px"><span style="font-weight: 500">onSecondaryContainer</span><span class="doc-code" style="opacity: 0.85">#E8DEF8</span></div></div><div style="display: flex; flex-direction: column; gap: 4px"><div class="tile" style="background: var(--md-sys-color-tertiary); color: var(--md-sys-color-on-tertiary); height: 72px"><span style="font-weight: 500">tertiary</span><span class="doc-code" style="opacity: 0.85">#EFB8C8</span></div><div class="tile" style="background: var(--md-sys-color-on-tertiary); color: var(--md-sys-color-tertiary); height: 44px"><span style="font-weight: 500">onTertiary</span><span class="doc-code" style="opacity: 0.85">#492532</span></div><div class="tile" style="background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); height: 72px"><span style="font-weight: 500">tertiaryContainer</span><span class="doc-code" style="opacity: 0.85">#633B48</span></div><div class="tile" style="background: var(--md-sys-color-on-tertiary-container); color: var(--md-sys-color-tertiary-container); height: 44px"><span style="font-weight: 500">onTertiaryContainer</span><span class="doc-code" style="opacity: 0.85">#FFD8E4</span></div></div><div style="display: flex; flex-direction: column; gap: 4px"><div class="tile" style="background: var(--md-sys-color-error); color: var(--md-sys-color-on-error); height: 72px"><span style="font-weight: 500">error</span><span class="doc-code" style="opacity: 0.85">#F2B8B5</span></div><div class="tile" style="background: var(--md-sys-color-on-error); color: var(--md-sys-color-error); height: 44px"><span style="font-weight: 500">onError</span><span class="doc-code" style="opacity: 0.85">#601410</span></div><div class="tile" style="background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); height: 72px"><span style="font-weight: 500">errorContainer</span><span class="doc-code" style="opacity: 0.85">#8C1D18</span></div><div class="tile" style="background: var(--md-sys-color-on-error-container); color: var(--md-sys-color-error-container); height: 44px"><span style="font-weight: 500">onErrorContainer</span><span class="doc-code" style="opacity: 0.85">#F9DEDC</span></div></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div class="tile" style="background: var(--md-sys-color-surface-dim); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceDim</span><span class="doc-code" style="opacity: 0.85">#141218</span></div><div class="tile" style="background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surface ·  Brand</span><span class="doc-code" style="opacity: 0.85">#000000</span></div><div class="tile" style="background: var(--md-sys-color-surface-bright); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceBright</span><span class="doc-code" style="opacity: 0.85">#3B383E</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px"><div class="tile" style="background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceContainerLowest</span><span class="doc-code" style="opacity: 0.85">#0F0D13</span></div><div class="tile" style="background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceContainerLow</span><span class="doc-code" style="opacity: 0.85">#1D1B20</span></div><div class="tile" style="background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceContainer ·  Brand</span><span class="doc-code" style="opacity: 0.85">#262626</span></div><div class="tile" style="background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceContainerHigh</span><span class="doc-code" style="opacity: 0.85">#2B2930</span></div><div class="tile" style="background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">surfaceContainerHighest ·  Brand</span><span class="doc-code" style="opacity: 0.85">#1A1A1A</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><div class="tile" style="background: var(--md-sys-color-on-surface); color: var(--md-sys-color-surface); height: 56px"><span style="font-weight: 500">onSurface ·  Brand</span><span class="doc-code" style="opacity: 0.85">#F5F5F5</span></div><div class="tile" style="background: var(--md-sys-color-on-surface-variant); color: var(--md-sys-color-surface); height: 56px"><span style="font-weight: 500">onSurfaceVariant ·  Brand</span><span class="doc-code" style="opacity: 0.85">#A8A8A8</span></div><div class="tile" style="background: var(--md-sys-color-outline); color: var(--md-sys-color-surface); height: 56px"><span style="font-weight: 500">outline</span><span class="doc-code" style="opacity: 0.85">#938F99</span></div><div class="tile" style="background: var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface); height: 56px"><span style="font-weight: 500">outlineVariant ·  Brand</span><span class="doc-code" style="opacity: 0.85">#2A2A2A</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><div class="tile" style="background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); height: 56px"><span style="font-weight: 500">inverseSurface</span><span class="doc-code" style="opacity: 0.85">#E6E0E9</span></div><div class="tile" style="background: var(--md-sys-color-inverse-on-surface); color: var(--md-sys-color-inverse-surface); height: 56px"><span style="font-weight: 500">inverseOnSurface</span><span class="doc-code" style="opacity: 0.85">#322F35</span></div><div class="tile" style="background: var(--md-sys-color-inverse-primary); color: var(--md-sys-color-inverse-surface); height: 56px"><span style="font-weight: 500">inversePrimary</span><span class="doc-code" style="opacity: 0.85">#6750A4</span></div><div class="tile" style="background: var(--md-sys-color-scrim); color: var(--md-sys-color-inverse-on-surface); height: 56px"><span style="font-weight: 500">scrim</span><span class="doc-code" style="opacity: 0.85">#000000</span></div></div>
+</div></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px"><div class="doc-panel" style="display: flex; flex-direction: column; gap: 8px"><span class="doc-h3">Surface means screen</span><p class="doc-p">In M3, surface is the screen colour. So the brand background maps to background and surface, and the brand surface (cards) maps to surfaceContainerHighest, the role Compose’s filled Card uses.</p></div><div class="doc-panel" style="display: flex; flex-direction: column; gap: 8px"><span class="doc-h3">Primary is a fill, not ink</span><p class="doc-p">Decided 14 Dec: lime stays a fill (1.5:1 as text on white). Where M3 draws primary as text or a thin line (Text and Elevated buttons, focused text fields, progress, checkboxes, tabs), Kicksight components use onSurface. primary keeps its name and value.</p></div><div class="doc-panel" style="display: flex; flex-direction: column; gap: 8px"><span class="doc-h3">Light defaults are Expressive</span><p class="doc-p">Light defaults follow expressiveLightColorScheme(): the on-container roles use tone 30 instead of 10. Dark follows darkColorScheme().</p></div><div class="doc-panel" style="display: flex; flex-direction: column; gap: 8px"><span class="doc-h3">Surface tint</span><p class="doc-p">surfaceTint defaults to primary, so tonal elevation would tint surfaces lime. No component uses it yet.</p></div></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="doc-h2">Primary</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 22%">Role (MaterialTheme.colorScheme)</th><th scope="col" style="width: 14%">Light</th><th scope="col" style="width: 14%">Dark</th><th scope="col" style="width: 9%">Status</th><th scope="col" style="width: 15%">M3 default (light / dark)</th><th scope="col" style="width: 14%">Brand source</th><th scope="col" style="width: 12%">Used by</th></tr></thead>
+<tbody><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">primary</span><span class="doc-code doc-muted">--md-sys-color-primary</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-primary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#CDDC39</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-primary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#CDDC39</span></div></div></td>
+<td><span class="badge badge-brand">Brand</span></td>
+<td><div style="display: flex; gap: 6px; align-items: center"><span class="swatch" style="background: #6750A4"></span><span class="swatch" style="background: #D0BCFF"></span><span class="doc-code doc-muted">#6750A4 / #D0BCFF</span></div></td>
+<td><span class="doc-small">COLORS.md primary</span></td>
+<td><span class="doc-small"><span>Button / Filled, My status card / starting fill, bench outline, Shirt number and Info row / on primary</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onPrimary</span><span class="doc-code doc-muted">--md-sys-color-on-primary</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-primary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#151515</span><span class="doc-small doc-muted">12.1:1 on primary</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-primary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#151515</span><span class="doc-small doc-muted">12.1:1 on primary</span></div></div></td>
+<td><span class="badge badge-brand">Brand</span></td>
+<td><div style="display: flex; gap: 6px; align-items: center"><span class="swatch" style="background: #FFFFFF"></span><span class="swatch" style="background: #381E72"></span><span class="doc-code doc-muted">#FFFFFF / #381E72</span></div></td>
+<td><span class="doc-small">COLORS.md ink-on-primary</span></td>
+<td><span class="doc-small"><span>Button / Filled, My status card / starting content, Info row and Shirt number / on primary</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">primaryContainer</span><span class="doc-code doc-muted">--md-sys-color-primary-container</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-primary-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#EADDFF</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-primary-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#4F378B</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onPrimaryContainer</span><span class="doc-code doc-muted">--md-sys-color-on-primary-container</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-primary-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#4F378B</span><span class="doc-small doc-muted">7.2:1 on primaryContainer</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-primary-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#EADDFF</span><span class="doc-small doc-muted">7.2:1 on primaryContainer</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">inversePrimary</span><span class="doc-code doc-muted">--md-sys-color-inverse-primary</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-inverse-primary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#D0BCFF</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-inverse-primary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#6750A4</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr></tbody>
+</table>
+</div><div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="doc-h2">Secondary</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 22%">Role (MaterialTheme.colorScheme)</th><th scope="col" style="width: 14%">Light</th><th scope="col" style="width: 14%">Dark</th><th scope="col" style="width: 9%">Status</th><th scope="col" style="width: 15%">M3 default (light / dark)</th><th scope="col" style="width: 14%">Brand source</th><th scope="col" style="width: 12%">Used by</th></tr></thead>
+<tbody><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">secondary</span><span class="doc-code doc-muted">--md-sys-color-secondary</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-secondary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#625B71</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-secondary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#CCC2DC</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onSecondary</span><span class="doc-code doc-muted">--md-sys-color-on-secondary</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-secondary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#FFFFFF</span><span class="doc-small doc-muted">6.5:1 on secondary</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-secondary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#332D41</span><span class="doc-small doc-muted">7.7:1 on secondary</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">secondaryContainer</span><span class="doc-code doc-muted">--md-sys-color-secondary-container</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-secondary-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#E8DEF8</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-secondary-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#4A4458</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span>Button / Tonal</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onSecondaryContainer</span><span class="doc-code doc-muted">--md-sys-color-on-secondary-container</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-secondary-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#4A4458</span><span class="doc-small doc-muted">7.2:1 on secondaryContainer</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-secondary-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#E8DEF8</span><span class="doc-small doc-muted">7.2:1 on secondaryContainer</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span>Button / Tonal</span></span></td>
+</tr></tbody>
+</table>
+</div><div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="doc-h2">Tertiary</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 22%">Role (MaterialTheme.colorScheme)</th><th scope="col" style="width: 14%">Light</th><th scope="col" style="width: 14%">Dark</th><th scope="col" style="width: 9%">Status</th><th scope="col" style="width: 15%">M3 default (light / dark)</th><th scope="col" style="width: 14%">Brand source</th><th scope="col" style="width: 12%">Used by</th></tr></thead>
+<tbody><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">tertiary</span><span class="doc-code doc-muted">--md-sys-color-tertiary</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-tertiary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#7D5260</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-tertiary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#EFB8C8</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onTertiary</span><span class="doc-code doc-muted">--md-sys-color-on-tertiary</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-tertiary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#FFFFFF</span><span class="doc-small doc-muted">6.5:1 on tertiary</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-tertiary)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#492532</span><span class="doc-small doc-muted">7.8:1 on tertiary</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">tertiaryContainer</span><span class="doc-code doc-muted">--md-sys-color-tertiary-container</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-tertiary-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#FFD8E4</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-tertiary-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#633B48</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onTertiaryContainer</span><span class="doc-code doc-muted">--md-sys-color-on-tertiary-container</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-tertiary-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#633B48</span><span class="doc-small doc-muted">7.2:1 on tertiaryContainer</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-tertiary-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#FFD8E4</span><span class="doc-small doc-muted">7.2:1 on tertiaryContainer</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr></tbody>
+</table>
+</div><div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="doc-h2">Error</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 22%">Role (MaterialTheme.colorScheme)</th><th scope="col" style="width: 14%">Light</th><th scope="col" style="width: 14%">Dark</th><th scope="col" style="width: 9%">Status</th><th scope="col" style="width: 15%">M3 default (light / dark)</th><th scope="col" style="width: 14%">Brand source</th><th scope="col" style="width: 12%">Used by</th></tr></thead>
+<tbody><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">error</span><span class="doc-code doc-muted">--md-sys-color-error</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-error)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#B3261E</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-error)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#F2B8B5</span></div></div></td>
+<td><span class="badge badge-open">Open</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small">Error colour is still open in COLORS.md</span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onError</span><span class="doc-code doc-muted">--md-sys-color-on-error</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-error)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#FFFFFF</span><span class="doc-small doc-muted">6.5:1 on error</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-error)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#601410</span><span class="doc-small doc-muted">7.7:1 on error</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">errorContainer</span><span class="doc-code doc-muted">--md-sys-color-error-container</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-error-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#F9DEDC</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-error-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#8C1D18</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onErrorContainer</span><span class="doc-code doc-muted">--md-sys-color-on-error-container</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-error-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#8C1D18</span><span class="doc-small doc-muted">7.2:1 on errorContainer</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-error-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#F9DEDC</span><span class="doc-small doc-muted">7.2:1 on errorContainer</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr></tbody>
+</table>
+</div><div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="doc-h2">Surface and background</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 22%">Role (MaterialTheme.colorScheme)</th><th scope="col" style="width: 14%">Light</th><th scope="col" style="width: 14%">Dark</th><th scope="col" style="width: 9%">Status</th><th scope="col" style="width: 15%">M3 default (light / dark)</th><th scope="col" style="width: 14%">Brand source</th><th scope="col" style="width: 12%">Used by</th></tr></thead>
+<tbody><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">background</span><span class="doc-code doc-muted">--md-sys-color-background</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-background)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#FFFFFF</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-background)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#000000</span></div></div></td>
+<td><span class="badge badge-brand">Brand</span></td>
+<td><div style="display: flex; gap: 6px; align-items: center"><span class="swatch" style="background: #FEF7FF"></span><span class="swatch" style="background: #141218"></span><span class="doc-code doc-muted">#FEF7FF / #141218</span></div></td>
+<td><span class="doc-small">COLORS.md background</span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onBackground</span><span class="doc-code doc-muted">--md-sys-color-on-background</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-background)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#151515</span><span class="doc-small doc-muted">18.3:1 on background</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-background)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#F5F5F5</span><span class="doc-small doc-muted">19.3:1 on background</span></div></div></td>
+<td><span class="badge badge-brand">Brand</span></td>
+<td><div style="display: flex; gap: 6px; align-items: center"><span class="swatch" style="background: #1D1B20"></span><span class="swatch" style="background: #E6E0E9"></span><span class="doc-code doc-muted">#1D1B20 / #E6E0E9</span></div></td>
+<td><span class="doc-small">COLORS.md ink</span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">surface</span><span class="doc-code doc-muted">--md-sys-color-surface</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-surface)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#FFFFFF</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-surface)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#000000</span></div></div></td>
+<td><span class="badge badge-brand">Brand</span></td>
+<td><div style="display: flex; gap: 6px; align-items: center"><span class="swatch" style="background: #FEF7FF"></span><span class="swatch" style="background: #141218"></span><span class="doc-code doc-muted">#FEF7FF / #141218</span></div></td>
+<td><span class="doc-small">COLORS.md background (in M3, surface is the screen colour)</span></td>
+<td><span class="doc-small"><span>Toggle group / selected label, Button / Neutral label, Info row / captain badge letter, Shirt number / number, My status card / bench fill</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onSurface</span><span class="doc-code doc-muted">--md-sys-color-on-surface</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-surface)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#151515</span><span class="doc-small doc-muted">18.3:1 on surface</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-surface)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#F5F5F5</span><span class="doc-small doc-muted">19.3:1 on surface</span></div></div></td>
+<td><span class="badge badge-brand">Brand</span></td>
+<td><div style="display: flex; gap: 6px; align-items: center"><span class="swatch" style="background: #1D1B20"></span><span class="swatch" style="background: #E6E0E9"></span><span class="doc-code doc-muted">#1D1B20 / #E6E0E9</span></div></td>
+<td><span class="doc-small">COLORS.md ink</span></td>
+<td><span class="doc-small"><span>Button / Outlined, Button / Text, Button / Elevated, Button / disabled, Icon, Toggle group / selected fill, Button / Neutral fill, Info row / label, icon, position tag, captain badge, Shirt number / shirt, My status card / bench, not selected, not announced</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">surfaceVariant</span><span class="doc-code doc-muted">--md-sys-color-surface-variant</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-surface-variant)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#E7E0EC</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-surface-variant)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#49454F</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onSurfaceVariant</span><span class="doc-code doc-muted">--md-sys-color-on-surface-variant</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-surface-variant)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#5E5E5E</span><span class="doc-small doc-muted">6.5:1 on surface</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-surface-variant)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#A8A8A8</span><span class="doc-small doc-muted">8.8:1 on surface</span></div></div></td>
+<td><span class="badge badge-brand">Brand</span></td>
+<td><div style="display: flex; gap: 6px; align-items: center"><span class="swatch" style="background: #49454F"></span><span class="swatch" style="background: #CAC4D0"></span><span class="doc-code doc-muted">#49454F / #CAC4D0</span></div></td>
+<td><span class="doc-small">COLORS.md ink-muted</span></td>
+<td><span class="doc-small"><span>Icon, Toggle group / unselected label, Info row / second line, My status card / muted text (bench, not selected, not announced)</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">surfaceTint</span><span class="doc-code doc-muted">--md-sys-color-surface-tint</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-surface-tint)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">= primary</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-surface-tint)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">= primary</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">surfaceDim</span><span class="doc-code doc-muted">--md-sys-color-surface-dim</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-surface-dim)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#DED8E1</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-surface-dim)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#141218</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">surfaceBright</span><span class="doc-code doc-muted">--md-sys-color-surface-bright</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-surface-bright)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#FEF7FF</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-surface-bright)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#3B383E</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr></tbody>
+</table>
+</div><div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="doc-h2">Surface containers</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 22%">Role (MaterialTheme.colorScheme)</th><th scope="col" style="width: 14%">Light</th><th scope="col" style="width: 14%">Dark</th><th scope="col" style="width: 9%">Status</th><th scope="col" style="width: 15%">M3 default (light / dark)</th><th scope="col" style="width: 14%">Brand source</th><th scope="col" style="width: 12%">Used by</th></tr></thead>
+<tbody><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">surfaceContainerLowest</span><span class="doc-code doc-muted">--md-sys-color-surface-container-lowest</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-surface-container-lowest)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#FFFFFF</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-surface-container-lowest)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#0F0D13</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">surfaceContainerLow</span><span class="doc-code doc-muted">--md-sys-color-surface-container-low</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-surface-container-low)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#F7F2FA</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-surface-container-low)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#1D1B20</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span>Button / Elevated</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">surfaceContainer</span><span class="doc-code doc-muted">--md-sys-color-surface-container</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-surface-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#EFEEEA</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-surface-container)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#262626</span></div></div></td>
+<td><span class="badge badge-brand">Brand</span></td>
+<td><div style="display: flex; gap: 6px; align-items: center"><span class="swatch" style="background: #F3EDF7"></span><span class="swatch" style="background: #211F26"></span><span class="doc-code doc-muted">#F3EDF7 / #211F26</span></div></td>
+<td><span class="doc-small">Neutral grey instead of M3 lavender (decided 14 Dec, toggle group)</span></td>
+<td><span class="doc-small"><span>Toggle group / unselected fill, My status card / not selected fill</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">surfaceContainerHigh</span><span class="doc-code doc-muted">--md-sys-color-surface-container-high</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-surface-container-high)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#ECE6F0</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-surface-container-high)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#2B2930</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">surfaceContainerHighest</span><span class="doc-code doc-muted">--md-sys-color-surface-container-highest</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-surface-container-highest)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#F6F5F2</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-surface-container-highest)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#1A1A1A</span></div></div></td>
+<td><span class="badge badge-brand">Brand</span></td>
+<td><div style="display: flex; gap: 6px; align-items: center"><span class="swatch" style="background: #E6E0E9"></span><span class="swatch" style="background: #36343B"></span><span class="doc-code doc-muted">#E6E0E9 / #36343B</span></div></td>
+<td><span class="doc-small">COLORS.md surface (cards; Compose Card uses this role)</span></td>
+<td><span class="doc-small"><span>My status card / not announced</span></span></td>
+</tr></tbody>
+</table>
+</div><div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="doc-h2">Outline, inverse and scrim</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 22%">Role (MaterialTheme.colorScheme)</th><th scope="col" style="width: 14%">Light</th><th scope="col" style="width: 14%">Dark</th><th scope="col" style="width: 9%">Status</th><th scope="col" style="width: 15%">M3 default (light / dark)</th><th scope="col" style="width: 14%">Brand source</th><th scope="col" style="width: 12%">Used by</th></tr></thead>
+<tbody><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">outline</span><span class="doc-code doc-muted">--md-sys-color-outline</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-outline)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#79747E</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-outline)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#938F99</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">outlineVariant</span><span class="doc-code doc-muted">--md-sys-color-outline-variant</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-outline-variant)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#E6E4DF</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-outline-variant)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#2A2A2A</span></div></div></td>
+<td><span class="badge badge-brand">Brand</span></td>
+<td><div style="display: flex; gap: 6px; align-items: center"><span class="swatch" style="background: #CAC4D0"></span><span class="swatch" style="background: #49454F"></span><span class="doc-code doc-muted">#CAC4D0 / #49454F</span></div></td>
+<td><span class="doc-small">COLORS.md border</span></td>
+<td><span class="doc-small"><span>Button / Outlined</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">inverseSurface</span><span class="doc-code doc-muted">--md-sys-color-inverse-surface</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-inverse-surface)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#322F35</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-inverse-surface)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#E6E0E9</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">inverseOnSurface</span><span class="doc-code doc-muted">--md-sys-color-inverse-on-surface</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-inverse-on-surface)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#F5EFF7</span><span class="doc-small doc-muted">11.7:1 on inverseSurface</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-inverse-on-surface)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#322F35</span><span class="doc-small doc-muted">10.2:1 on inverseSurface</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">scrim</span><span class="doc-code doc-muted">--md-sys-color-scrim</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-scrim)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#000000</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-scrim)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#000000</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr></tbody>
+</table>
+</div><div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="doc-h2">Fixed (same in light and dark)</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 22%">Role (MaterialTheme.colorScheme)</th><th scope="col" style="width: 14%">Light</th><th scope="col" style="width: 14%">Dark</th><th scope="col" style="width: 9%">Status</th><th scope="col" style="width: 15%">M3 default (light / dark)</th><th scope="col" style="width: 14%">Brand source</th><th scope="col" style="width: 12%">Used by</th></tr></thead>
+<tbody><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">primaryFixed</span><span class="doc-code doc-muted">--md-sys-color-primary-fixed</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-primary-fixed)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#EADDFF</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-primary-fixed)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#EADDFF</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">primaryFixedDim</span><span class="doc-code doc-muted">--md-sys-color-primary-fixed-dim</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-primary-fixed-dim)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#D0BCFF</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-primary-fixed-dim)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#D0BCFF</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onPrimaryFixed</span><span class="doc-code doc-muted">--md-sys-color-on-primary-fixed</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-primary-fixed)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#21005D</span><span class="doc-small doc-muted">13.3:1 on primaryFixed</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-primary-fixed)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#21005D</span><span class="doc-small doc-muted">13.3:1 on primaryFixed</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onPrimaryFixedVariant</span><span class="doc-code doc-muted">--md-sys-color-on-primary-fixed-variant</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-primary-fixed-variant)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#4F378B</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-primary-fixed-variant)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#4F378B</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">secondaryFixed</span><span class="doc-code doc-muted">--md-sys-color-secondary-fixed</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-secondary-fixed)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#E8DEF8</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-secondary-fixed)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#E8DEF8</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">secondaryFixedDim</span><span class="doc-code doc-muted">--md-sys-color-secondary-fixed-dim</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-secondary-fixed-dim)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#CCC2DC</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-secondary-fixed-dim)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#CCC2DC</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onSecondaryFixed</span><span class="doc-code doc-muted">--md-sys-color-on-secondary-fixed</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-secondary-fixed)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#1D192B</span><span class="doc-small doc-muted">13.2:1 on secondaryFixed</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-secondary-fixed)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#1D192B</span><span class="doc-small doc-muted">13.2:1 on secondaryFixed</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onSecondaryFixedVariant</span><span class="doc-code doc-muted">--md-sys-color-on-secondary-fixed-variant</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-secondary-fixed-variant)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#4A4458</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-secondary-fixed-variant)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#4A4458</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">tertiaryFixed</span><span class="doc-code doc-muted">--md-sys-color-tertiary-fixed</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-tertiary-fixed)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#FFD8E4</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-tertiary-fixed)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#FFD8E4</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">tertiaryFixedDim</span><span class="doc-code doc-muted">--md-sys-color-tertiary-fixed-dim</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-tertiary-fixed-dim)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#EFB8C8</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-tertiary-fixed-dim)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#EFB8C8</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onTertiaryFixed</span><span class="doc-code doc-muted">--md-sys-color-on-tertiary-fixed</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-tertiary-fixed)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#31111D</span><span class="doc-small doc-muted">13.2:1 on tertiaryFixed</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-tertiary-fixed)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#31111D</span><span class="doc-small doc-muted">13.2:1 on tertiaryFixed</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onTertiaryFixedVariant</span><span class="doc-code doc-muted">--md-sys-color-on-tertiary-fixed-variant</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-light"><span class="swatch" style="background: var(--md-sys-color-on-tertiary-fixed-variant)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#633B48</span></div></div></td>
+<td><div style="display: flex; gap: 8px; align-items: flex-start"><span class="ks-theme-dark"><span class="swatch" style="background: var(--md-sys-color-on-tertiary-fixed-variant)"></span></span><div style="display: flex; flex-direction: column"><span class="doc-code">#633B48</span></div></div></td>
+<td><span class="badge badge-default">M3 default</span></td>
+<td><span class="doc-small doc-muted">Same as value</span></td>
+<td><span class="doc-small"><span class="doc-muted">–</span></span></td>
+<td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr></tbody>
+</table>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 class="doc-h2">Kicksight extended colours</h2><p class="doc-p doc-muted">Brand tokens with no M3 role. In Compose they live in a KicksightColors class provided next to MaterialTheme.</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 class="doc-h3">Pitch (fixed in both modes)</h3>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 22%">Token (KicksightTheme.colors)</th><th scope="col" style="width: 16%">Light</th><th scope="col" style="width: 16%">Dark</th><th scope="col" style="width: 9%">Status</th><th scope="col" style="width: 25%">Brand source</th><th scope="col" style="width: 12%">Used by</th></tr></thead>
+<tbody><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">pitch</span><span class="doc-code doc-muted">--ks-color-pitch</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-light"><span class="swatch" style="background: var(--ks-color-pitch)"></span></span><span class="doc-code">#2E4A3B</span></div></td><td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-dark"><span class="swatch" style="background: var(--ks-color-pitch)"></span></span><span class="doc-code">#2E4A3B</span></div></td><td><span class="badge badge-ks">Kicksight</span></td><td><span class="doc-small">COLORS.md pitch</span></td><td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">pitchLines</span><span class="doc-code doc-muted">--ks-color-pitch-lines</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-light"><span class="swatch" style="background: var(--ks-color-pitch-lines)"></span></span><span class="doc-code">rgba(247, 242, 234, 0.7)</span></div></td><td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-dark"><span class="swatch" style="background: var(--ks-color-pitch-lines)"></span></span><span class="doc-code">rgba(247, 242, 234, 0.7)</span></div></td><td><span class="badge badge-ks">Kicksight</span></td><td><span class="doc-small">COLORS.md pitch-lines (#F7F2EA at 70%)</span></td><td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">playerDot</span><span class="doc-code doc-muted">--ks-color-player-dot</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-light"><span class="swatch" style="background: var(--ks-color-player-dot)"></span></span><span class="doc-code">#F4F4C8</span></div></td><td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-dark"><span class="swatch" style="background: var(--ks-color-player-dot)"></span></span><span class="doc-code">#F4F4C8</span></div></td><td><span class="badge badge-ks">Kicksight</span></td><td><span class="doc-small">COLORS.md player-dot</span></td><td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onPlayerDot</span><span class="doc-code doc-muted">--ks-color-on-player-dot</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-light"><span class="swatch" style="background: var(--ks-color-on-player-dot)"></span></span><span class="doc-code">#2E4A3B</span></div></td><td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-dark"><span class="swatch" style="background: var(--ks-color-on-player-dot)"></span></span><span class="doc-code">#2E4A3B</span></div></td><td><span class="badge badge-ks">Kicksight</span></td><td><span class="doc-small">COLORS.md player-dot-text</span></td><td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">playerSelfRing</span><span class="doc-code doc-muted">--ks-color-player-self-ring</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-light"><span class="swatch" style="background: var(--ks-color-player-self-ring)"></span></span><span class="doc-code">= primary</span></div></td><td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-dark"><span class="swatch" style="background: var(--ks-color-player-self-ring)"></span></span><span class="doc-code">= primary</span></div></td><td><span class="badge badge-ks">Kicksight</span></td><td><span class="doc-small">COLORS.md player-self: 4px primary ring</span></td><td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">playerSelfFill</span><span class="doc-code doc-muted">--ks-color-player-self-fill</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-light"><span class="swatch" style="background: var(--ks-color-player-self-fill)"></span></span><span class="doc-code">#151515</span></div></td><td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-dark"><span class="swatch" style="background: var(--ks-color-player-self-fill)"></span></span><span class="doc-code">#151515</span></div></td><td><span class="badge badge-ks">Kicksight</span></td><td><span class="doc-small">COLORS.md player-self fill</span></td><td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onPlayerSelf</span><span class="doc-code doc-muted">--ks-color-on-player-self</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-light"><span class="swatch" style="background: var(--ks-color-on-player-self)"></span></span><span class="doc-code">#FFFFFF</span></div></td><td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-dark"><span class="swatch" style="background: var(--ks-color-on-player-self)"></span></span><span class="doc-code">#FFFFFF</span></div></td><td><span class="badge badge-ks">Kicksight</span></td><td><span class="doc-small">COLORS.md player-self initials</span></td><td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">playerLabel</span><span class="doc-code doc-muted">--ks-color-player-label</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-light"><span class="swatch" style="background: var(--ks-color-player-label)"></span></span><span class="doc-code">rgba(0, 0, 0, 0.55)</span></div></td><td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-dark"><span class="swatch" style="background: var(--ks-color-player-label)"></span></span><span class="doc-code">rgba(0, 0, 0, 0.55)</span></div></td><td><span class="badge badge-ks">Kicksight</span></td><td><span class="doc-small">COLORS.md player-label</span></td><td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 2px"><span class="doc-h3">onPlayerLabel</span><span class="doc-code doc-muted">--ks-color-on-player-label</span></div></th>
+<td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-light"><span class="swatch" style="background: var(--ks-color-on-player-label)"></span></span><span class="doc-code">#FFFFFF</span></div></td><td><div style="display: flex; gap: 8px; align-items: center"><span class="ks-theme-dark"><span class="swatch" style="background: var(--ks-color-on-player-label)"></span></span><span class="doc-code">#FFFFFF</span></div></td><td><span class="badge badge-ks">Kicksight</span></td><td><span class="doc-small">COLORS.md player-label text</span></td><td><span class="doc-small"><span class="doc-muted">Not used yet</span></span></td>
+</tr></tbody>
+</table>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6620}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

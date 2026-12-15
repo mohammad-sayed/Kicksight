@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typography</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<div class="doc " style="width: 1440px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="doc-eyebrow">Section 2</div><h1 class="doc-h1">Typography</h1><p class="doc-lead">The Material 3 type scale with the brand font on the brand typeface token. Display, Headline and Title Large read <span class="doc-code">--md-ref-typeface-brand</span>, so one change moved all seven to Big Shoulders Display. Their weights are Bold 700, and Black 900 for the Expressive emphasized twins. Sizes, line heights and tracking are still the M3 defaults.</p></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px"><div class="doc-card" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 8px; align-items: center"><span class="doc-h3">Brand typeface</span><span class="badge badge-brand">Brand</span></div>
+<div class="md-typescale-display-medium">KICKSIGHT 4-2-3-1</div>
+<div class="doc-code">--md-ref-typeface-brand: Big Shoulders Display</div>
+<div class="doc-small doc-muted">M3 default: Roboto (FontFamily.SansSerif). Source: Brand README: display font.</div>
+<div class="doc-small">Used by: Display, Headline, Title Large; Button / Large and XLarge labels</div>
+</div><div class="doc-card" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 8px; align-items: center"><span class="doc-h3">Plain typeface</span><span class="badge badge-default">M3 default</span></div>
+<div class="md-typescale-headline-small" style="font-family: var(--md-ref-typeface-plain)">Roboto Aa Bb 0123</div>
+<div class="doc-code">--md-ref-typeface-plain: Roboto</div>
+<div class="doc-small doc-muted">M3 default: Roboto (FontFamily.SansSerif). Source: Brand README: body uses the system font (Roboto on Android).</div>
+<div class="doc-small">Used by: Title Medium/Small, Body, Label; Button / XS, S, M labels</div>
+</div></div>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 20%">Style (MaterialTheme.typography)</th><th scope="col" style="width: 27%">Regular</th><th scope="col" style="width: 27%">Emphasized (…Emphasized)</th><th scope="col" style="width: 8%">Font, size / line (sp)</th><th scope="col" style="width: 6%">Tracking</th><th scope="col" style="width: 6%">Weight</th><th scope="col" style="width: 6%">Status</th></tr></thead>
+<tbody><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">displayLarge</span><span class="doc-code doc-muted">.md-typescale-display-large</span><span class="doc-small"><span class="doc-muted">Not used yet</span></span></div></th>
+<td><div class="md-typescale-display-large" style="overflow-wrap: anywhere">4-2-3-1</div></td>
+<td><div class="md-typescale-display-large-emphasized" style="overflow-wrap: anywhere">4-2-3-1</div></td>
+<td><span class="doc-code">brand<br>57 / 64</span></td>
+<td><span class="doc-code">-0.25</span></td>
+<td><span class="doc-code">700 / 900</span><br><span class="doc-small doc-muted">M3: 400 / 500</span></td>
+<td><span class="badge badge-brandfont">Brand</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">displayMedium</span><span class="doc-code doc-muted">.md-typescale-display-medium</span><span class="doc-small"><span class="doc-muted">Not used yet</span></span></div></th>
+<td><div class="md-typescale-display-medium" style="overflow-wrap: anywhere">KICKSIGHT</div></td>
+<td><div class="md-typescale-display-medium-emphasized" style="overflow-wrap: anywhere">KICKSIGHT</div></td>
+<td><span class="doc-code">brand<br>45 / 52</span></td>
+<td><span class="doc-code">0</span></td>
+<td><span class="doc-code">700 / 900</span><br><span class="doc-small doc-muted">M3: 400 / 500</span></td>
+<td><span class="badge badge-brandfont">Brand</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">displaySmall</span><span class="doc-code doc-muted">.md-typescale-display-small</span><span class="doc-small"><span class="doc-muted">Not used yet</span></span></div></th>
+<td><div class="md-typescale-display-small" style="overflow-wrap: anywhere">Matchday</div></td>
+<td><div class="md-typescale-display-small-emphasized" style="overflow-wrap: anywhere">Matchday</div></td>
+<td><span class="doc-code">brand<br>36 / 44</span></td>
+<td><span class="doc-code">0</span></td>
+<td><span class="doc-code">700 / 900</span><br><span class="doc-small doc-muted">M3: 400 / 500</span></td>
+<td><span class="badge badge-brandfont">Brand</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">headlineLarge</span><span class="doc-code doc-muted">.md-typescale-headline-large</span><span class="doc-small"><span>Button / XL</span></span></div></th>
+<td><div class="md-typescale-headline-large" style="overflow-wrap: anywhere">vs. TSV Beispielhausen</div></td>
+<td><div class="md-typescale-headline-large-emphasized" style="overflow-wrap: anywhere">vs. TSV Beispielhausen</div></td>
+<td><span class="doc-code">brand<br>32 / 40</span></td>
+<td><span class="doc-code">0</span></td>
+<td><span class="doc-code">700 / 900</span><br><span class="doc-small doc-muted">M3: 400 / 500</span></td>
+<td><span class="badge badge-brandfont">Brand</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">headlineMedium</span><span class="doc-code doc-muted">.md-typescale-headline-medium</span><span class="doc-small"><span class="doc-muted">Not used yet</span></span></div></th>
+<td><div class="md-typescale-headline-medium" style="overflow-wrap: anywhere">vs. TSV Beispielhausen</div></td>
+<td><div class="md-typescale-headline-medium-emphasized" style="overflow-wrap: anywhere">vs. TSV Beispielhausen</div></td>
+<td><span class="doc-code">brand<br>28 / 36</span></td>
+<td><span class="doc-code">0</span></td>
+<td><span class="doc-code">700 / 900</span><br><span class="doc-small doc-muted">M3: 400 / 500</span></td>
+<td><span class="badge badge-brandfont">Brand</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">headlineSmall</span><span class="doc-code doc-muted">.md-typescale-headline-small</span><span class="doc-small"><span>Button / L</span></span></div></th>
+<td><div class="md-typescale-headline-small" style="overflow-wrap: anywhere">vs. TSV Beispielhausen</div></td>
+<td><div class="md-typescale-headline-small-emphasized" style="overflow-wrap: anywhere">vs. TSV Beispielhausen</div></td>
+<td><span class="doc-code">brand<br>24 / 32</span></td>
+<td><span class="doc-code">0</span></td>
+<td><span class="doc-code">700 / 900</span><br><span class="doc-small doc-muted">M3: 400 / 500</span></td>
+<td><span class="badge badge-brandfont">Brand</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">titleLarge</span><span class="doc-code doc-muted">.md-typescale-title-large</span><span class="doc-small"><span class="doc-muted">Not used yet</span></span></div></th>
+<td><div class="md-typescale-title-large" style="overflow-wrap: anywhere">Next match</div></td>
+<td><div class="md-typescale-title-large-emphasized" style="overflow-wrap: anywhere">Next match</div></td>
+<td><span class="doc-code">brand<br>22 / 28</span></td>
+<td><span class="doc-code">0</span></td>
+<td><span class="doc-code">700 / 900</span><br><span class="doc-small doc-muted">M3: 400 / 500</span></td>
+<td><span class="badge badge-brandfont">Brand</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">titleMedium</span><span class="doc-code doc-muted">.md-typescale-title-medium</span><span class="doc-small"><span>Button / M</span></span></div></th>
+<td><div class="md-typescale-title-medium" style="overflow-wrap: anywhere">You’re in the starting eleven</div></td>
+<td><div class="md-typescale-title-medium-emphasized" style="overflow-wrap: anywhere">You’re in the starting eleven</div></td>
+<td><span class="doc-code">plain<br>16 / 24</span></td>
+<td><span class="doc-code">0.15</span></td>
+<td><span class="doc-code">500 / 700</span></td>
+<td><span class="badge badge-default">M3 default</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">titleSmall</span><span class="doc-code doc-muted">.md-typescale-title-small</span><span class="doc-small"><span class="doc-muted">Not used yet</span></span></div></th>
+<td><div class="md-typescale-title-small" style="overflow-wrap: anywhere">Team duties</div></td>
+<td><div class="md-typescale-title-small-emphasized" style="overflow-wrap: anywhere">Team duties</div></td>
+<td><span class="doc-code">plain<br>14 / 20</span></td>
+<td><span class="doc-code">0.1</span></td>
+<td><span class="doc-code">500 / 700</span></td>
+<td><span class="badge badge-default">M3 default</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">bodyLarge</span><span class="doc-code doc-muted">.md-typescale-body-large</span><span class="doc-small"><span class="doc-muted">Not used yet</span></span></div></th>
+<td><div class="md-typescale-body-large" style="overflow-wrap: anywhere">Meet at 13:45 in the changing room.</div></td>
+<td><div class="md-typescale-body-large-emphasized" style="overflow-wrap: anywhere">Meet at 13:45 in the changing room.</div></td>
+<td><span class="doc-code">plain<br>16 / 24</span></td>
+<td><span class="doc-code">0.5</span></td>
+<td><span class="doc-code">400 / 500</span></td>
+<td><span class="badge badge-default">M3 default</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">bodyMedium</span><span class="doc-code doc-muted">.md-typescale-body-medium</span><span class="doc-small"><span class="doc-muted">Not used yet</span></span></div></th>
+<td><div class="md-typescale-body-medium" style="overflow-wrap: anywhere">Press their left back early. Free kicks from the right side are yours.</div></td>
+<td><div class="md-typescale-body-medium-emphasized" style="overflow-wrap: anywhere">Press their left back early. Free kicks from the right side are yours.</div></td>
+<td><span class="doc-code">plain<br>14 / 20</span></td>
+<td><span class="doc-code">0.25</span></td>
+<td><span class="doc-code">400 / 500</span></td>
+<td><span class="badge badge-default">M3 default</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">bodySmall</span><span class="doc-code doc-muted">.md-typescale-body-small</span><span class="doc-small"><span class="doc-muted">Not used yet</span></span></div></th>
+<td><div class="md-typescale-body-small" style="overflow-wrap: anywhere">Updated Fri 5 Mar, 21:42</div></td>
+<td><div class="md-typescale-body-small-emphasized" style="overflow-wrap: anywhere">Updated Fri 5 Mar, 21:42</div></td>
+<td><span class="doc-code">plain<br>12 / 16</span></td>
+<td><span class="doc-code">0.4</span></td>
+<td><span class="doc-code">400 / 500</span></td>
+<td><span class="badge badge-default">M3 default</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">labelLarge</span><span class="doc-code doc-muted">.md-typescale-label-large</span><span class="doc-small"><span>Button / XS, S</span></span></div></th>
+<td><div class="md-typescale-label-large" style="overflow-wrap: anywhere">Got it</div></td>
+<td><div class="md-typescale-label-large-emphasized" style="overflow-wrap: anywhere">Got it</div></td>
+<td><span class="doc-code">plain<br>14 / 20</span></td>
+<td><span class="doc-code">0.1</span></td>
+<td><span class="doc-code">500 / 700</span></td>
+<td><span class="badge badge-default">M3 default</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">labelMedium</span><span class="doc-code doc-muted">.md-typescale-label-medium</span><span class="doc-small"><span class="doc-muted">Not used yet</span></span></div></th>
+<td><div class="md-typescale-label-medium" style="overflow-wrap: anywhere">Captain · Free kicks</div></td>
+<td><div class="md-typescale-label-medium-emphasized" style="overflow-wrap: anywhere">Captain · Free kicks</div></td>
+<td><span class="doc-code">plain<br>12 / 16</span></td>
+<td><span class="doc-code">0.5</span></td>
+<td><span class="doc-code">500 / 700</span></td>
+<td><span class="badge badge-default">M3 default</span></td>
+</tr><tr>
+<th scope="row" style="text-align: left; font-weight: 400"><div style="display: flex; flex-direction: column; gap: 4px"><span class="doc-h3">labelSmall</span><span class="doc-code doc-muted">.md-typescale-label-small</span><span class="doc-small"><span class="doc-muted">Not used yet</span></span></div></th>
+<td><div class="md-typescale-label-small" style="overflow-wrap: anywhere">ONLY YOU</div></td>
+<td><div class="md-typescale-label-small-emphasized" style="overflow-wrap: anywhere">ONLY YOU</div></td>
+<td><span class="doc-code">plain<br>11 / 16</span></td>
+<td><span class="doc-code">0.5</span></td>
+<td><span class="doc-code">500 / 700</span></td>
+<td><span class="badge badge-default">M3 default</span></td>
+</tr></tbody>
+</table>
+<div class="doc-panel" style="display: flex; flex-direction: column; gap: 8px">
+<span class="doc-h3">Brand type decisions</span>
+<p class="doc-p">Decided 14 Dec: brand styles are Bold 700, emphasized Black 900.</p>
+<p class="doc-p">Decided 14 Dec: capitals only on short labels (status banners, tags such as Matchday, the wordmark). Screen titles, opponent names and section headings stay sentence case. A Compose TextStyle has no text-transform, so the component shows <span class="doc-code">text.uppercase()</span> and sets <span class="doc-code">Modifier.clearAndSetSemantics &#123; contentDescription = text &#125;</span> with the original string, so TalkBack reads normal text.</p>
+<p class="doc-p">Decided 14 Dec: Title Large (screen titles) stays on the brand font. Sizes stay at the M3 defaults; a size changes only when a final screen layout shows a problem.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2270}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
