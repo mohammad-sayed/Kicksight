@@ -4,7 +4,7 @@
 
 Material 3 Expressive, themed with the Kicksight brand. Every colour, type style and shape keeps its Material 3 token name, so each value maps one to one onto Jetpack Compose: `--md-sys-color-primary` is `MaterialTheme.colorScheme.primary`, `.md-typescale-title-large` is `MaterialTheme.typography.titleLarge`. Tokens start at the M3 default and change only when the design needs it; the Colours board shows the default next to every brand value.
 
-Drawn in Claude Design. Each board is exported here as a PNG (to view) and its source (to diff), like the [wireframes](../../Wireframes/). The canvas stays the editing source.
+Drawn in Claude Design. Each board has its source here (to diff) and a PNG (to view), like the [wireframes](../../Wireframes/). PNGs are exported only when the project owner asks, so one can be older than its source. The canvas stays the editing source.
 
 ## Rules
 

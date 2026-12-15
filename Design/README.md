@@ -9,7 +9,7 @@
 | `Layout/` | Final screen layouts, one per slice, once the brand is set |
 | [`System/`](System/Android/README.md) | Design tokens and shared components that each client maps to its own UI toolkit (Android first) |
 
-Designs are drawn in Claude Design and exported here as PNG (to view) and HTML (to diff). The canvas is the editing source; re-export after each change.
+Designs are drawn in Claude Design and exported here as PNG (to view) and HTML (to diff). The canvas is the editing source. Export PNGs only when the project owner asks for them, not after each change, so a PNG can be older than its HTML source.
 
 ## Wireframes
 

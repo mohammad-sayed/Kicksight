@@ -11,6 +11,7 @@ Start with the Spec Kit discussion. Walk through a recent match week with the us
 - Design the Android experience and shared behavior first. For the chosen workflow, describe who can publish a decision and what players see after a late change, including when opening an old notification or returning from offline use.
 - Implement Android with mock data before designing and connecting the Kotlin backend. Follow the brief's sequence for the managers' website, iOS app, and players' web design.
 - Keep additional technology choices and the optional AI experiment open until the workflow calls for them. The developer owns design decisions and release approval.
+- Export design PNGs only when the project owner asks for them, never as a routine step after a change. Do not open exported PNGs to check them unless asked: images use a lot of context.
 - Record actual test results, device measurements, and pilot observations when reporting outcomes. After the first Android workflow, use elapsed days and hands-on hours to revisit the estimates.
 
 ## Project journey
