@@ -25,6 +25,14 @@ Drawn in Claude Design. Each board is exported here as a PNG (to view) and its s
 | Colours | Every M3 colour role in light and dark, the M3 default next to each brand value, plus the pitch colours | [PNG](colours.png) · [source](source/Colors.dc.html) |
 | Shapes | The M3 Expressive corner scale | [PNG](shapes.png) · [source](source/Shapes.dc.html) |
 
+## Components
+
+Each board shows the component in light and dark, its spec (which token each part reads) and the matching Compose code.
+
+| Component | In Compose | Files |
+|---|---|---|
+| Icon | `Icon(…)` with Material Symbols; colour comes from `LocalContentColor` | [PNG](icons.png) · [board](source/Icons.dc.html) · [Icon](source/Icon.dc.html) |
+
 ## About the source files
 
 The `.dc.html` files are Claude Design canvas files: components are imported with `dc-import`, and every file links the shared token file. They render only on the canvas (the canvas runtime and uploaded images, such as the logo, are not in the repository), so use the PNGs to look and the source to see exactly what changed.
