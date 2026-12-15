@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>InfoRow component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<sc-if value="{{ is_surface }}" hint-placeholder-val="{{ true }}"><div style="box-sizing: border-box; display: flex; align-items: center; gap: 12px; min-height: 32px; width: 100%; color: var(--md-sys-color-on-surface)">
+<span aria-hidden="true" style="flex: none; width: 28px; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ isIcon }}" hint-placeholder-val="{{ true }}"><dc-import name="Icon" icon="{{ icon }}" size="24" hint-size="24px,24px"></dc-import></sc-if>
+<sc-if value="{{ isPosition }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-label-medium" style="box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 20px; padding: 0 3px; border: 1.5px solid var(--md-sys-color-on-surface); border-radius: var(--md-sys-shape-corner-extra-small); color: var(--md-sys-color-on-surface); font-weight: 700">{{ tag }}</span></sc-if>
+<sc-if value="{{ isCaptain }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-label-medium" style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-on-surface); color: var(--md-sys-color-surface); font-weight: 700">C</span></sc-if>
+</span>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<span class="md-typescale-body-large" style="color: var(--md-sys-color-on-surface)">{{ label }}</span>
+<sc-if value="{{ hasSupporting }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-surface-variant)">{{ supporting }}</span></sc-if>
+</div>
+</div></sc-if>
+<sc-if value="{{ is_primary }}" hint-placeholder-val="{{ false }}"><div style="box-sizing: border-box; display: flex; align-items: center; gap: 12px; min-height: 32px; width: 100%; color: var(--md-sys-color-on-primary)">
+<span aria-hidden="true" style="flex: none; width: 28px; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ isIcon }}" hint-placeholder-val="{{ true }}"><dc-import name="Icon" icon="{{ icon }}" size="24" hint-size="24px,24px"></dc-import></sc-if>
+<sc-if value="{{ isPosition }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-label-medium" style="box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 20px; padding: 0 3px; border: 1.5px solid var(--md-sys-color-on-primary); border-radius: var(--md-sys-shape-corner-extra-small); color: var(--md-sys-color-on-primary); font-weight: 700">{{ tag }}</span></sc-if>
+<sc-if value="{{ isCaptain }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-label-medium" style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-on-primary); color: var(--md-sys-color-primary); font-weight: 700">C</span></sc-if>
+</span>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<span class="md-typescale-body-large" style="color: var(--md-sys-color-on-primary)">{{ label }}</span>
+<sc-if value="{{ hasSupporting }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-primary)">{{ supporting }}</span></sc-if>
+</div>
+</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"leading": {"editor": "enum", "default": "icon", "options": ["icon", "position", "captain"]}, "tone": {"editor": "enum", "default": "surface", "options": ["surface", "primary"]}, "icon": {"editor": "enum", "default": "sports_soccer", "options": ["add", "apparel", "apparel_filled", "arrow_back", "arrow_upward", "check", "chevron_right", "close", "edit", "groups", "info", "location_on", "lock", "more_vert", "notifications", "open_in_full", "open_in_new", "person", "schedule", "settings", "sports_soccer", "timer"]}, "tag": {"editor": "text", "default": "AM"}, "label": {"editor": "text", "default": "Free kicks"}, "supporting": {"editor": "text", "default": ""}, "$preview": {"width": 296, "height": 48}}'>
+// Kicksight InfoRow (decided 15 Dec 2026, option B "compact info row"): one line of information, not tappable.
+// Used in My status for the position, each duty and the substitute's "Be ready from minute N".
+// Anatomy follows the M3 ListItem (leading slot, 12 dp gap, Body Large label, Body Medium supporting text),
+// but compact: min 32 dp high (ListItem: 56), no side padding (the card gives 16 dp), no divider.
+// tone = the container it sits on: surface (onSurface, onSurfaceVariant) | primary (onPrimary). Every colour is a
+// literal token name in the markup, so the inspector shows it (Compose: InfoRowColors).
+// leading: icon | position | captain. The leading content is decorative; the label says it in words.
+class Component extends DCLogic {
+renderVals() {
+const leading = this.props.leading ?? 'icon';
+const tone = this.props.tone ?? 'surface';
+const supporting = this.props.supporting ?? '';
+return {
+is_surface: tone !== 'primary', is_primary: tone === 'primary',
+isIcon: leading === 'icon', isPosition: leading === 'position', isCaptain: leading === 'captain',
+icon: this.props.icon ?? 'sports_soccer', tag: this.props.tag ?? 'AM',
+label: this.props.label ?? 'Free kicks',
+hasSupporting: supporting !== '', supporting: supporting
+};
+}
+}
+</script>
+</body>
+</html>

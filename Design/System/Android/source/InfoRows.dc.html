@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Info row</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<div class="doc " style="width: 1440px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="doc-eyebrow">Section 5 · Components</div><h1 class="doc-h1">Info row</h1><p class="doc-lead">One line of information with a leading mark: the position, each duty, and the substitute’s “Be ready from minute N”. Built on the anatomy of the M3 list item, but compact, because these rows only inform and are never tapped. Every row below is the InfoRow component.</p></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 840px">
+<div class="ks-theme-light" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Light</span><div style="background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); border-radius: var(--md-sys-shape-corner-large); padding: 16px; display: flex; flex-direction: column; gap: 6px"><span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface-variant)">My status</span><span class="md-typescale-title-large">You’re in the starting eleven</span><div style="display: flex; flex-direction: column; gap: 4px"><dc-import name="InfoRow" leading="position" label="Attacking midfielder" tag="AM" hint-size="100%,32px"></dc-import><dc-import name="InfoRow" leading="captain" label="Captain"  hint-size="100%,32px"></dc-import><dc-import name="InfoRow" leading="icon" label="Free kicks" icon="sports_soccer" hint-size="100%,32px"></dc-import><dc-import name="InfoRow" leading="icon" label="Long throws" icon="sports_soccer" supporting="Added by coach" hint-size="100%,48px"></dc-import></div></div><div style="background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); border-radius: var(--md-sys-shape-corner-large); padding: 16px; display: flex; flex-direction: column; gap: 6px"><span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface-variant)">My status</span><span class="md-typescale-title-large">You’re on the bench</span><div style="display: flex; flex-direction: column; gap: 4px"><dc-import name="InfoRow" leading="position" label="Right winger" tag="RW" hint-size="100%,32px"></dc-import><dc-import name="InfoRow" leading="icon" label="Be ready from minute 60" icon="timer" supporting="Could be earlier or later" hint-size="100%,48px"></dc-import></div></div></div>
+<div class="ks-theme-dark" style="background: var(--md-sys-color-surface); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--doc-line)"><span class="doc-small" style="color: var(--md-sys-color-on-surface-variant)">Dark</span><div style="background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); border-radius: var(--md-sys-shape-corner-large); padding: 16px; display: flex; flex-direction: column; gap: 6px"><span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface-variant)">My status</span><span class="md-typescale-title-large">You’re in the starting eleven</span><div style="display: flex; flex-direction: column; gap: 4px"><dc-import name="InfoRow" leading="position" label="Attacking midfielder" tag="AM" hint-size="100%,32px"></dc-import><dc-import name="InfoRow" leading="captain" label="Captain"  hint-size="100%,32px"></dc-import><dc-import name="InfoRow" leading="icon" label="Free kicks" icon="sports_soccer" hint-size="100%,32px"></dc-import><dc-import name="InfoRow" leading="icon" label="Long throws" icon="sports_soccer" supporting="Added by coach" hint-size="100%,48px"></dc-import></div></div><div style="background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); border-radius: var(--md-sys-shape-corner-large); padding: 16px; display: flex; flex-direction: column; gap: 6px"><span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface-variant)">My status</span><span class="md-typescale-title-large">You’re on the bench</span><div style="display: flex; flex-direction: column; gap: 4px"><dc-import name="InfoRow" leading="position" label="Right winger" tag="RW" hint-size="100%,32px"></dc-import><dc-import name="InfoRow" leading="icon" label="Be ready from minute 60" icon="timer" supporting="Could be earlier or later" hint-size="100%,48px"></dc-import></div></div></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="doc-h2">Spec</h2>
+<table class="tok" style="width: 100%">
+<thead><tr><th scope="col" style="width: 18%">Part</th><th scope="col" style="width: 30%">Kicksight</th><th scope="col" style="width: 22%">M3 ListItem</th><th scope="col" style="width: 30%">Note</th></tr></thead>
+<tbody><tr><th scope="row" style="text-align: left; font-weight: 500">Height</th><td><span class="doc-code">min 32 dp (grows with a second line)</span></td><td><span class="doc-code">ListItem one line: 56 dp</span></td><td>Compact: the rows sit inside a card, they are not tappable</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Side padding</th><td><span class="doc-code">0 (the card gives 16 dp)</span></td><td><span class="doc-code">16 dp</span></td><td></td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Leading slot</th><td><span class="doc-code">28 dp wide, centred</span></td><td><span class="doc-code">24 dp icon</span></td><td>Wide enough for the position tag (AM, RW, CDM)</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Gap leading to text</th><td><span class="doc-code">12 dp</span></td><td><span class="doc-code">12 dp</span></td><td>M3 default</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Between rows</th><td><span class="doc-code">4 dp</span></td><td><span class="doc-code">0 + divider</span></td><td>No dividers</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Label</th><td><span class="doc-code">bodyLarge · onSurface</span></td><td><span class="doc-code">bodyLarge · onSurface</span></td><td>M3 default</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Second line</th><td><span class="doc-code">bodyMedium · onSurfaceVariant</span></td><td><span class="doc-code">bodyMedium · onSurfaceVariant</span></td><td>e.g. Added by coach, Could be earlier or later</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Leading icon</th><td><span class="doc-code">Icon 24 dp · onSurface</span></td><td><span class="doc-code">onSurfaceVariant</span></td><td>Ink, like the captain badge and position tag</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Tone</th><td><span class="doc-code">surface (onSurface, onSurfaceVariant) | primary (onPrimary)</span></td><td><span class="doc-code">ListItemColors</span></td><td>The container it sits on; MyStatusCard passes tone primary on lime</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Captain badge</th><td><span class="doc-code">22 dp circle · onSurface fill, surface letter</span></td><td><span class="doc-code">–</span></td><td>Same size as the icon glyph inside its 24 dp box</td></tr><tr><th scope="row" style="text-align: left; font-weight: 500">Position tag</th><td><span class="doc-code">labelMedium Bold · 1.5 dp onSurface border · corner extraSmall</span></td><td><span class="doc-code">–</span></td><td>Becomes its own component with the pitch</td></tr></tbody>
+</table>
+<p class="doc-p doc-muted">Decided 15 Dec: compact rows (option B) over the full M3 list item. A list item suggests a tap and nearly doubles the card’s height. No chips or tags for these labels (decided 14 Dec).</p>
+<p class="doc-p doc-muted">Accessibility: the leading mark is decorative because the label says the same in words (AM → Attacking midfielder, C → Captain). Each row is merged into one TalkBack item, so it reads “Be ready from minute 60, Could be earlier or later”.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="doc-h2">Code</h2>
+<pre class="doc-code" style="margin: 0; padding: 16px; border-radius: 12px; background: var(--doc-panel, #F6F5F2); white-space: pre-wrap; font-size: 12px; line-height: 18px">@Immutable
+data class InfoRowColors(val content: Color, val supporting: Color, val badgeLetter: Color)
+
+object InfoRowDefaults {
+    @Composable
+    fun colors(
+        content: Color = colorScheme.onSurface,
+        supporting: Color = colorScheme.onSurfaceVariant,
+        badgeLetter: Color = colorScheme.surface,
+    ) = InfoRowColors(content, supporting, badgeLetter)
+}
+
+@Composable
+fun InfoRow(
+    label: String,
+    leading: @Composable () -&gt; Unit,
+    modifier: Modifier = Modifier,
+    supporting: String? = null,
+    colors: InfoRowColors = InfoRowDefaults.colors(),
+) {
+    Row(
+        modifier = modifier
+            .heightIn(min = 32.dp)
+            .semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.width(28.dp), contentAlignment = Alignment.Center) {
+            // icons: contentDescription = null (the label says it)
+            CompositionLocalProvider(LocalContentColor provides colors.content, content = leading)
+        }
+        Column {
+            Text(label, style = typography.bodyLarge, color = colors.content)
+            supporting?.let { Text(it, style = typography.bodyMedium, color = colors.supporting) }
+        }
+    }
+}</pre>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1660}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
