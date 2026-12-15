@@ -185,6 +185,13 @@ def check_action(date: str) -> tuple[dict, list[str]]:
             if r.get("finished") == date and r["action"] == action["id"] and per_reply(r) > limit:
                 failures.append(f"`reply_cost`: {r['title']} cost {money(per_reply(r))} per reply "
                                 f"(limit {money(limit)}).")
+    if "component_cost" in checks:
+        limit = checks["component_cost"]
+        for r in tasks:
+            if (r.get("finished") == date and r["action"] == action["id"]
+                    and r["task_type"] == "ds-component" and t.num(r["cost_usd"]) > limit):
+                failures.append(f"`component_cost`: {r['title']} cost {money(t.num(r['cost_usd']))} "
+                                f"(limit {money(limit)} per component).")
     if "untracked_share" in checks:
         limit = checks["untracked_share"]
         day = next((d for d in daily_totals() if d["date"] == date), None)

@@ -13,6 +13,7 @@ Checks are written as `name <= limit`:
 | `task_days` | a task finished that day spanned more calendar days than the limit | daily |
 | `untracked_share` | more than this share of the day's spend was outside any task | daily |
 | `reply_cost` | a task finished that day cost more per reply than the limit, in US dollars | daily |
+| `component_cost` | a `ds-component` task finished that day under the current action cost more than the limit, in US dollars | daily |
 
 ## A0 · Baseline
 
@@ -52,7 +53,9 @@ Five working rules, applied together after the baseline showed the design-system
 - Why: the expensive part of a reply is re-reading what the conversation already carries. Rules 1–4 keep large files, images and tool logs out of it; rule 5 keeps it short from the start.
 - First comparison: the next `ds-component` task against the design-system thread's baseline ($0.70 per reply). If correction rounds go up, the handoff lost something the old notes held.
 
-**Checks:** `tasks_per_thread <= 1` · `context_tokens <= 200000` · `reply_cost <= 0.35` · `untracked_share <= 0.3`
+- Check changed 2026-12-16: `reply_cost <= 0.35` was replaced by `component_cost <= 3.5` (the cost per component before A2). On 2026-12-15 five of six A2 tasks failed `reply_cost`, including the cheapest, while the most expensive component passed: short, tool-heavy threads have few replies and look expensive per reply. Cost per finished component tracks the goal directly.
+
+**Checks:** `tasks_per_thread <= 1` · `context_tokens <= 200000` · `component_cost <= 3.5` · `untracked_share <= 0.3`
 
 <!--
 Template:

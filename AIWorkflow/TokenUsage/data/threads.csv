@@ -17,7 +17,17 @@ Coordinator from 2026-12-09 (evening),coordinator,cloud,claude-opus-5-5,low,2026
 Sketch sportier versions of the eye-K logo,thread,cloud,claude-opus-5-5,xhigh,2026-12-13,2026-12-15T14:00:00Z,,375207,354,176916,38975755,888026,18.5396,42
 Coordinator from 2026-12-13,coordinator,cloud,claude-opus-5-5,medium,2026-12-13,2026-12-15T14:00:00Z,,117849,98,6090,4714321,77759,1.7257,0
 Wireframe Slices 2 to 4,thread,cloud,claude-opus-5-5,medium,2026-12-14,2026-12-15T14:00:00Z,,144646,11177,282749,73366283,1115913,29.4565,69
-Build the Android design system,thread,cloud,claude-opus-5-5,medium,2026-12-14,2026-12-15T14:00:00Z,,308716,168862,538377,176720859,1948179,61.8498,88
+Build the Android design system,thread,cloud,claude-opus-5-5,medium,2026-12-14,2026-12-15T23:20:00Z,2026-12-15,312982,168869,539585,177690872,2224976,64.2892,89
 Coordinator from 2026-12-14,coordinator,cloud,claude-opus-5-5,medium,2026-12-14,2026-12-15T14:00:00Z,,207828,287,19069,20516183,259098,6.6612,0
-Monitor and optimize token spending,thread,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T14:00:00Z,,97263,50,11894,1989805,66467,1.2029,6
-Coordinator from 2026-12-15,coordinator,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T14:00:00Z,,176016,186,11958,10470296,272530,4.5506,0
+Monitor and optimize token spending,thread,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T23:20:00Z,2026-12-15,336597,275,107934,31945311,305801,11.0966,21
+Coordinator from 2026-12-15,coordinator,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T23:20:00Z,2026-12-15,294847,432,27022,39190580,391363,11.6240,0
+Fix cut-off content on canvas boards,thread,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T23:20:00Z,2026-12-15,370426,36703,78562,31320710,320187,10.4036,13
+Fix the logo's ball edge,thread,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T23:20:00Z,2026-12-15,144543,112,24510,6228719,94304,2.4938,3
+Fix long-surname label padding,thread,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T23:20:00Z,2026-12-15,125634,55,10475,2911947,75396,1.4076,4
+Decide the Error colour token,thread,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T23:20:00Z,2026-12-15,136293,109,20560,5593981,86054,2.2372,6
+Build the position tag component,thread,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T23:20:00Z,2026-12-15,173266,147,44920,8286582,352326,4.1246,11
+Design the full-screen formation view,thread,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T23:20:00Z,2026-12-15,222339,48136,62923,13010674,172100,5.2247,15
+Cut token spend in design threads,thread,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T23:20:00Z,2026-12-15,160108,98,29630,6112736,205339,3.4969,8
+Finish the Android design system components,thread,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T23:20:00Z,2026-12-15,205034,140,41863,10703507,168849,4.3552,9
+Build coach and pitch components,thread,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T23:20:00Z,2026-12-15,131593,4576,119243,38893716,442058,13.8076,27
+Coordinator from 2026-12-15 (evening),coordinator,cloud,claude-opus-5-5,medium,2026-12-15,2026-12-15T23:20:00Z,2026-12-15,227083,320,32653,24871490,223341,7.5469,0
