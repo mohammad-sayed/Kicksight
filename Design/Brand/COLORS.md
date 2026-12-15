@@ -1,6 +1,6 @@
 # Colours
 
-**Status:** Decided 9 Dec 2026, updated 15 Dec 2026 while building the [Android design system](../System/Android/README.md). The error colour is still open. The logo and app icon use only colours from this sheet.
+**Status:** Decided 9 Dec 2026, updated 15 Dec 2026 while building the [Android design system](../System/Android/README.md). The error colour keeps the Material 3 default (decided 15 Dec). The logo and app icon use only colours from this sheet.
 
 One palette for every platform. Android maps it to a Material 3 colour scheme (dynamic colour off), iOS to named colours in the asset catalog, and the web to CSS custom properties. Token names below are the shared names; the Android column gives the Material 3 role that holds each value.
 
@@ -63,7 +63,19 @@ Fixed in light and dark mode, so a board looks the same everywhere.
 | `player-number-text` | #151515 | Number on that segment (18:1) |
 | `player-label` | rgba(0,0,0,0.55), text #FFFFFF | Number and position under each spot |
 
+## Error
+
+Material 3 default, unchanged (decided 15 Dec 2026). No component uses it yet; first uses will be form errors, failed-sync banners and destructive buttons.
+
+| Token | Light | Dark |
+|---|---|---|
+| `error` | #B3261E (6.5:1 on white) | #F2B8B5 (12.3:1 on black) |
+| `on-error` | #FFFFFF (6.5:1) | #601410 (7.7:1) |
+| `error-container` | #F9DEDC | #8C1D18 |
+| `on-error-container` | #8C1D18 (7.2:1) | #F9DEDC (7.2:1) |
+
+Accepted trade-off: in dark mode `error` (tone 80) is close in lightness to `primary` (tone 84), so error states must not rely on colour alone (pair them with an icon or text).
+
 ## Open
 
-- `error` colour (red family, must differ from status colours by lightness too).
 - Token exports for iOS (asset catalog) and the web (CSS) once those clients start. Android's token file is [m3-tokens.css](../System/Android/source/theme/m3-tokens.css).
