@@ -335,6 +335,21 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 
 **Outcome:** The coach row, pitch spot and coach note, the last components listed as coming next, now have boards and source.
 
+### 2026-12-15 · Leaner design threads (optimization A2)
+
+**Phase:** Setup
+
+- The baseline showed the design-system thread was the most expensive per reply, because it carried large generator files, rendered images and git logs in its conversation.
+- Split the board generator into one module per board and per component (largest file 10 KB instead of 93 KB). The generated canvas files are byte-identical to before.
+- Added "Lean context" rules to `AGENTS.md`: search then read line ranges, no image self-checks, mechanical git and export work in a cheaper subagent, one component per thread from a short handoff file, batched tool calls.
+- Logged it as action A2, with a new `reply_cost` check (at most $0.35 per reply, half the baseline) so the daily run reports when a task misses it.
+
+**Tools:** Claude (Claude projects), Python
+
+**Evidence:** [actions](AIWorkflow/TokenUsage/actions.md) · [design system handoff](Design/System/Android/HANDOFF.md)
+
+**Outcome:** The next design-system component can be compared with the baseline under A2.
+
 <!--
 Template for new entries. Copy it below the last entry.
 

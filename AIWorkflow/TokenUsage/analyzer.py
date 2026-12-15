@@ -179,6 +179,12 @@ def check_action(date: str) -> tuple[dict, list[str]]:
                 days = (t.datetime.fromisoformat(date) - t.datetime.fromisoformat(r["started"])).days + 1
                 if days > limit:
                     failures.append(f"`task_days`: {r['title']} took {days} days (limit {limit:g}).")
+    if "reply_cost" in checks:
+        limit = checks["reply_cost"]
+        for r in tasks:
+            if r.get("finished") == date and r["action"] == action["id"] and per_reply(r) > limit:
+                failures.append(f"`reply_cost`: {r['title']} cost {money(per_reply(r))} per reply "
+                                f"(limit {money(limit)}).")
     if "untracked_share" in checks:
         limit = checks["untracked_share"]
         day = next((d for d in daily_totals() if d["date"] == date), None)

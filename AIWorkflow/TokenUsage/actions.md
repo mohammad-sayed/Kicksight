@@ -12,6 +12,7 @@ Checks are written as `name <= limit`:
 | `context_tokens` | a thread active that day carries more context than the limit | daily, and by the agent itself after each deliverable |
 | `task_days` | a task finished that day spanned more calendar days than the limit | daily |
 | `untracked_share` | more than this share of the day's spend was outside any task | daily |
+| `reply_cost` | a task finished that day cost more per reply than the limit, in US dollars | daily |
 
 ## A0 · Baseline
 
@@ -35,6 +36,23 @@ What the baseline shows (see `analysis/2026-12-15.md`):
 - First comparison: `ds-component` tasks against the design system thread's baseline. If correction rounds go up because context was lost in the handoff, the action hurts quality.
 
 **Checks:** `tasks_per_thread <= 1` · `context_tokens <= 200000` · `untracked_share <= 0.3`
+
+## A2 · Lean design threads
+
+**From:** 2026-12-15
+
+Five working rules, applied together after the baseline showed the design-system thread at $0.70 per reply, the most of any thread. Each targets something that thread carried in its context or did itself.
+
+1. **Smaller generator files.** The board generator was split from two files of 93 KB and 46 KB into one module per board and one per component (the largest is now 10 KB), so a component task reads only its own modules. The generated canvas files are byte-identical to before the split.
+2. **Search, then read line ranges.** Agents find code with a search and read only the lines they need, never a whole large file.
+3. **No image self-checks.** Option sheets and exports are rendered once for the project owner; the agent does not reopen the PNG to check its own work.
+4. **Mechanical work goes to a cheaper subagent.** Export, commit, push and git fixes run in a subagent (Sonnet where the task allows), so their tool output stays out of the main conversation.
+5. **One component per thread, starting from a short handoff file** (`Design/System/Android/HANDOFF.md`, a few lines) instead of the long design-system notes. Tool steps that don't depend on each other are batched.
+
+- Why: the expensive part of a reply is re-reading what the conversation already carries. Rules 1–4 keep large files, images and tool logs out of it; rule 5 keeps it short from the start.
+- First comparison: the next `ds-component` task against the design-system thread's baseline ($0.70 per reply). If correction rounds go up, the handoff lost something the old notes held.
+
+**Checks:** `tasks_per_thread <= 1` · `context_tokens <= 200000` · `reply_cost <= 0.35` · `untracked_share <= 0.3`
 
 <!--
 Template:
