@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LinkRow component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<a href="{{ href }}" aria-label="{{ spoken }}" style="box-sizing: border-box; min-height: 48px; display: inline-flex; align-items: center; gap: var(--ks-space-s); max-width: 100%; text-decoration: none; color: var(--md-sys-color-on-surface)">
+<span aria-hidden="true" style="flex: none; display: inline-flex; color: var(--md-sys-color-on-surface-variant)"><dc-import name="Icon" icon="{{ icon }}" size="20" hint-size="20px,20px"></dc-import></span>
+<span class="md-typescale-body-large" style="min-width: 0; color: var(--md-sys-color-on-surface); text-decoration: underline; text-underline-offset: 3px">{{ label }}</span>
+<span aria-hidden="true" style="flex: none; display: inline-flex; color: var(--md-sys-color-on-surface-variant)"><dc-import name="Icon" icon="open_in_new" size="16" hint-size="16px,16px"></dc-import></span>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label": {"editor": "text", "default": "Sportplatz Am Weiher, pitch 1"}, "icon": {"editor": "text", "default": "location_on"}, "href": {"editor": "text", "default": "#"}, "$preview": {"width": 320, "height": 48}}'>
+// Kicksight LinkRow (16 Dec 2026, Slice 1): the venue line. Tapping opens directions in a maps app (geo: intent).
+// Leading icon 20 dp onSurfaceVariant, label bodyLarge onSurface underlined (link, not lime: lime is a fill only),
+// trailing open_in_new 16 dp says it leaves the app. Min 48 dp touch height; TalkBack: "<label>, opens directions".
+// Compose: Row(Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { openMaps(venue) }).
+class Component extends DCLogic {
+renderVals() {
+const label = this.props.label ?? 'Sportplatz Am Weiher, pitch 1';
+return { label: label, icon: this.props.icon ?? 'location_on', href: this.props.href ?? '#', spoken: label + ', opens directions' };
+}
+}
+</script>
+</body>
+</html>

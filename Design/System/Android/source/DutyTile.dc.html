@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DutyTile component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<div role="listitem" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%; gap: var(--ks-space-s); padding: var(--ks-space-m) var(--ks-space-s); border-radius: var(--md-sys-shape-corner-medium); background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface)">
+<sc-if value="{{ isCaptain }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-title-large" aria-hidden="true" style="box-sizing: border-box; width: 40px; height: 40px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-on-surface); color: var(--md-sys-color-surface); display: flex; align-items: center; justify-content: center; font-weight: 700">C</span></sc-if>
+<sc-if value="{{ isIcon }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display: inline-flex; color: var(--md-sys-color-on-surface)"><dc-import name="Icon" icon="{{ icon }}" size="40" hint-size="40px,40px"></dc-import></span></sc-if>
+<span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface)">{{ duty }}</span>
+<sc-if value="{{ notYou }}" hint-placeholder-val="{{ true }}"><span style="max-width: 100%; display: flex; align-items: center; gap: var(--ks-space-s)"><dc-import name="Avatar" player="{{ name }}" you="false" photo="{{ photo }}" size="24" hint-size="24px,24px"></dc-import><span class="md-typescale-body-medium" style="min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--md-sys-color-on-surface)">{{ name }}</span></span></sc-if>
+<sc-if value="{{ isYou }}" hint-placeholder-val="{{ false }}"><span style="max-width: 100%; display: flex; align-items: center; gap: var(--ks-space-s)"><dc-import name="Avatar" player="{{ name }}" you="true" photo="{{ photo }}" size="24" hint-size="24px,24px"></dc-import><span class="md-typescale-body-medium" style="min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--md-sys-color-on-surface); font-weight: 700">{{ name }}<span style="font-weight: 400; color: var(--md-sys-color-on-surface-variant)"> · You</span></span></span></sc-if>
+<sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-body-small" style="color: var(--md-sys-color-on-surface-variant)">{{ note }}</span></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"duty": {"editor": "text", "default": "Free kicks"}, "icon": {"editor": "enum", "default": "fence", "options": ["captain", "adjust", "flag", "fence", "local_laundry_service", "sports_soccer"]}, "note": {"editor": "text", "default": ""}, "player": {"editor": "text", "default": "D. Weber"}, "photo": {"editor": "text", "default": ""}, "you": {"editor": "boolean", "default": false}, "$preview": {"width": 180, "height": 136}}'>
+// Kicksight DutyTile (16 Dec 2026 review, M31; replaces DutyRow): one duty in the "Team duties" grid, visible to every player.
+// Big duty icon (40 dp, onSurface; Captain = the ink "C" badge), the duty word (labelLarge), then the player's picture (24 dp)
+// and name (bodyMedium) side by side, cut with "…" if too long. "Added by coach" (bodySmall) under a coach-added duty.
+// No captain "C" on the small picture: the Captain tile already says it. Yours: Avatar ring + bold name + muted "· You".
+// Icons are Material stand-ins (adjust, flag, fence, local_laundry_service) until the parked custom icons / illustrations task.
+// The tiles sit in an adaptive grid (TeamDutiesSection): Compose, a non-lazy grid with columns = width / dutyTileMin.
+// In an M3 filled card (16 Dec review, M38): surfaceContainerHighest, cornerMedium (12 dp), no elevation. Not tappable. TalkBack: "Free kicks: D. Weber, you".
+class Component extends DCLogic {
+renderVals() {
+const you = this.props.you === true || this.props.you === 'true';
+const name = String(this.props.player ?? 'D. Weber'), duty = String(this.props.duty ?? 'Free kicks'), note = String(this.props.note ?? '');
+const icon = String(this.props.icon ?? 'fence');
+return { isYou: you, notYou: !you, name: name, duty: duty, note: note, hasNote: note !== '', photo: String(this.props.photo ?? ''),
+icon: icon, isCaptain: icon === 'captain', isIcon: icon !== 'captain',
+spoken: duty + (note ? ', ' + note : '') + ': ' + name + (you ? ', you' : '') };
+}
+}
+</script>
+</body>
+</html>

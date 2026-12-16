@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RadioRow component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<sc-if value="{{ isSel }}" hint-placeholder-val="{{ true }}"><div role="radio" aria-checked="true" style="box-sizing: border-box; width: 100%; min-height: 56px; display: flex; align-items: center; gap: var(--ks-space-l); padding: var(--ks-space-s) var(--ks-space-xl) var(--ks-space-s) var(--ks-space-l); color: var(--md-sys-color-on-surface)">
+<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center"><span style="box-sizing: border-box; width: 20px; height: 20px; border-radius: var(--md-sys-shape-corner-full); border: 2px solid var(--md-sys-color-on-surface); display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-on-surface)"></span></span></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span class="md-typescale-body-large" style="color: var(--md-sys-color-on-surface)">{{ label }}</span>
+<sc-if value="{{ hasSupporting }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-surface-variant)">{{ supporting }}</span></sc-if>
+</div>
+</div></sc-if>
+<sc-if value="{{ notSel }}" hint-placeholder-val="{{ false }}"><div role="radio" aria-checked="false" style="box-sizing: border-box; width: 100%; min-height: 56px; display: flex; align-items: center; gap: var(--ks-space-l); padding: var(--ks-space-s) var(--ks-space-xl) var(--ks-space-s) var(--ks-space-l); color: var(--md-sys-color-on-surface)">
+<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center"><span style="box-sizing: border-box; width: 20px; height: 20px; border-radius: var(--md-sys-shape-corner-full); border: 2px solid var(--md-sys-color-on-surface-variant); display: flex; align-items: center; justify-content: center"></span></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span class="md-typescale-body-large" style="color: var(--md-sys-color-on-surface)">{{ label }}</span>
+<sc-if value="{{ hasSupporting }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-surface-variant)">{{ supporting }}</span></sc-if>
+</div>
+</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label": {"editor": "text", "default": "D. Weber"}, "supporting": {"editor": "text", "default": ""}, "selected": {"editor": "boolean", "default": true}, "$preview": {"width": 360, "height": 56}}'>
+// Kicksight RadioRow (16 Dec 2026, Slice 1 debug menu): M3 ListItem (56 dp, 16 dp side padding) with a leading
+// RadioButton (20 dp, 2 dp ring, 10 dp dot, 40 dp state layer). Selected = onSurface ring and dot, not primary:
+// lime is a fill only and would be 1.5:1 as a thin ring on white (same rule as the Outlined and Text buttons).
+// Unselected ring onSurfaceVariant. The whole row is the touch target (Modifier.selectable(role = Role.RadioButton)).
+// Compose: RadioButton(colors = RadioButtonDefaults.colors(selectedColor = onSurface, unselectedColor = onSurfaceVariant)).
+class Component extends DCLogic {
+renderVals() {
+const sel = this.props.selected === true || this.props.selected === 'true';
+const sup = String(this.props.supporting ?? '');
+return { isSel: sel, notSel: !sel, label: this.props.label ?? 'D. Weber', supporting: sup, hasSupporting: sup !== '' };
+}
+}
+</script>
+</body>
+</html>

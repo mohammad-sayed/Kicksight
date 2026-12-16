@@ -250,10 +250,32 @@
   --md-sys-shape-corner-extra-large-increased: 32px; /* Expressive */
   --md-sys-shape-corner-extra-extra-large: 48px; /* Expressive */
   --md-sys-shape-corner-full: 9999px;
+  /* Spacing, 4 dp grid (KicksightTheme.spacing). Screens use these names, never a number */
+  --ks-space-xs: 4px; /* Between rows inside a card */
+  --ks-space-s: 8px; /* Icon to text in small rows, small gaps */
+  --ks-space-m: 12px; /* Between related lines */
+  --ks-space-l: 16px; /* Compact window margin, card padding, list item side padding */
+  --ks-space-xl: 24px; /* Between sections; expanded window margin and pane spacer */
+  --ks-space-xxl: 32px; /* Above a screen-level empty or error state */
+  --ks-space-xxxl: 48px; /* Large breathing room (empty states, tablet top space) */
+  /* Adaptive layout (KicksightTheme.layout), M3 window size classes */
+  --ks-layout-margin-compact: 16px; /* Window margin, Compact width (< 600 dp), M3 */
+  --ks-layout-margin-expanded: 24px; /* Window margin, Medium and Expanded width (>= 600 dp), M3 */
+  --ks-layout-column-gap: 24px; /* Space between the two columns of one screen (M3 pane spacer value) */
+  --ks-layout-column-left: 360px; /* Left column width when a screen shows two columns */
+  --ks-layout-two-column-min: 840px; /* A screen at least this wide shows two columns; below it, one column (M3 Expanded starts at 840) */
+  --ks-layout-content-max: 640px; /* Max width of a single reading column on a large screen (one-column Match screen, debug menu, empty states) */
+  --ks-layout-pitch-max: 440px; /* The pitch keeps its ratio and grows no wider than this */
+  --ks-layout-duty-tile-min: 160px; /* Team duties grid: minimum tile width; the column count follows the section width */
+  --ks-layout-loading-mark: 96px; /* Loading motion: width of the Kicksight mark (or club crest) in the centre */
+  --ks-layout-loading-ball: 220px; /* Loading motion: the soft glowing ball; its faint glow reaches 4.5 x this */
+  /* Motion (M3 tokens) */
+  --md-sys-motion-duration-extra-long4: 1000ms; /* Long ambient loops: the loading mark breathes in and out over twice this */
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1); /* Default easing */
   /* Elevation used by Elevated button (M3 level 1) */
   --md-sys-elevation-level1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
   /* Documentation chrome for this page only. Not app tokens. */
-  --doc-ink: #151515; --doc-muted: #5E5E5E; --doc-line: #E6E4DF; --doc-panel: #F6F5F2; --doc-bg: #FFFFFF;
+  --doc-fold-phone: 892px; --doc-fold-line: 2px dashed; --doc-ink: #151515; --doc-muted: #5E5E5E; --doc-line: #E6E4DF; --doc-panel: #F6F5F2; --doc-bg: #FFFFFF;
   --doc-mono: "Roboto Mono", ui-monospace, monospace; --doc-sans: "Roboto", system-ui, sans-serif;
 }
 

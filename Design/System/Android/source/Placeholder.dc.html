@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Placeholder component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<sc-if value="{{ is_small }}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="box-sizing: border-box; width: {{ width }}; height: {{ height }}px; border-radius: var(--md-sys-shape-corner-small); background: var(--md-sys-color-surface-container)"></div></sc-if>
+<sc-if value="{{ is_medium }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="box-sizing: border-box; width: {{ width }}; height: {{ height }}px; border-radius: var(--md-sys-shape-corner-medium); background: var(--md-sys-color-surface-container)"></div></sc-if>
+<sc-if value="{{ is_large }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="box-sizing: border-box; width: {{ width }}; height: {{ height }}px; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container)"></div></sc-if>
+<sc-if value="{{ is_full }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="box-sizing: border-box; width: {{ width }}; height: {{ height }}px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container)"></div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"width": {"editor": "text", "default": "100%"}, "height": {"editor": "enum", "default": 16, "options": [12, 16, 20, 24, 32, 40, 48, 56, 120]}, "shape": {"editor": "enum", "default": "small", "options": ["small", "medium", "large", "full"]}, "square": {"editor": "boolean", "default": false}, "$preview": {"width": 240, "height": 16}}'>
+// Kicksight Placeholder (16 Dec 2026, Slice 1 loading): a static skeleton block. M3 has no skeleton component;
+// Compose: Box(Modifier.size(...).background(colorScheme.surfaceContainer, shape)). No shimmer (less motion, cheaper);
+// square: width = height (avatar placeholders). The screen says "Loading the next match" to TalkBack once instead. Blocks follow the real layout so nothing jumps.
+class Component extends DCLogic {
+renderVals() {
+const shape = this.props.shape ?? 'small';
+const height = Number(this.props.height ?? 16), square = this.props.square === true || this.props.square === 'true';
+return { width: square ? height + 'px' : (this.props.width ?? '100%'), height: height,
+is_small: shape === 'small', is_medium: shape === 'medium', is_large: shape === 'large', is_full: shape === 'full' };
+}
+}
+</script>
+</body>
+</html>

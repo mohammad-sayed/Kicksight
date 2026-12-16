@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TopAppBar component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<header style="box-sizing: border-box; width: 100%; height: 64px; display: flex; align-items: center; gap: var(--ks-space-xs); padding: 0 var(--ks-space-xs); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface)">
+<sc-if value="{{ hasBack }}" hint-placeholder-val="{{ false }}"><a href="{{ navHref }}" aria-label="Back" style="box-sizing: border-box; flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: var(--md-sys-shape-corner-full); text-decoration: none; color: var(--md-sys-color-on-surface)"><dc-import name="Icon" icon="arrow_back" size="24" hint-size="24px,24px"></dc-import></a></sc-if>
+<sc-if value="{{ noBack }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; width: var(--ks-space-m)"></span></sc-if>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<h1 class="md-typescale-title-large" style="margin: 0; color: var(--md-sys-color-on-surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ title }}</h1>
+<sc-if value="{{ hasSubtitle }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-label-medium" style="color: var(--md-sys-color-on-surface-variant)">{{ subtitle }}</span></sc-if>
+</div>
+<sc-if value="{{ hasDebug }}" hint-placeholder-val="{{ true }}"><a href="{{ actionHref }}" aria-label="Debug menu" style="box-sizing: border-box; flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: var(--md-sys-shape-corner-full); text-decoration: none; color: var(--md-sys-color-on-surface-variant)"><dc-import name="Icon" icon="bug_report" size="24" hint-size="24px,24px"></dc-import></a></sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title": {"editor": "text", "default": "Next match"}, "subtitle": {"editor": "text", "default": ""}, "nav": {"editor": "enum", "default": "none", "options": ["none", "back"]}, "action": {"editor": "enum", "default": "debug", "options": ["none", "debug"]}, "navHref": {"editor": "text", "default": "#"}, "actionHref": {"editor": "text", "default": "#"}, "$preview": {"width": 412, "height": 64}}'>
+// Kicksight TopAppBar (16 Dec 2026, Slice 1 screens): M3 small top app bar, 64 dp, surface container, no scroll tint yet.
+// Title: titleLarge (brand typeface, Bold 700), onSurface. Leading: back arrow 48 dp target, onSurface (debug menu only).
+// Trailing: bug_report 48 dp target, onSurfaceVariant: the debug menu button, shown only in debug builds (release = none).
+// subtitle: M3 Expressive app bar subtitle (labelMedium, onSurfaceVariant), e.g. "Debug builds only".
+// Compose: TopAppBar(title, navigationIcon, actions, colors = TopAppBarDefaults.topAppBarColors()).
+class Component extends DCLogic {
+renderVals() {
+const nav = this.props.nav ?? 'none', action = this.props.action ?? 'debug', sub = String(this.props.subtitle ?? '');
+return { title: this.props.title ?? 'Next match', subtitle: sub, hasSubtitle: sub !== '',
+hasBack: nav === 'back', noBack: nav !== 'back', hasDebug: action === 'debug',
+navHref: this.props.navHref ?? '#', actionHref: this.props.actionHref ?? '#' };
+}
+}
+</script>
+</body>
+</html>

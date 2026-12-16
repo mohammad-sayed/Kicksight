@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EmptyState component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<div role="status" style="box-sizing: border-box; width: 100%; max-width: var(--ks-layout-content-max); margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--ks-space-m); padding: var(--ks-space-xxl) var(--ks-space-xl)">
+<span aria-hidden="true" style="display: inline-flex; color: var(--md-sys-color-on-surface-variant)"><dc-import name="Icon" icon="{{ icon }}" size="40" hint-size="40px,40px"></dc-import></span>
+<h2 class="md-typescale-headline-small" style="margin: 0; color: var(--md-sys-color-on-surface)">{{ title }}</h2>
+<p class="md-typescale-body-large" style="margin: 0; color: var(--md-sys-color-on-surface-variant)">{{ body }}</p>
+<sc-if value="{{ hasAction }}" hint-placeholder-val="{{ false }}"><a href="{{ actionHref }}" style="margin-top: var(--ks-space-m); text-decoration: none"><dc-import name="Button" variant="filled" size="s" label="{{ action }}" hint-size="120px,40px"></dc-import></a></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"icon": {"editor": "text", "default": "event_upcoming"}, "title": {"editor": "text", "default": "No upcoming match"}, "body": {"editor": "text", "default": "The next match appears here as soon as it\u2019s scheduled."}, "action": {"editor": "text", "default": ""}, "actionHref": {"editor": "text", "default": "#"}, "$preview": {"width": 412, "height": 240}}'>
+// Kicksight EmptyState (16 Dec 2026, Slice 1): "No upcoming match" and "Couldn't load the next match".
+// Centred column, max 640 dp: icon 40 dp onSurfaceVariant, title headlineSmall (brand, Bold) onSurface,
+// text bodyLarge onSurfaceVariant, optional Filled button (size S, the M3 default). The error case pairs the
+// message with an icon and words, never colour alone (COLORS.md: errors pair with icon/text), so no error red here.
+class Component extends DCLogic {
+renderVals() {
+const action = String(this.props.action ?? '');
+return { icon: this.props.icon ?? 'event_upcoming', title: this.props.title ?? 'No upcoming match',
+body: this.props.body ?? 'The next match appears here as soon as it’s scheduled.',
+action: action, hasAction: action !== '', actionHref: this.props.actionHref ?? '#' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Android design system
 
-**Status:** Started 14 Dec 2026. Foundations and all components for the match screen of Slices 1–4 are done (15 Dec 2026). Screens come next.
+**Status:** Started 14 Dec 2026. Foundations and all components for the match screen of Slices 1–4 are done (15 Dec 2026). Spacing, layout and motion tokens and the screen parts followed with the screens (16 Dec 2026), which live in [Design/Layout/Android](../../Layout/Android/).
 
 Material 3 Expressive, themed with the Kicksight brand. Every colour, type style and shape keeps its Material 3 token name, so each value maps one to one onto Jetpack Compose: `--md-sys-color-primary` is `MaterialTheme.colorScheme.primary`, `.md-typescale-title-large` is `MaterialTheme.typography.titleLarge`. Tokens start at the M3 default and change only when the design needs it; the Colours board shows the default next to every brand value.
 
@@ -9,11 +9,12 @@ Drawn in Claude Design. Each board has its source here (to diff) and a PNG (to v
 ## Rules
 
 1. Components and screens use tokens only, never a raw colour or size. Raw values live only in the Colours, Typography and Shapes boards.
-2. Each token lives once, in [`source/theme/m3-tokens.css`](source/theme/m3-tokens.css). Change it there and every board follows, in light and dark.
-3. Before changing a token, check the components listed under "Used by" on the Colours board.
-4. Names must compile in Compose: Material 3 role names, plus a few `KicksightTheme.colors` extras for the pitch. No invented aliases.
-5. Dynamic colour is off: the brand palette is fixed on every device.
-6. Lime (`primary`) is a fill only. Where M3 draws primary as text or a thin line, Kicksight uses `onSurface`.
+2. Spacing and layout use the `--ks-space-*` (4 dp grid, `KicksightTheme.spacing`) and `--ks-layout-*` (window margins, columns, `KicksightTheme.layout`) tokens.
+3. Each token lives once, in [`source/theme/m3-tokens.css`](source/theme/m3-tokens.css). Change it there and every board follows, in light and dark.
+4. Before changing a token, check the components listed under "Used by" on the Colours board.
+5. Names must compile in Compose: Material 3 role names, plus a few `KicksightTheme.colors` extras for the pitch. No invented aliases.
+6. Dynamic colour is off: the brand palette is fixed on every device.
+7. Lime (`primary`) is a fill only. Where M3 draws primary as text or a thin line, Kicksight uses `onSurface`.
 
 ## Foundations
 
@@ -43,6 +44,7 @@ Each board shows the component in light and dark, its spec (which token each par
 | Position tag | `PositionTag(short)`: outlined, fixed 36 × 20 dp, used by the squad row and the My status position row | [PNG](position-tag.png) · [board](source/PositionTags.dc.html) · [PositionTag](source/PositionTag.dc.html) |
 | Formation full screen | `FormationScreen(formation, bench, duties, you, onClose)`: landscape pitch with no toolbar; bench and team duties in an M3 modal side sheet | [PNG](formation-full-screen.png) · [board](source/FormationFull.dc.html) · [FormationScreen](source/FormationScreen.dc.html) |
 | Coach row and coach note | The coach row, and coach notes as grey bubbles with a lime Only you badge on a private note | [PNG](coach-row-and-coach-note.png) · [source](source/Coach.dc.html) |
+| Screen parts | Small pieces the screens share: `TopAppBar`, `LinkRow` (venue), `OfflineBanner` (inverse surface), `SectionHeader` (with an optional figure such as the formation), `EmptyState`, `Placeholder`, `RadioRow`, and `DutyTile` (one team duty in an M3 filled card: big icon, duty, small picture and name). No PNG yet | [board](source/ScreenParts.dc.html) · [TopAppBar](source/TopAppBar.dc.html) · [LinkRow](source/LinkRow.dc.html) · [OfflineBanner](source/OfflineBanner.dc.html) · [SectionHeader](source/SectionHeader.dc.html) · [EmptyState](source/EmptyState.dc.html) · [Placeholder](source/Placeholder.dc.html) · [RadioRow](source/RadioRow.dc.html) · [DutyTile](source/DutyTile.dc.html) |
 
 ## About the source files
 
