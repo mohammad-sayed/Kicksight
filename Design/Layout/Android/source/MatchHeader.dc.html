@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pattern · MatchHeader</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<section data-measure="true" aria-label="Match" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: var(--ks-space-xs); color: var(--md-sys-color-on-surface)">
+<span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface-variant)">{{ kind }}</span>
+<h2 class="md-typescale-headline-medium" style="margin: 0; color: var(--md-sys-color-on-surface)">{{ opponent }}</h2>
+<span class="md-typescale-title-medium" style="color: var(--md-sys-color-on-surface)">{{ when }}</span>
+<dc-import name="LinkRow" label="{{ venue }}" icon="location_on" hint-size="100%,48px"></dc-import>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind": {"editor": "text", "default": "League \u00b7 Home"}, "opponent": {"editor": "text", "default": "vs. TSV Beispielhausen"}, "when": {"editor": "text", "default": "Sun 7 March \u00b7 15:00"}, "venue": {"editor": "text", "default": "Sportplatz Am Weiher, pitch 1"}, "$preview": {"width": 380, "height": 150}}'>
+// Kicksight MatchHeader pattern (16 Dec 2026, Slice 1; layout D: title is a plain header, not a card).
+// "League · Home" labelLarge onSurfaceVariant (a muted line, not chips: no chips for static facts),
+// opponent headlineMedium (brand typeface, Bold), kickoff titleMedium, venue = LinkRow (opens directions).
+// Gaps 4 dp (ks-space-xs); the LinkRow brings its own 48 dp touch height. Sentence case: capitals only on short labels.
+class Component extends DCLogic {
+renderVals() {
+return { kind: this.props.kind ?? 'League · Home', opponent: this.props.opponent ?? 'vs. TSV Beispielhausen',
+when: this.props.when ?? 'Sun 7 March · 15:00', venue: this.props.venue ?? 'Sportplatz Am Weiher, pitch 1' };
+}
+}
+</script>
+</body>
+</html>

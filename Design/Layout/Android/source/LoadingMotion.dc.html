@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pattern · LoadingMotion</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<style>.ks-lm-x { position: absolute; top: 0; left: 30%; width: 0; height: 100%; animation: ks-lm-x 11s ease-in-out infinite alternate; }.ks-lm-y { position: absolute; left: 0; top: 30%; width: 0; height: 0; animation: ks-lm-y 7s ease-in-out infinite alternate; }@keyframes ks-lm-x { 0% { left: 22%; } 23% { left: 74%; } 41% { left: 48%; } 64% { left: 86%; } 82% { left: 30%; } 100% { left: 64%; } }@keyframes ks-lm-y { 0% { top: 18%; } 30% { top: 62%; } 52% { top: 34%; } 77% { top: 86%; } 100% { top: 46%; } }.ks-lm-mark { animation: ks-lm-breathe calc(2 * var(--md-sys-motion-duration-extra-long4)) var(--md-sys-motion-easing-standard) infinite alternate; }@keyframes ks-lm-breathe { from { scale: 1; } to { scale: 1.07; } }@media (prefers-reduced-motion: reduce) { .ks-lm-x, .ks-lm-y, .ks-lm-mark { animation: none; } }</style><div role="progressbar" aria-label="Loading the next match" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-bottom: var(--ks-space-xxxl)">
+<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none"><div class="ks-lm-x"><div class="ks-lm-y"><div style="position: absolute; left: 0; top: 0; width: var(--ks-layout-loading-ball); height: var(--ks-layout-loading-ball); translate: -50% -50%; border-radius: var(--md-sys-shape-corner-full); background: radial-gradient(circle, var(--md-sys-color-primary) 0%, color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent) 30%, transparent 70%); filter: blur(var(--ks-space-m)); opacity: 0.75"></div><div style="position: absolute; left: 0; top: 0; width: calc(4.5 * var(--ks-layout-loading-ball)); height: calc(4.5 * var(--ks-layout-loading-ball)); translate: -50% -50%; border-radius: var(--md-sys-shape-corner-full); background: radial-gradient(circle, color-mix(in srgb, var(--md-sys-color-primary) 35%, transparent) 0%, color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent) 25%, transparent 55%)"></div></div></div></div><div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--ks-space-xl)"><div class="ks-lm-mark" role="img" aria-label="Kicksight" style="width: var(--ks-layout-loading-mark); aspect-ratio: 590 / 536; background: var(--md-sys-color-on-surface); mask: url(/_blob/edc645afd2bc828513d7c4943d122160) center / contain no-repeat; -webkit-mask: url(/_blob/edc645afd2bc828513d7c4943d122160) center / contain no-repeat"></div><p class="md-typescale-body-large" style="margin: 0; color: var(--md-sys-color-on-surface-variant)">Loading the next match</p></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 412, "height": 828}}'>
+// Kicksight LoadingMotion pattern (16 Dec 2026 review, M34; replaces LoadingSkeleton). Shown only on first launch or after
+// "Clear cached data": offline-first, so a cached match shows straight away otherwise.
+// Centre: the Kicksight mark (no disc, onSurface through a mask, so it follows light/dark), breathing 1 -> 1.07 over
+// 2 x durationExtraLong4 (easingStandard, back and forth), and "Loading the next match" (bodyLarge, onSurfaceVariant).
+// Behind it: one soft, blurry ball of primary light (ks-layout-loading-ball, blur space-m) drifting slowly around the
+// screen, its faint glow spreading over the whole screen. Not a loop and no circles (dizziness): in the app it drifts to a new
+// random spot every ~3-5 s on a spring (Compose: Animatable<Offset> + spring(dampingRatio ~0.8, low stiffness)).
+// The canvas approximates the random drift with two CSS paths of 11 s and 7 s. Remove animations on: everything stands still.
+// Later (parked, his MVP call): the club crest takes the mark's place when the coach has added one.
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

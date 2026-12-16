@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pattern · SquadSection</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<section data-measure="true" aria-label="Squad" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: var(--ks-space-l); color: var(--md-sys-color-on-surface)">
+<dc-import name="SectionHeader" title="Squad" meta="{{ updated }}" figure="{{ figure }}" hint-size="100%,40px"></dc-import>
+<sc-if value="{{ isOne }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; align-items: stretch; gap: var(--ks-space-xl)"><div style="flex: {{ leftFlex }}; min-width: 0; display: flex; flex-direction: column; gap: var(--ks-space-l)"><sc-if value="{{ hasToggle }}" hint-placeholder-val="{{ false }}"><div style="padding: 0 var(--ks-space-l)"><dc-import name="ToggleGroup" options="Formation,List" selected="{{ toggleSelected }}" group-label="Squad view" hint-size="100%,40px"></dc-import></div></sc-if><sc-if value="{{ isFormation }}" hint-placeholder-val="{{ true }}"><div style="flex: none; padding: 0 var(--ks-space-l)"><dc-import name="PitchBoard" formation="{{ formation }}" width="{{ pitchWidth }}" you="{{ you }}" captain="{{ captain }}" expand="true" href="{{ fullHref }}" hint-size="100%,560px"></dc-import></div></sc-if><sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ks-space-xs)"><dc-import name="SectionHeader" level="group" title="Starting eleven" meta="" hint-size="100%,20px"></dc-import><div role="list" aria-label="Starting eleven" style="display: flex; flex-direction: column"><sc-for list="{{ starting }}" as="p" hint-placeholder-count="5"><dc-import name="SquadRow" player="{{ p.name }}" number="{{ p.number }}" tag="{{ p.tag }}" position="{{ p.position }}" photo="{{ p.photo }}" you="{{ p.you }}" captain="{{ p.captain }}" hint-size="100%,56px"></dc-import></sc-for></div></div></sc-if></div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ks-space-xs)"><dc-import name="SectionHeader" level="group" title="Bench" meta="{{ benchMeta }}" hint-size="100%,20px"></dc-import><div role="list" aria-label="Bench" style="display: flex; flex-direction: column"><sc-for list="{{ bench }}" as="p" hint-placeholder-count="5"><dc-import name="SquadRow" player="{{ p.name }}" number="{{ p.number }}" tag="{{ p.tag }}" position="{{ p.position }}" photo="{{ p.photo }}" you="{{ p.you }}" captain="{{ p.captain }}" hint-size="100%,56px"></dc-import></sc-for></div></div></div></sc-if>
+<sc-if value="{{ isTwo }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: row; align-items: flex-start; gap: var(--ks-space-xl)"><div style="flex: {{ leftFlex }}; min-width: 0; display: flex; flex-direction: column; gap: var(--ks-space-l)"><sc-if value="{{ hasToggle }}" hint-placeholder-val="{{ false }}"><div style="padding: 0 var(--ks-space-l)"><dc-import name="ToggleGroup" options="Formation,List" selected="{{ toggleSelected }}" group-label="Squad view" hint-size="100%,40px"></dc-import></div></sc-if><sc-if value="{{ isFormation }}" hint-placeholder-val="{{ true }}"><div style="flex: none; padding: 0 var(--ks-space-l)"><dc-import name="PitchBoard" formation="{{ formation }}" width="{{ pitchWidth }}" you="{{ you }}" captain="{{ captain }}" expand="true" href="{{ fullHref }}" hint-size="100%,560px"></dc-import></div></sc-if><sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ks-space-xs)"><dc-import name="SectionHeader" level="group" title="Starting eleven" meta="" hint-size="100%,20px"></dc-import><div role="list" aria-label="Starting eleven" style="display: flex; flex-direction: column"><sc-for list="{{ starting }}" as="p" hint-placeholder-count="5"><dc-import name="SquadRow" player="{{ p.name }}" number="{{ p.number }}" tag="{{ p.tag }}" position="{{ p.position }}" photo="{{ p.photo }}" you="{{ p.you }}" captain="{{ p.captain }}" hint-size="100%,56px"></dc-import></sc-for></div></div></sc-if></div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ks-space-xs)"><dc-import name="SectionHeader" level="group" title="Bench" meta="{{ benchMeta }}" hint-size="100%,20px"></dc-import><div role="list" aria-label="Bench" style="display: flex; flex-direction: column"><sc-for list="{{ bench }}" as="p" hint-placeholder-count="5"><dc-import name="SquadRow" player="{{ p.name }}" number="{{ p.number }}" tag="{{ p.tag }}" position="{{ p.position }}" photo="{{ p.photo }}" you="{{ p.you }}" captain="{{ p.captain }}" hint-size="100%,56px"></dc-import></sc-for></div></div></div></sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"you": {"editor": "text", "default": "D. Weber"}, "captain": {"editor": "text", "default": ""}, "columns": {"editor": "enum", "default": "1", "options": ["1", "2"]}, "view": {"editor": "enum", "default": "plain", "options": ["plain", "formation", "list"]}, "formation": {"editor": "enum", "default": "4-2-3-1", "options": ["4-2-3-1", "4-4-2", "3-5-2", "5-3-2"]}, "pitchWidth": {"editor": "int", "default": 380, "min": 280, "max": 600}, "fullHref": {"editor": "text", "default": "#"}, "updated": {"editor": "text", "default": "Updated Fri 5 Mar, 21:42"}, "$preview": {"width": 412, "height": 1050}}'>
+// Kicksight SquadSection pattern (16 Dec 2026): shown to every player, selected or not.
+// SectionHeader "Squad" + "Updated …" (the coach's publish time, always shown), then the squad.
+// view plain (Slice 1): Starting eleven and Bench as SquadRows, initials, no positions (tag "").
+// view formation | list (Slice 2+): the header shows the formation large on the right (SectionHeader figure), then a
+// ToggleGroup Formation | List (Formation is the default; the app remembers the last choice).
+//   formation: PitchBoard (no "Starting eleven" heading; TalkBack gets it from the pitch's list label).
+//   list: Starting eleven as rows (match positions).
+// The switch changes only the starting eleven (16 Dec review, M5): Bench (usual positions, "Usual positions") is its own
+// block after it, beside it when there are two columns. Only the match squad is shown, never non-selected players (M9).
+// Starting order: goalkeeper first, then back to front, each line right to left (RB before LB), as line-ups are read.
+// Rows: profile picture (initials when there is none), name, usual shirt number, PositionTag. Your row: Avatar ring + "· You".
+// columns: 1 = one-column screen (stacked), 2 = two-column screen (starting eleven left, bench right).
+// captain: the captain's name (Slice 4: "C" on the picture in the pitch and the rows; empty = none).
+// pitchWidth: the pitch width in dp, at most ks-layout-pitch-max (440): phone 380, tablet 440. The pitch keeps its ratio (M7). fullHref: where the pitch's expand button goes.
+const SQUAD = {"players":{"Keller":{"name":"M. Keller","number":1,"photo":"","position":"Goalkeeper","tag":"GK"},"Wagner":{"name":"J. Wagner-Lindqvist","number":2,"photo":"/_blob/b3f50e0a4e72ae1f798eabf3d50b9069","position":"Right back","tag":"RB"},"Maier":{"name":"F. Maier","number":3,"photo":"/_blob/971bea5f48c383163d5f6925fe2c31ba","position":"Left back","tag":"LB"},"Huber":{"name":"T. Huber","number":4,"photo":"/_blob/95eafc2cec0cc684899d803c6f434521","position":"Centre-back","tag":"CB"},"Brandl":{"name":"S. Brandl","number":5,"photo":"/_blob/1e51d11c22f3285142ed7d29edf556c7","position":"Centre-back","tag":"CB"},"Fischer":{"name":"L. Fischer","number":6,"photo":"","position":"Defensive midfielder","tag":"DM"},"Hofmann":{"name":"N. Hofmann","number":7,"photo":"/_blob/91ae3c9519da72c80fb69c0f0178226a","position":"Right winger","tag":"RW"},"Schmid":{"name":"A. Schmid","number":8,"photo":"/_blob/d8e4f7983135993975f6c94583e5a763","position":"Defensive midfielder","tag":"DM"},"Becker":{"name":"K. Becker","number":9,"photo":"/_blob/95eafc2cec0cc684899d803c6f434521","position":"Striker","tag":"ST"},"Weber":{"name":"D. Weber","number":10,"photo":"/_blob/b3f50e0a4e72ae1f798eabf3d50b9069","position":"Attacking midfielder","tag":"AM"},"Lang":{"name":"P. Lang","number":11,"photo":"","position":"Left winger","tag":"LW"},"Krause":{"name":"R. Krause","number":12,"photo":"","position":"Goalkeeper","tag":"GK"},"Wolf":{"name":"B. Wolf","number":14,"photo":"/_blob/91ae3c9519da72c80fb69c0f0178226a","position":"Centre-back","tag":"CB"},"Roth":{"name":"E. Roth","number":15,"photo":"/_blob/d8e4f7983135993975f6c94583e5a763","position":"Central midfielder","tag":"CM"},"Vogel":{"name":"C. Vogel","number":16,"photo":"/_blob/971bea5f48c383163d5f6925fe2c31ba","position":"Right winger","tag":"RW"},"Kraus":{"name":"O. Kraus","number":18,"photo":"/_blob/1e51d11c22f3285142ed7d29edf556c7","position":"Striker","tag":"ST"}},"formations":{"4-2-3-1":[[["Becker","Striker","ST"]],[["Lang","Left winger","LW"],["Weber","Attacking midfielder","AM"],["Hofmann","Right winger","RW"]],[["Fischer","Defensive midfielder","DM"],["Schmid","Defensive midfielder","DM"]],[["Maier","Left back","LB"],["Brandl","Centre-back","CB"],["Huber","Centre-back","CB"],["Wagner","Right back","RB"]]],"4-4-2":[[["Becker","Striker","ST"],["Kraus","Striker","ST"]],[["Lang","Left midfielder","LM"],["Weber","Central midfielder","CM"],["Schmid","Central midfielder","CM"],["Hofmann","Right midfielder","RM"]],[["Maier","Left back","LB"],["Brandl","Centre-back","CB"],["Huber","Centre-back","CB"],["Wagner","Right back","RB"]]],"3-5-2":[[["Becker","Striker","ST"],["Kraus","Striker","ST"]],[["Lang","Left wing-back","LWB"],["Fischer","Central midfielder","CM"],["Weber","Central midfielder","CM"],["Schmid","Central midfielder","CM"],["Hofmann","Right wing-back","RWB"]],[["Brandl","Centre-back","CB"],["Huber","Centre-back","CB"],["Wolf","Centre-back","CB"]]],"5-3-2":[[["Becker","Striker","ST"],["Kraus","Striker","ST"]],[["Fischer","Central midfielder","CM"],["Weber","Central midfielder","CM"],["Schmid","Central midfielder","CM"]],[["Maier","Left wing-back","LWB"],["Brandl","Centre-back","CB"],["Huber","Centre-back","CB"],["Wolf","Centre-back","CB"],["Wagner","Right wing-back","RWB"]]]},"keeper":["Keller","Goalkeeper","GK"],"order":["Keller","Wagner","Maier","Huber","Brandl","Fischer","Hofmann","Schmid","Becker","Weber","Lang","Krause","Wolf","Roth","Vogel","Kraus"],"duties":[{"duty":"Captain","note":"","key":"Weber","icon":"captain"},{"duty":"Penalties","note":"","key":"Becker","icon":"adjust"},{"duty":"Corners, left","note":"","key":"Lang","icon":"flag"},{"duty":"Corners, right","note":"","key":"Hofmann","icon":"flag"},{"duty":"Free kicks","note":"","key":"Weber","icon":"fence"},{"duty":"Wash jerseys","note":"Added by coach","key":"Fischer","icon":"local_laundry_service"}]};
+class Component extends DCLogic {
+renderVals() {
+const you = String(this.props.you ?? 'D. Weber'), cap = String(this.props.captain ?? '');
+const view = String(this.props.view ?? 'plain'), plain = view === 'plain';
+const f = SQUAD.formations[String(this.props.formation ?? '4-2-3-1')] ? String(this.props.formation ?? '4-2-3-1') : '4-2-3-1';
+const lines = SQUAD.formations[f];
+const start = [SQUAD.keeper].concat(lines.slice().reverse().flatMap((l) => l.slice().reverse()));
+const on = new Set(start.map((s) => s[0]));
+const row = (key, pos, tag) => { const p = SQUAD.players[key];
+return { name: p.name, number: p.number, tag: plain ? '' : tag, position: pos, photo: plain ? '' : p.photo, you: p.name === you, captain: p.name === cap }; };
+const two = String(this.props.columns ?? '1') === '2';
+const W = Number(this.props.pitchWidth ?? 380);
+return { starting: start.map((s) => row(s[0], s[1], s[2])),
+bench: SQUAD.order.filter((k) => !on.has(k)).map((k) => row(k, SQUAD.players[k].position, SQUAD.players[k].tag)),
+benchMeta: plain ? '' : 'Usual positions', figure: plain ? '' : f, formation: f, you: you, captain: cap,
+hasToggle: !plain, toggleSelected: view === 'list' ? 1 : 0,
+isOne: !two, isTwo: two, isFormation: view === 'formation', isList: view !== 'formation', leftFlex: two && view !== 'formation' ? '1' : 'none',
+pitchWidth: W, pitchHeight: Math.round(W * 480 / 328), fullHref: this.props.fullHref ?? '#',
+updated: this.props.updated ?? 'Updated Fri 5 Mar, 21:42' };
+}
+}
+</script>
+</body>
+</html>

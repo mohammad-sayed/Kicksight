@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pattern · CoachSection</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<section data-measure="true" aria-label="Coach" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: var(--ks-space-xs); color: var(--md-sys-color-on-surface)">
+<dc-import name="SectionHeader" title="Coach" meta="" hint-size="100%,24px"></dc-import>
+<div role="list"><dc-import name="CoachRow" coach="{{ coach }}" photo="{{ photo }}" hint-size="100%,56px"></dc-import></div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"coach": {"editor": "text", "default": "M. Richter"}, "photo": {"editor": "text", "default": ""}, "$preview": {"width": 412, "height": 90}}'>
+// Kicksight CoachSection pattern (16 Dec 2026, Slice 2; wireframe decision 14 Dec): who picked the line-up.
+// SectionHeader "Coach" (a TalkBack heading) + CoachRow (picture, name), lined up with the squad rows below.
+// Same space before its title as every other section (ks-space-xl in the screen column). No role line, no contact
+// action yet (coach contact and chat come in a later slice). photo empty = initials placeholder.
+class Component extends DCLogic {
+renderVals() {
+return { coach: this.props.coach ?? 'M. Richter', photo: String(this.props.photo ?? '') };
+}
+}
+</script>
+</body>
+</html>

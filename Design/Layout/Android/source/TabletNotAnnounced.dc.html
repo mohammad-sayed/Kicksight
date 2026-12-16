@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tablet · 2.4 Squad not announced: no squad, team duties or notes yet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<div class="ks-theme-light" style="position: relative; box-sizing: border-box; width: 100%; height: 100vh; overflow: hidden; display: flex; flex-direction: column; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface)">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<dc-import name="TopAppBar" title="Next match" action="debug" action-href="TabletDebug.dc.html" hint-size="100%,64px"></dc-import><main style="flex: 1; min-height: 0; display: flex; gap: var(--ks-layout-column-gap); padding: 0 calc(var(--ks-layout-margin-expanded) - var(--ks-space-l))"><div style="flex: none; width: var(--ks-layout-column-left); min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--ks-space-xl); padding: var(--ks-space-s) 0 var(--ks-space-xl)"><div style="display: flex; flex-direction: column; gap: var(--ks-space-l); padding: 0 var(--ks-space-l)"><dc-import name="MatchHeader" hint-size="100%,150px"></dc-import><dc-import name="MyStatusCard" status="notAnnounced" number="10" tag="" position="" captain="false" duties="" ready-from="0" hint-size="100%,200px"></dc-import></div><dc-import name="CoachSection" hint-size="100%,90px"></dc-import></div><div style="flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding-bottom: var(--ks-space-xxxl)"><dc-import name="EmptyState" icon="groups" title="Squad not announced yet" body="The squad, team duties and notes appear here as soon as the coach publishes them." action="" hint-size="100%,220px"></dc-import></div></main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
