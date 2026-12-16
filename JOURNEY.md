@@ -350,6 +350,21 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 
 **Outcome:** The next design-system component can be compared with the baseline under A2.
 
+### 2026-12-16 · Android Match screen for phone and tablet
+
+**Phase:** Design
+
+- Designed one canonical Match screen with every piece of data agreed in Slices 1–4, plus seven state copies and the other screens (formation full screen, debug menu, loading, couldn't load, no upcoming match), for phone and tablet, light and dark.
+- Claude drafted the screens overnight and logged each choice with its alternative; the project owner reviewed them the next morning in small groups (38 decisions, M1–M38).
+- Key decisions: one column below 840 dp and two columns from 840 dp, never three; team duties as a grid of cards; a calm loading motion (a glow drifting to random spots instead of a skeleton or a fixed loop, to avoid dizziness).
+- Screens use only design-system components and tokens; a small lint script fails the render on any raw colour or size.
+
+**Tools:** Claude Design canvas, Claude Code (cloud thread), Python
+
+**Evidence:** [layouts](Design/Layout/Android/README.md) · [decisions](Design/Layout/Android/DECISIONS.md)
+
+**Outcome:** The Android developer has one reviewed reference for the Match screen and its states before the Slice 1 spec.
+
 <!--
 Template for new entries. Copy it below the last entry.
 

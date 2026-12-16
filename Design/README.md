@@ -1,12 +1,12 @@
 # Kicksight (Design)
 
-**Status:** Slices 1–4 wireframed; brand decided except the error colour; Android design system in progress
+**Status:** Slices 1–4 wireframed; brand decided; Android design system done; Android Match screen designed for phone and tablet
 
 | Folder | Holds |
 |---|---|
 | [`Brand/`](Brand/README.md) | App name, colours, typography, app icon and voice, shared by every client |
 | [`Wireframes/`](Wireframes/) | Low-fidelity screen flows, one per slice |
-| `Layout/` | Final screen layouts, one per slice, once the brand is set |
+| [`Layout/`](Layout/Android/README.md) | Final screen layouts: the Android Match screen with all Slice 1–4 data and its states |
 | [`System/`](System/Android/README.md) | Design tokens and shared components that each client maps to its own UI toolkit (Android first) |
 
 Designs are drawn in Claude Design and exported here as PNG (to view) and HTML (to diff). The canvas is the editing source. Export PNGs only when the project owner asks for them, not after each change, so a PNG can be older than its HTML source.
@@ -21,6 +21,7 @@ Designs are drawn in Claude Design and exported here as PNG (to view) and HTML (
 ## Android design system
 
 - [Tokens, foundations and components](System/Android/README.md), Material 3 Expressive with the Kicksight brand
+- [Match screen layouts](Layout/Android/README.md), phone and tablet, with the [decisions](Layout/Android/DECISIONS.md) behind them
 
 ## Brand
 

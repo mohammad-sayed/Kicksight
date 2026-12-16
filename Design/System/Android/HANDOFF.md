@@ -4,8 +4,10 @@ Read this instead of earlier threads. Keep it under 20 lines; update it at the e
 
 **Done:** tokens (colours, type, shapes), app icon checks, Button, Icon, ToggleGroup, InfoRow, ShirtNumber, MyStatusCard, WhatChangedCard, SquadRow, Avatar, PitchSpot, CoachRow, CoachNote, PitchBoard, PositionTag (36 dp outlined, used by SquadRow and InfoRow; InfoRow leading slot now 36 dp), FormationScreen (full-screen formation: landscape, no toolbar, "Bench & duties" button bottom right opens an M3 modal side sheet, 360 dp). Boards and PNGs are listed in [README.md](README.md); all exported 15 Dec (final export). Error colour: M3 default kept (15 Dec; Colours board and COLORS.md updated).
 
-**Next:** screens. Before them, a screen reviewer is planned (lint script + library summary + per-screen manifest + one visual review per changed screen; reminder 22 Dec). Board frames have fixed heights: after a board's content changes, re-measure with the generator's `measure_heights.js` (its README, "Board heights") or the board gets cut off.
+**Screens (16 Dec):** the Match screen for phone and tablet is designed and reviewed in [Design/Layout/Android](../../Layout/Android/README.md) (decisions M1–M38). New tokens: `--ks-space-*`, `--ks-layout-*`, two M3 motion tokens. New parts on the Screen parts board, incl. DutyTile (replaced DutyRow). Generator lint: `python -m app.lint <dir>` must report 0 problems.
+
+**Next:** the owner's call (last plan: Spec Kit constitution, then the Slice 1 spec). Parked for the owner: club crest upload, custom duty icons or illustrations, illustration for the tablet "not announced" state, a 360 dp phone check. The tablet layout gets a detailed review later. The screen reviewer idea is still open. No PNGs for Screen parts or the screens yet. Board frames have fixed heights: re-measure with `measure_heights.js` after content changes.
 
 **Generator:** lives outside the repo, in the project's shared files (`android-design-system/generator/`). One module per board (`boards/`) and per component (`components/`); open only the two you change, plus `tokens.py` for a token. `main.py <dir>` renders everything; see its README.
 
-**Tablet round (later):** the formation side sheet may become a standard side sheet (corner none, no scrim, pitch shares the width) at Expanded width.
+**Tablet round (later):** the formation side sheet is already a standard side sheet on the tablet screens; the whole tablet layout gets a detailed review.
