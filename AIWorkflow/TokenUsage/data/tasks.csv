@@ -22,3 +22,8 @@ T-20261215-07,tooling,A2 lean design threads setup,Cut token spend in design thr
 T-20261215-08,ds-component,Position tag,Build the position tag component,general,claude-opus-5-5,medium,cloud,task,A2,done,2026-12-15,2026-12-15,147,44920,8286582,352326,4.1246,11,
 T-20261215-09,brand,Logo ball edge fix,Fix the logo's ball edge,general,claude-opus-5-5,medium,cloud,task,A2,done,2026-12-15,2026-12-15,112,24510,6228719,94304,2.4938,3,
 T-20261215-10,tooling,Canvas cut-off fix and final design export,Fix cut-off content on canvas boards,general,claude-opus-5-5,medium,cloud,task,A2,done,2026-12-15,2026-12-15,36703,78562,31320710,320187,10.4036,13,
+T-20261216-01,tooling,Log 15 Dec token usage and analysis,Log 15 Dec token usage and analysis,auto,claude-opus-5-5,medium,cloud,task,A2,done,2026-12-16,2026-12-16,86,25744,5795260,125435,2.7031,9,
+T-20261216-02,app-screen,Design Slice 1 app screens,Design Slice 1 app screens,auto,claude-opus-5-5,medium,cloud,task,A2,done,2026-12-16,2026-12-16,156,79539,16974184,271487,7.1623,1,
+T-20261216-03,app-screen,Design consolidated app screens,Design consolidated app screens,auto,claude-opus-5-5,medium,cloud,task,A2,done,2026-12-16,2026-12-16,196,98404,22464106,301028,8.8776,1,
+T-20261216-04,review,Review overnight app screen decisions,Review overnight app screen decisions,auto,claude-opus-5-5,medium,cloud,task,A2,done,2026-12-16,2026-12-16,12367,51298,6622080,302485,4.5928,23,
+T-20261216-05,review,Review remaining app screen decisions,Review remaining app screen decisions,auto,claude-opus-5-5,medium,cloud,task,A2,done,2026-12-16,2026-12-16,10671,134867,40267012,501793,14.8438,31,
