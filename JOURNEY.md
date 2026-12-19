@@ -365,6 +365,22 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 
 **Outcome:** The Android developer has one reviewed reference for the Match screen and its states before the Slice 1 spec.
 
+### 2026-12-19 · Match screen rework: joy and less scrolling
+
+**Phase:** Design
+
+- A designer's review said the Match screen had no joy and took about 3.2 phone screens of scrolling; the rework set out to fix both, phone first.
+- Phone: a pitch-green hero with the opponent as headline and a lime You card for the player's status; What changed and Notes became one-line rows that open a sheet and a screen; Lineup | Duties buttons replaced stacked sections.
+- Content icons were redrawn in the brand's digit stroke, system icons moved to Material Symbols Sharp, and the old MyStatusCard and WhatChangedCard were removed.
+- Tablet: M3 pane widths (360 / 412 dp), each section in its own container on a surfaceContainer window, and a pill app bar like the M3 search bar.
+- Claude built and logged its own calls; the project owner reviewed them one at a time, checking each value against Material 3 defaults and the 4 dp grid (decisions M39–M99).
+
+**Tools:** Claude Design canvas, Claude Code (cloud threads), Python
+
+**Evidence:** [layouts](Design/Layout/Android/README.md) · [decisions](Design/Layout/Android/DECISIONS.md) · [design system](Design/System/Android/README.md)
+
+**Outcome:** The Match screen reference shows the match, the player's status and what is new on the first phone screen.
+
 <!--
 Template for new entries. Copy it below the last entry.
 
