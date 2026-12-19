@@ -15,35 +15,33 @@ body{margin:0}
 a{color:#151515}a:hover{color:#5E5E5E}
 </style>
 </helmet>
-<sc-if value="{{ isTeam }}" hint-placeholder-val="{{ true }}"><div role="listitem" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; display: flex; align-items: flex-end; gap: 8px; padding-right: 24px">
+<div role="listitem" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; display: flex; align-items: flex-end; gap: 8px; padding-right: 24px">
 <dc-import name="Avatar" player="{{ coach }}" photo="{{ photo }}" size="32" hint-size="32px,32px"></dc-import>
 <div style="box-sizing: border-box; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface)">
-<div style="display: flex; align-items: center; gap: 8px; min-height: 20px"><span class="md-typescale-label-medium" style="white-space: nowrap; color: var(--md-sys-color-on-surface-variant)">{{ coach }} · Coach</span></div>
+<div style="display: flex; align-items: flex-start; gap: 8px; min-height: 20px"><span class="md-typescale-label-medium" style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--md-sys-color-on-surface-variant)">{{ coach }} · Coach</span><sc-if value="{{ isNew }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="New" style="flex: none; margin-top: 2px; width: 8px; height: 8px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-error)"></span></sc-if></div>
 <span class="md-typescale-body-large" style="color: var(--md-sys-color-on-surface)">{{ text }}</span>
+<sc-if value="{{ hasWhen }}" hint-placeholder-val="{{ true }}"><span class="md-typescale-label-small" style="align-self: flex-end; white-space: nowrap; color: var(--md-sys-color-on-surface-variant)">{{ when }}</span></sc-if>
 </div>
-</div></sc-if>
-<sc-if value="{{ isPrivate }}" hint-placeholder-val="{{ false }}"><div role="listitem" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; display: flex; align-items: flex-end; gap: 8px; padding-right: 24px">
-<dc-import name="Avatar" player="{{ coach }}" photo="{{ photo }}" size="32" hint-size="32px,32px"></dc-import>
-<div style="box-sizing: border-box; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface)">
-<div style="display: flex; align-items: center; gap: 8px; min-height: 20px"><span class="md-typescale-label-medium" style="white-space: nowrap; color: var(--md-sys-color-on-surface-variant)">{{ coach }} · Coach</span><span style="box-sizing: border-box; margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px 0 6px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); white-space: nowrap; line-height: 16px"><span style="display: flex; flex: none; align-items: center; width: 16px; height: 16px"><dc-import name="Icon" icon="lock" size="16" hint-size="16px,16px"></dc-import></span><span class="md-typescale-label-medium" style="font-weight: 700; color: var(--md-sys-color-on-primary)">Only you</span></span></div>
-<span class="md-typescale-body-large" style="color: var(--md-sys-color-on-surface)">{{ text }}</span>
 </div>
-</div></sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"coach": {"editor": "text", "default": "M. Richter"}, "text": {"editor": "text", "default": "Meet at 13:45 in the changing room. Bring both kits, it may rain."}, "private": {"editor": "boolean", "default": false}, "photo": {"editor": "text", "default": ""}, "$preview": {"width": 328, "height": 120}}'>
-// Kicksight CoachNote (decided 15 Dec 2026, option A): one note in "Notes for the team" (Slice 4). One-way, no replies yet.
+<script type="text/x-dc" data-dc-script data-props='{"coach": {"editor": "text", "default": "M. Richter"}, "text": {"editor": "text", "default": "Meet at 13:45 in the changing room. Bring both kits, it may rain."}, "private": {"editor": "boolean", "default": false}, "photo": {"editor": "text", "default": ""}, "when": {"editor": "text", "default": "Today \u00b7 21:42"}, "isNew": {"editor": "boolean", "default": true}, "$preview": {"width": 328, "height": 140}}'>
+// Kicksight CoachNote (decided 15 Dec 2026, option A; 19 Dec review M69/M79/M80): one note on the Notes screen. One-way, no replies yet.
 // Coach Avatar 32 dp, bottom aligned; bubble surfaceContainer, corners 16 dp with 4 dp next to the picture, 10/14 dp padding;
 // header "<coach> · Coach" labelMedium onSurfaceVariant; text bodyLarge onSurface; 24 dp free on the right (chat feel).
-// private: lime "Only you" badge (primary fill, onPrimary lock + labelMedium Bold, 20 dp, full corner). Accepted exception
-// to the no-badges rule (decided 15 Dec): lime already means "you" (your ring on the pitch and in the list).
-// The private note comes first in the section. TalkBack: "Note from M. Richter, coach, only for you: <text>".
+// New dot: 8 dp error colour in the bubble's TOP-RIGHT corner (M69). The Notes row badge clears as soon as the Notes screen
+// opens; the per-note dots stay for that visit and are gone on the next one (M80; no timed fade, for accessibility).
+// Time: labelSmall onSurfaceVariant in the BOTTOM-RIGHT corner, shared relative format (M79): "Today · 21:42",
+// "Yesterday · 21:42", "Fri 18 Dec · 21:42" (+ year if not this year).
+// private: no badge any more (M69: the JUST FOR YOU heading says it); only TalkBack adds "only for you".
+// TalkBack: "New. Note from M. Richter, coach, today 21:42, only for you: <text>".
 class Component extends DCLogic {
 renderVals() {
 const priv = this.props.private === true || this.props.private === 'true';
 const coach = String(this.props.coach ?? 'M. Richter'), text = String(this.props.text ?? '');
+const when = String(this.props.when ?? ''), isNew = this.props.isNew === true || this.props.isNew === 'true';
 return {
-isPrivate: priv, isTeam: !priv, coach: coach, text: text, photo: String(this.props.photo ?? ''),
-spoken: 'Note from ' + coach + ', coach' + (priv ? ', only for you' : '') + ': ' + text
+coach: coach, text: text, photo: String(this.props.photo ?? ''), when: when, hasWhen: when !== '', isNew: isNew,
+spoken: (isNew ? 'New. ' : '') + 'Note from ' + coach + ', coach' + (when ? ', ' + when.replace(' · ', ' ') : '') + (priv ? ', only for you' : '') + ': ' + text
 };
 }
 }

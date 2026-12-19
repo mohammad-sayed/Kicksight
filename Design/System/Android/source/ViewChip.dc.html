@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ViewChip component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<a href="{{ href }}" aria-label="{{ spoken }}" style="box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px 0 8px; border-radius: var(--md-sys-shape-corner-small); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border: 1px solid var(--md-sys-color-outline-variant); text-decoration: none; white-space: nowrap">
+<span aria-hidden="true" style="flex: none; display: flex"><dc-import name="Icon" icon="{{ icon }}" size="20" hint-size="20px,20px"></dc-import></span>
+<span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface)">{{ label }}</span>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"to": {"editor": "enum", "default": "list", "options": ["list", "pitch"]}, "href": {"editor": "text", "default": "#"}, "$preview": {"width": 96, "height": 32}}'>
+// Kicksight ViewChip (19 Dec 2026, joy rework M45): M3 assist chip (32 dp, corner small 8 dp, surface fill so it reads
+// on the pitch, outlineVariant 1 dp, 20 dp icon, labelLarge). It names the view you switch TO: on the pitch "List" (list
+// icon), in List view "Pitch" (the custom portrait-pitch icon). Top-right corner of the Starting XI; on the pitch it sits
+// left of the full-screen button. Not a toggle with a selected state (no second segmented group, M45).
+// TalkBack: "Show as list" / "Show on pitch".
+class Component extends DCLogic {
+renderVals() {
+const to = String(this.props.to ?? 'list');
+return { icon: to === 'pitch' ? 'pitch' : 'list', label: to === 'pitch' ? 'Pitch' : 'List', href: this.props.href ?? '#',
+spoken: to === 'pitch' ? 'Show on pitch' : 'Show as list' };
+}
+}
+</script>
+</body>
+</html>

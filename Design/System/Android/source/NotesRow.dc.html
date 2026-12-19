@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NotesRow component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<a href="{{ href }}" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 10px 8px 10px 16px; border-radius: var(--md-sys-shape-corner-medium); background: {{ bg }}; color: var(--md-sys-color-on-surface); text-decoration: none">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span class="md-typescale-title-large-emphasized" style="text-transform: uppercase; color: var(--md-sys-color-on-surface)">Notes</span>
+<sc-if value="{{ hasNew }}" hint-placeholder-val="{{ true }}"><span class="md-typescale-label-small" style="box-sizing: border-box; display: inline-flex; align-items: center; height: 18px; padding: 0 8px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-error); color: var(--md-sys-color-on-error); font-weight: 700; white-space: nowrap">{{ newText }}</span></sc-if>
+</div>
+<span class="md-typescale-body-medium" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--md-sys-color-on-surface-variant)">{{ preview }}</span>
+</div>
+<span aria-hidden="true" style="flex: none; display: flex; color: var(--md-sys-color-on-surface-variant)"><dc-import name="Icon" icon="chevron_right" size="24" hint-size="24px,24px"></dc-import></span>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"newCount": {"editor": "int", "default": 2, "min": 0, "max": 20}, "preview": {"editor": "text", "default": "Coach: Meet at 13:45 in the changing room."}, "href": {"editor": "text", "default": "#"}, "container": {"editor": "enum", "default": "surfaceContainer", "options": ["surfaceContainer", "surface"]}, "$preview": {"width": 380, "height": 64}}'>
+// Kicksight NotesRow (19 Dec 2026, joy rework M42): replaces the Notes section at the bottom of the Match screen.
+// Filled card (surfaceContainer, corner medium), min 64 dp: NOTES in titleLarge Emphasized capitals (brand), an "N new"
+// badge (M3 large badge: error fill, onError labelSmall Bold, full corner; clears once the Notes screen is opened), the
+// latest line as a one-line preview (bodyMedium onSurfaceVariant, "Coach: …"), chevron_right. Opens the Notes screen
+// ("Team" and "Just for you"), the future home of team discussion. Hidden when there are no notes.
+// container surface (M97): on the tablet's surfaceContainer window background the row is a surface container instead.
+class Component extends DCLogic {
+renderVals() {
+const n = Number(this.props.newCount ?? 2), prev = String(this.props.preview ?? 'Coach: Meet at 13:45 in the changing room.');
+const bg = (this.props.container ?? 'surfaceContainer') === 'surface' ? 'var(--md-sys-color-surface)' : 'var(--md-sys-color-surface-container)';
+return { bg: bg, hasNew: n > 0, newText: n + ' new', preview: prev, href: this.props.href ?? '#',
+spoken: 'Notes' + (n > 0 ? ', ' + n + ' new' : '') + '. ' + prev + '. Opens notes.' };
+}
+}
+</script>
+</body>
+</html>

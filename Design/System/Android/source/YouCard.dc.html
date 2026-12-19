@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YouCard component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<sc-if value="{{ is_starting }}" hint-placeholder-val="{{ true }}"><section aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; min-height: 96px; display: flex; align-items: flex-start; gap: var(--ks-space-l); padding: var(--ks-space-l); border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border: 0">
+<span aria-hidden="true" style="flex: none; min-width: 2ch; text-align: left; font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 64px; line-height: 0.9; text-box: trim-both cap alphabetic; color: var(--md-sys-color-on-primary)">{{ number }}</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ks-space-s)">
+<h2 class="md-typescale-title-medium-emphasized" style="margin: 0; color: var(--md-sys-color-on-primary)">{{ title }}</h2>
+<sc-if value="{{ hasPosition }}" hint-placeholder-val="{{ true }}"><dc-import name="InfoRow" tone="primary" leading="position" tag="{{ tag }}" label="{{ position }}" hint-size="100%,32px"></dc-import></sc-if><sc-if value="{{ captain }}" hint-placeholder-val="{{ true }}"><dc-import name="InfoRow" tone="primary" leading="captain" label="Captain" hint-size="100%,32px"></dc-import></sc-if><sc-if value="{{ hasDuty }}" hint-placeholder-val="{{ true }}"><dc-import name="InfoRow" tone="primary" leading="icon" icon="ball" label="{{ duty }}" hint-size="100%,32px"></dc-import></sc-if>
+</div>
+</section></sc-if>
+<sc-if value="{{ is_bench }}" hint-placeholder-val="{{ false }}"><section aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; min-height: 96px; display: flex; align-items: flex-start; gap: var(--ks-space-l); padding: var(--ks-space-l); border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border: 2px solid var(--md-sys-color-primary)">
+<span aria-hidden="true" style="flex: none; min-width: 2ch; text-align: left; font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 64px; line-height: 0.9; text-box: trim-both cap alphabetic; color: var(--md-sys-color-on-surface)">{{ number }}</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ks-space-s)">
+<h2 class="md-typescale-title-medium-emphasized" style="margin: 0; color: var(--md-sys-color-on-surface)">{{ title }}</h2>
+<sc-if value="{{ hasPosition }}" hint-placeholder-val="{{ true }}"><dc-import name="InfoRow" tone="surface" leading="position" tag="{{ tag }}" label="{{ usually }}" hint-size="100%,32px"></dc-import></sc-if><sc-if value="{{ hasReady }}" hint-placeholder-val="{{ true }}"><dc-import name="InfoRow" tone="surface" leading="icon" icon="stopwatch" label="{{ readyLabel }}" supporting="Could be earlier or later" hint-size="100%,48px"></dc-import></sc-if><span class="md-typescale-body-medium" style="margin-top: 4px; color: var(--md-sys-color-on-surface-variant)">Stay warm, your chance can come.</span>
+</div>
+</section></sc-if>
+<sc-if value="{{ is_notSelected }}" hint-placeholder-val="{{ false }}"><section aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; min-height: 96px; display: flex; align-items: flex-start; gap: var(--ks-space-l); padding: var(--ks-space-l); border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); border: 0">
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ks-space-s)">
+<h2 class="md-typescale-title-medium-emphasized" style="margin: 0; color: var(--md-sys-color-on-surface)">{{ title }}</h2>
+<dc-import name="InfoRow" tone="surface" leading="icon" icon="heart" label="Your support still counts on matchday." hint-size="100%,32px"></dc-import><dc-import name="InfoRow" tone="surface" leading="icon" icon="eye" label="Come along and get a feel for the real match." hint-size="100%,48px"></dc-import>
+</div>
+</section></sc-if>
+<sc-if value="{{ is_notAnnounced }}" hint-placeholder-val="{{ false }}"><section aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; min-height: 96px; display: flex; align-items: flex-start; gap: var(--ks-space-l); padding: var(--ks-space-l); border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); border: 0">
+<span aria-hidden="true" style="position: relative; flex: none; display: flex; color: var(--md-sys-color-on-surface)"><dc-import name="Icon" icon="hourglass_frame" size="56" hint-size="56px,56px"></dc-import><span style="position: absolute; inset: 0; display: flex; color: var(--md-sys-color-primary)"><dc-import name="Icon" icon="hourglass_sand" size="56" hint-size="56px,56px"></dc-import></span></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ks-space-s)">
+<h2 class="md-typescale-title-medium-emphasized" style="margin: 0; color: var(--md-sys-color-on-surface)">{{ title }}</h2>
+<span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-surface-variant)">You’ll see your role here as soon as the coach publishes it.</span>
+</div>
+</section></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"status": {"editor": "enum", "default": "starting", "options": ["starting", "bench", "notSelected", "notAnnounced"]}, "number": {"editor": "int", "default": 10, "min": 1, "max": 99}, "tag": {"editor": "text", "default": "AM"}, "position": {"editor": "text", "default": "Attacking mid"}, "captain": {"editor": "boolean", "default": true}, "duty": {"editor": "text", "default": "Free kicks"}, "readyFrom": {"editor": "int", "default": 60, "min": 0, "max": 90}, "$preview": {"width": 380, "height": 150}}'>
+// Kicksight YouCard (joy rework M40/M57; 19 Dec review M70): your role in the next match, on the Match screen hero.
+// Big shirt number (brand typeface 900 at 64 sp, his 19 Dec note: as tall as the sketch; two-digit column, when you have one; the brand hourglass when not announced),
+// one bold title (titleMedium Emphasized), then InfoRows (icon or tag + text, as in the old MyStatusCard). Encouraging tone.
+// starting: [AM] Attacking mid · (C) Captain · ball Free kicks (InfoRow tone primary on lime)
+// bench: [RW] Usually <position> · stopwatch "Be ready from minute N" / "Could be earlier or later" · muted "Stay warm, your chance can come."
+// not selected (no number): heart "Your support still counts on matchday." · eye "Come along and get a feel for the real match."
+//   ("Plans can change on matchday, so stay ready." waits for a coach setting that allows late squad changes.)
+// not announced: hourglass + "Squad not announced yet." + one muted line.
+// The number slot (number or hourglass, 56 dp icon = the number's height) always sits at the TOP of the card (his rule, 19 Dec).
+// Colour follows status (M57): starting = primary fill (lime) + onPrimary | bench = surface + 2 dp primary outline |
+// not selected = surfaceContainer | not announced = surfaceContainerHighest. Corner large (16 dp), min 96 dp.
+// Padding (M93, his 4 dp rule; M3 card spec): space-l 16 dp on all sides, phone and tablet alike.
+// Content hugs its edges so the padding is the visible space: the number is trimmed to its digit height
+// (Compose: LineHeightStyle(alignment = Center, trim = Both), includeFontPadding = false) and starts at the slot's left edge
+// (the 2-digit slot keeps the titles aligned for 7 and 10); InfoRows are 24 dp, 8 dp apart (space-s).
+// Overlaps the hero's bottom edge (the screen does the overlap). TalkBack reads one label (spoken); the rows are decorative.
+class Component extends DCLogic {
+renderVals() {
+const status = this.props.status ?? 'starting';
+const num = Number(this.props.number ?? 10), pos = String(this.props.position ?? 'Attacking mid');
+const cap = this.props.captain === true || this.props.captain === 'true';
+const duty = String(this.props.duty ?? ''), tag = String(this.props.tag ?? 'AM'), ready = Number(this.props.readyFrom ?? 60);
+const usually = 'Usually ' + pos.toLowerCase(), readyLabel = 'Be ready from minute ' + ready;
+const T = {
+starting: ['You’re starting.', [tag ? pos : '', cap ? 'Captain' : '', duty]],
+bench: ['You’re on the bench.', [tag ? usually : '', ready > 0 ? readyLabel + ', could be earlier or later' : '', 'Stay warm, your chance can come.']],
+notSelected: ['Not in the squad this time.', ['Your support still counts on matchday.', 'Come along and get a feel for the real match.']],
+notAnnounced: ['Squad not announced yet.', ['You’ll see your role here as soon as the coach publishes it.']]
+}[status] ?? ['', []];
+return {
+is_starting: status === 'starting', is_bench: status === 'bench', is_notSelected: status === 'notSelected', is_notAnnounced: status === 'notAnnounced',
+number: num, title: T[0], tag: tag, position: pos, usually: usually, captain: cap, duty: duty, hasDuty: duty !== '', hasPosition: tag !== '',
+hasReady: ready > 0, readyLabel: readyLabel,
+spoken: 'My status. ' + ((status === 'starting' || status === 'bench') ? 'Shirt number ' + num + '. ' : '') + T[0] + ' ' + T[1].filter((t) => t).join('. ')
+};
+}
+}
+</script>
+</body>
+</html>

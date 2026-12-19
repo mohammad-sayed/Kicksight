@@ -262,11 +262,12 @@
   --ks-layout-margin-compact: 16px; /* Window margin, Compact width (< 600 dp), M3 */
   --ks-layout-margin-expanded: 24px; /* Window margin, Medium and Expanded width (>= 600 dp), M3 */
   --ks-layout-column-gap: 24px; /* Space between the two columns of one screen (M3 pane spacer value) */
-  --ks-layout-column-left: 360px; /* Left column width when a screen shows two columns */
+  --ks-layout-column-left: 360px; /* Left column width when a screen shows two columns, window 840-1199 dp (M3 pane default, Expanded) */
+  --ks-layout-column-left-large: 412px; /* Left column width from a 1200 dp window (M3 pane default, Large and up; M94). The tablet frames (1280) use it */
   --ks-layout-two-column-min: 840px; /* A screen at least this wide shows two columns; below it, one column (M3 Expanded starts at 840) */
   --ks-layout-content-max: 640px; /* Max width of a single reading column on a large screen (one-column Match screen, debug menu, empty states) */
   --ks-layout-pitch-max: 440px; /* The pitch keeps its ratio and grows no wider than this */
-  --ks-layout-duty-tile-min: 160px; /* Team duties grid: minimum tile width; the column count follows the section width */
+  --ks-layout-duty-tile-min: 144px; /* Team duties grid: minimum tile width; the column count follows the section width */
   --ks-layout-loading-mark: 96px; /* Loading motion: width of the Kicksight mark (or club crest) in the centre */
   --ks-layout-loading-ball: 220px; /* Loading motion: the soft glowing ball; its faint glow reaches 4.5 x this */
   /* Motion (M3 tokens) */

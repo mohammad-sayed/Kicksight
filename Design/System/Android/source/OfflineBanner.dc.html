@@ -20,7 +20,7 @@ a{color:#151515}a:hover{color:#5E5E5E}
 <span class="md-typescale-body-medium" style="color: var(--md-sys-color-inverse-on-surface)">{{ text }}</span>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"text": {"editor": "text", "default": "You\u2019re offline \u00b7 last checked Sat 6 Mar, 10:15"}, "$preview": {"width": 412, "height": 40}}'>
+<script type="text/x-dc" data-dc-script data-props='{"text": {"editor": "text", "default": "You\u2019re offline \u00b7 last checked today \u00b7 10:15"}, "$preview": {"width": 412, "height": 40}}'>
 // Kicksight OfflineBanner (16 Dec 2026, Slice 1): full-width strip under the app bar while offline.
 // M3 inverse colours (16 Dec review, M35): inverseSurface fill, inverseOnSurface content, the pair M3 snackbars use, so
 // it reads as a system message in light and dark. A banner, not a snackbar: offline is a lasting state. Not dismissible:
@@ -29,7 +29,7 @@ a{color:#151515}a:hover{color:#5E5E5E}
 // cloud_off 20 dp, bodyMedium. TalkBack: polite live region (role status).
 class Component extends DCLogic {
 renderVals() {
-return { text: this.props.text ?? 'You’re offline · last checked Sat 6 Mar, 10:15' };
+return { text: this.props.text ?? 'You’re offline · last checked today · 10:15' };
 }
 }
 </script>

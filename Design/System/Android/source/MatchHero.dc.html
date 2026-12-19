@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MatchHero component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<section aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: var(--md-sys-color-on-surface)">
+<span class="md-typescale-label-medium" style="box-sizing: border-box; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap">{{ countdown }}</span>
+<span class="md-typescale-body-medium" style="margin-top: 4px; color: var(--md-sys-color-on-surface-variant)">{{ line }}</span>
+<h2 class="{{ headClass }}" style="margin: 0; max-width: 100%; color: var(--md-sys-color-on-surface); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere">{{ headline }}</h2>
+<span class="md-typescale-headline-small-emphasized" style="text-transform: uppercase; color: var(--md-sys-color-on-surface); white-space: nowrap">{{ when }}</span>
+<div style="box-sizing: border-box; width: 100%; min-height: 48px; margin-top: var(--ks-space-xs); display: flex; align-items: center; gap: var(--ks-space-s)">
+<span aria-hidden="true" style="flex: none; display: inline-flex; color: var(--md-sys-color-on-surface-variant)"><dc-import name="Icon" icon="location_on" size="20" hint-size="20px,20px"></dc-import></span>
+<span class="md-typescale-body-large" style="flex: 1; min-width: 0; color: var(--md-sys-color-on-surface)">{{ venue }}</span>
+<a href="{{ href }}" aria-label="{{ directionsLabel }}" style="flex: none; text-decoration: none"><dc-import name="Button" variant="outlined" size="s" icon="directions" label="Directions" hint-size="128px,40px"></dc-import></a>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"countdown": {"editor": "text", "default": "Matchday in 2 days"}, "opponent": {"editor": "text", "default": "TSV Beispielhausen"}, "when": {"editor": "text", "default": "Sun 7 Mar \u00b7 15:00"}, "line": {"editor": "text", "default": "League \u00b7 Home"}, "venue": {"editor": "text", "default": "Sportplatz Am Weiher, pitch 1"}, "href": {"editor": "text", "default": "#"}, "size": {"editor": "enum", "default": "large", "options": ["large", "medium"]}, "$preview": {"width": 380, "height": 230}}'>
+// Kicksight MatchHero (joy rework M39; 19 Dec review M61 + M78): the top of the Match screen.
+// Countdown chip: primary fill (lime), onPrimary labelMedium Bold in capitals ("Matchday in 2 days", "Matchday today").
+// Muted line: competition · Home/Away (bodyMedium onSurfaceVariant).
+// Headline (M78, opponent first): "vs <opponent>", displayMedium Emphasized (brand 900, 45/52), as the club writes it,
+// max 2 lines. Compose: Text(maxLines = 2, autoSize = TextAutoSize.StepBased(minFontSize = 34.sp, maxFontSize = 45.sp)).
+// Here a long name steps down to displaySmall (36). size medium (tablet card, 360 dp column): displaySmall.
+// Date + kickoff: headlineSmall Emphasized in capitals on its own line under the headline.
+// Venue (M61, option E): plain row, location_on 20 dp onSurfaceVariant + venue bodyLarge onSurface (no underline, wraps),
+// trailing OUTLINED Button "Directions" (directions icon, 40 dp; M90, was tonal, which read lavender on the green) that opens a maps app. Fallback if long venues wrap too
+// often: a trailing Directions icon button (option D). TalkBack: "Directions to <venue>".
+// Colours are plain scheme tokens: the screen draws the hero in the DARK colour scheme on ks pitch in both modes (M56/M60).
+class Component extends DCLogic {
+renderVals() {
+const when = String(this.props.when ?? 'Sun 7 Mar · 15:00'), countdown = String(this.props.countdown ?? 'Matchday in 2 days');
+const opp = String(this.props.opponent ?? 'TSV Beispielhausen'), line = String(this.props.line ?? 'League · Home');
+const venue = String(this.props.venue ?? 'Sportplatz Am Weiher, pitch 1'), medium = (this.props.size ?? 'large') === 'medium';
+const long = opp.length > 20;
+return { headClass: (medium || long) ? 'md-typescale-display-small-emphasized' : 'md-typescale-display-medium-emphasized',
+headline: 'vs ' + opp, when: when, countdown: countdown, line: line, venue: venue, href: this.props.href ?? '#',
+directionsLabel: 'Directions to ' + venue, spoken: countdown + '. Versus ' + opp + '. ' + when + '. ' + line + '. ' + venue };
+}
+}
+</script>
+</body>
+</html>

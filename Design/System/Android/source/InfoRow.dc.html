@@ -15,7 +15,7 @@ body{margin:0}
 a{color:#151515}a:hover{color:#5E5E5E}
 </style>
 </helmet>
-<sc-if value="{{ is_surface }}" hint-placeholder-val="{{ true }}"><div style="box-sizing: border-box; display: flex; align-items: center; gap: 12px; min-height: 32px; width: 100%; color: var(--md-sys-color-on-surface)">
+<sc-if value="{{ is_surface }}" hint-placeholder-val="{{ true }}"><div style="box-sizing: border-box; display: flex; align-items: center; gap: 12px; min-height: 24px; width: 100%; color: var(--md-sys-color-on-surface)">
 <span aria-hidden="true" style="flex: none; width: 36px; display: flex; align-items: center; justify-content: center">
 <sc-if value="{{ isIcon }}" hint-placeholder-val="{{ true }}"><dc-import name="Icon" icon="{{ icon }}" size="24" hint-size="24px,24px"></dc-import></sc-if>
 <sc-if value="{{ isPosition }}" hint-placeholder-val="{{ false }}"><dc-import name="PositionTag" tag="{{ tag }}" tone="surface" hint-size="36px,20px"></dc-import></sc-if>
@@ -26,7 +26,7 @@ a{color:#151515}a:hover{color:#5E5E5E}
 <sc-if value="{{ hasSupporting }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-surface-variant)">{{ supporting }}</span></sc-if>
 </div>
 </div></sc-if>
-<sc-if value="{{ is_primary }}" hint-placeholder-val="{{ false }}"><div style="box-sizing: border-box; display: flex; align-items: center; gap: 12px; min-height: 32px; width: 100%; color: var(--md-sys-color-on-primary)">
+<sc-if value="{{ is_primary }}" hint-placeholder-val="{{ false }}"><div style="box-sizing: border-box; display: flex; align-items: center; gap: 12px; min-height: 24px; width: 100%; color: var(--md-sys-color-on-primary)">
 <span aria-hidden="true" style="flex: none; width: 36px; display: flex; align-items: center; justify-content: center">
 <sc-if value="{{ isIcon }}" hint-placeholder-val="{{ true }}"><dc-import name="Icon" icon="{{ icon }}" size="24" hint-size="24px,24px"></dc-import></sc-if>
 <sc-if value="{{ isPosition }}" hint-placeholder-val="{{ false }}"><dc-import name="PositionTag" tag="{{ tag }}" tone="primary" hint-size="36px,20px"></dc-import></sc-if>
@@ -38,11 +38,12 @@ a{color:#151515}a:hover{color:#5E5E5E}
 </div>
 </div></sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"leading": {"editor": "enum", "default": "icon", "options": ["icon", "position", "captain"]}, "tone": {"editor": "enum", "default": "surface", "options": ["surface", "primary"]}, "icon": {"editor": "enum", "default": "sports_soccer", "options": ["add", "adjust", "apparel", "apparel_filled", "arrow_back", "arrow_upward", "bug_report", "check", "chevron_right", "close", "cloud_off", "edit", "event_upcoming", "fence", "flag", "groups", "info", "local_laundry_service", "location_on", "lock", "more_vert", "notifications", "open_in_full", "open_in_new", "person", "schedule", "settings", "sports_soccer", "timer"]}, "tag": {"editor": "text", "default": "AM"}, "label": {"editor": "text", "default": "Free kicks"}, "supporting": {"editor": "text", "default": ""}, "$preview": {"width": 296, "height": 48}}'>
+<script type="text/x-dc" data-dc-script data-props='{"leading": {"editor": "enum", "default": "icon", "options": ["icon", "position", "captain"]}, "tone": {"editor": "enum", "default": "surface", "options": ["surface", "primary"]}, "icon": {"editor": "enum", "default": "ball", "options": ["add", "apparel", "apparel_filled", "arrow_back", "arrow_upward", "ball", "bug_report", "check", "chevron_right", "close", "cloud_off", "corner_flag", "corner_flag_right", "directions", "edit", "event_upcoming", "eye", "free_kick", "groups", "heart", "hourglass_frame", "hourglass_sand", "info", "jersey_wash", "list", "location_on", "lock", "more_vert", "notifications", "open_in_full", "open_in_new", "penalty", "person", "pitch", "schedule", "settings", "stopwatch", "tactics_clipboard"]}, "tag": {"editor": "text", "default": "AM"}, "label": {"editor": "text", "default": "Free kicks"}, "supporting": {"editor": "text", "default": ""}, "$preview": {"width": 296, "height": 48}}'>
 // Kicksight InfoRow (decided 15 Dec 2026, option B "compact info row"): one line of information, not tappable.
-// Used in My status for the position, each duty and the substitute's "Be ready from minute N".
+// Used in the You card for the position, each duty and the substitute's "Be ready from minute N".
 // Anatomy follows the M3 ListItem (leading slot, 12 dp gap, Body Large label, Body Medium supporting text),
-// but compact: min 32 dp high (ListItem: 56), no side padding (the card gives 16 dp), no divider.
+// but compact: hugs its content, min 24 dp high (ListItem: 56; was 32 until M93), no side padding (the card gives it), no divider.
+// The container sets the space between rows (YouCard: space-s 8 dp; What changed sheet: space-xs 4 dp).
 // tone = the container it sits on: surface (onSurface, onSurfaceVariant) | primary (onPrimary). Every colour is a
 // literal token name in the markup, so the inspector shows it (Compose: InfoRowColors).
 // leading slot 36 dp (fits PositionTag, decided 15 Dec; was 28). leading: icon | position | captain. The leading content is decorative; the label says it in words.
@@ -54,7 +55,7 @@ const supporting = this.props.supporting ?? '';
 return {
 is_surface: tone !== 'primary', is_primary: tone === 'primary',
 isIcon: leading === 'icon', isPosition: leading === 'position', isCaptain: leading === 'captain',
-icon: this.props.icon ?? 'sports_soccer', tag: this.props.tag ?? 'AM',
+icon: this.props.icon ?? 'ball', tag: this.props.tag ?? 'AM',
 label: this.props.label ?? 'Free kicks',
 hasSupporting: supporting !== '', supporting: supporting
 };
