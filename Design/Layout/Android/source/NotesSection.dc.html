@@ -15,23 +15,30 @@ body{margin:0}
 a{color:inherit}
 </style>
 </helmet>
-<section data-measure="true" aria-label="Notes for the team" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: var(--ks-space-s); color: var(--md-sys-color-on-surface)">
-<dc-import name="SectionHeader" title="Notes for the team" meta="" hint-size="100%,24px"></dc-import>
-<div role="list" style="display: flex; flex-direction: column; gap: var(--ks-space-s); padding: 0 var(--ks-space-l)">
-<sc-if value="{{ hasPrivate }}" hint-placeholder-val="{{ true }}"><dc-import name="CoachNote" coach="M. Richter" text="{{ privateText }}" private="true" hint-size="100%,96px"></dc-import></sc-if>
-<dc-import name="CoachNote" coach="M. Richter" text="{{ teamText }}" private="false" hint-size="100%,96px"></dc-import>
+<section data-measure="true" aria-label="Notes" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: var(--ks-space-xl); color: var(--md-sys-color-on-surface)">
+<div style="display: flex; flex-direction: column; gap: var(--ks-space-s)">
+<dc-import name="SectionHeader" title="Team" meta="{{ newMeta }}" look="brand" hint-size="100%,28px"></dc-import>
+<div role="list" style="display: flex; flex-direction: column; gap: var(--ks-space-s); padding: 0 var(--ks-space-l)"><sc-for list="{{ team }}" as="n" hint-placeholder-count="3"><dc-import name="CoachNote" coach="M. Richter" text="{{ n.text }}" when="{{ n.when }}" is-new="{{ n.isNew }}" private="false" hint-size="100%,96px"></dc-import></sc-for></div>
 </div>
+<sc-if value="{{ hasPrivate }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: var(--ks-space-s)">
+<dc-import name="SectionHeader" title="Just for you" subtitle="Only you and the coach see these" look="brand" hint-size="100%,52px"></dc-import>
+<div role="list" style="display: flex; flex-direction: column; gap: var(--ks-space-s); padding: 0 var(--ks-space-l)"><dc-import name="CoachNote" coach="M. Richter" text="{{ privateText }}" when="Today · 21:40" is-new="true" private="true" hint-size="100%,96px"></dc-import></div>
+</div></sc-if>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"privateText": {"editor": "text", "default": "Press their left back early. Free kicks from the right side are yours."}, "teamText": {"editor": "text", "default": "Meet at 13:45 in the changing room. Bring both kits, it may rain. Mark their no. 10 closely, he takes their set pieces."}, "$preview": {"width": 412, "height": 260}}'>
-// Kicksight NotesSection pattern (16 Dec 2026, Slice 4): the coach's words in one place (brand value Together).
-// SectionHeader "Notes for the team", then CoachNotes (one-way bubbles with the coach's picture): your private note first
-// (lime "Only you" badge), then the note for everyone. The whole section is hidden when there are no notes; the screen
-// leaves it out then. privateText empty = no private note for this player.
+<script type="text/x-dc" data-dc-script data-props='{"privateText": {"editor": "text", "default": "Press their left back early. Free kicks from the right side are yours."}, "$preview": {"width": 412, "height": 640}}'>
+// Kicksight NotesSection pattern (19 Dec 2026, joy rework M42): the Notes screen, opened from the NotesRow.
+// "TEAM": the coach's notes for everyone, newest first; "N new" on the right of the heading.
+// "JUST FOR YOU" with the subtitle "Only you and the coach see these" (M69): your private notes, hidden when there are none.
+// Each CoachNote: time bottom right (shared relative format, M79), new dot top right. M80: opening this screen clears the
+// Notes row badge at once; the dots stay for this visit and are gone on the next one. Later idea: a "New" divider. One-way for now; this screen
+// is the future home of team discussion (replies come in a later slice). SectionHeader look brand, CoachNote bubbles.
+const TEAM = [{"when": "Today \u00b7 21:42", "text": "Meet at 13:45 in the changing room. Bring both kits, it may rain. Mark their no. 10 closely, he takes their set pieces.", "isNew": true}, {"when": "Tue 2 Mar \u00b7 19:05", "text": "Training on Thursday moves to 19:30. Pitch 2, bring a torch for the warm-up.", "isNew": true}, {"when": "Sat 27 Feb \u00b7 17:30", "text": "Great fight last weekend. Same energy on Sunday, and well done to the whole back line.", "isNew": false}];
 class Component extends DCLogic {
 renderVals() {
 const priv = String(this.props.privateText ?? 'Press their left back early. Free kicks from the right side are yours.');
-return { privateText: priv, hasPrivate: priv !== '', teamText: this.props.teamText ?? 'Meet at 13:45 in the changing room. Bring both kits, it may rain. Mark their no. 10 closely, he takes their set pieces.' };
+const n = TEAM.filter((t) => t.isNew).length;
+return { team: TEAM, newMeta: n > 0 ? n + ' new' : '', privateText: priv, hasPrivate: priv !== '' };
 }
 }
 </script>

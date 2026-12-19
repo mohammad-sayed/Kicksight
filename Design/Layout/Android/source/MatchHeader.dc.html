@@ -15,22 +15,29 @@ body{margin:0}
 a{color:inherit}
 </style>
 </helmet>
-<section data-measure="true" aria-label="Match" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: var(--ks-space-xs); color: var(--md-sys-color-on-surface)">
-<span class="md-typescale-label-large" style="color: var(--md-sys-color-on-surface-variant)">{{ kind }}</span>
-<h2 class="md-typescale-headline-medium" style="margin: 0; color: var(--md-sys-color-on-surface)">{{ opponent }}</h2>
-<span class="md-typescale-title-medium" style="color: var(--md-sys-color-on-surface)">{{ when }}</span>
-<dc-import name="LinkRow" label="{{ venue }}" icon="location_on" hint-size="100%,48px"></dc-import>
+<section data-measure="true" aria-label="Match" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; color: var(--md-sys-color-on-surface)">
+<sc-if value="{{ isPhone }}" hint-placeholder-val="{{ true }}"><div class="ks-theme-dark" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; background: var(--ks-color-pitch); color: var(--md-sys-color-on-surface); padding-bottom: var(--ks-space-xxxl)"><dc-import name="TopAppBar" title="Next match" action="debug" action-href="{{ debugHref }}" container="none" hint-size="100%,64px"></dc-import><sc-if value="{{ offline }}" hint-placeholder-val="{{ false }}"><dc-import name="OfflineBanner" text="{{ lastChecked }}" hint-size="100%,40px"></dc-import></sc-if><div style="padding: var(--ks-space-xs) var(--ks-layout-margin-compact) var(--ks-space-l)"><dc-import name="MatchHero" hint-size="100%,250px"></dc-import></div></div><div style="display: flex; flex-direction: column; gap: var(--ks-space-m); padding: 0 var(--ks-layout-margin-compact); margin-top: calc(-1 * var(--ks-space-xxxl))"><dc-import name="YouCard" status="{{ status }}" number="{{ number }}" position="{{ position }}" captain="{{ captain }}" duty="{{ duty }}" tag="{{ tag }}" ready-from="{{ readyFrom }}" hint-size="100%,150px"></dc-import><sc-if value="{{ hasChanges }}" hint-placeholder-val="{{ true }}"><dc-import name="WhatChangedLine" total="{{ total }}" for-you="{{ forYou }}" since="yesterday" href="{{ changesHref }}" hint-size="100%,48px"></dc-import></sc-if><sc-if value="{{ hasNotes }}" hint-placeholder-val="{{ true }}"><dc-import name="NotesRow" new-count="{{ newCount }}" preview="{{ preview }}" href="{{ notesHref }}" container="surfaceContainer" hint-size="100%,64px"></dc-import></sc-if></div></sc-if>
+<sc-if value="{{ isTablet }}" hint-placeholder-val="{{ false }}"><div class="ks-theme-dark" style="box-sizing: border-box; width: 100%; border-radius: var(--md-sys-shape-corner-extra-large); background: var(--ks-color-pitch); color: var(--md-sys-color-on-surface); padding: var(--ks-space-xl)"><dc-import name="MatchHero" size="medium" hint-size="100%,230px"></dc-import></div><div style="display: flex; flex-direction: column; gap: var(--ks-space-m); margin-top: var(--ks-space-m)"><dc-import name="YouCard" status="{{ status }}" number="{{ number }}" position="{{ position }}" captain="{{ captain }}" duty="{{ duty }}" tag="{{ tag }}" ready-from="{{ readyFrom }}" hint-size="100%,150px"></dc-import><sc-if value="{{ hasChanges }}" hint-placeholder-val="{{ true }}"><dc-import name="WhatChangedLine" total="{{ total }}" for-you="{{ forYou }}" since="yesterday" href="{{ changesHref }}" hint-size="100%,48px"></dc-import></sc-if><sc-if value="{{ hasNotes }}" hint-placeholder-val="{{ true }}"><dc-import name="NotesRow" new-count="{{ newCount }}" preview="{{ preview }}" href="{{ notesHref }}" container="surfaceContainer" hint-size="100%,64px"></dc-import></sc-if></div></sc-if>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"kind": {"editor": "text", "default": "League \u00b7 Home"}, "opponent": {"editor": "text", "default": "vs. TSV Beispielhausen"}, "when": {"editor": "text", "default": "Sun 7 March \u00b7 15:00"}, "venue": {"editor": "text", "default": "Sportplatz Am Weiher, pitch 1"}, "$preview": {"width": 380, "height": 150}}'>
-// Kicksight MatchHeader pattern (16 Dec 2026, Slice 1; layout D: title is a plain header, not a card).
-// "League · Home" labelLarge onSurfaceVariant (a muted line, not chips: no chips for static facts),
-// opponent headlineMedium (brand typeface, Bold), kickoff titleMedium, venue = LinkRow (opens directions).
-// Gaps 4 dp (ks-space-xs); the LinkRow brings its own 48 dp touch height. Sentence case: capitals only on short labels.
+<script type="text/x-dc" data-dc-script data-props='{"layout": {"editor": "enum", "default": "phone", "options": ["phone", "tablet"]}, "status": {"editor": "enum", "default": "starting", "options": ["starting", "bench", "notSelected", "notAnnounced"]}, "number": {"editor": "int", "default": 10, "min": 1, "max": 99}, "position": {"editor": "text", "default": "Attacking mid"}, "captain": {"editor": "boolean", "default": true}, "duty": {"editor": "text", "default": "Free kicks"}, "tag": {"editor": "text", "default": "RW"}, "readyFrom": {"editor": "int", "default": 60, "min": 0, "max": 90}, "offline": {"editor": "boolean", "default": false}, "lastChecked": {"editor": "text", "default": ""}, "total": {"editor": "int", "default": 4, "min": 0, "max": 20}, "forYou": {"editor": "int", "default": 2, "min": 0, "max": 20}, "noteCount": {"editor": "int", "default": 3, "min": 0, "max": 20}, "newCount": {"editor": "int", "default": 2, "min": 0, "max": 20}, "preview": {"editor": "text", "default": "Coach: Meet at 13:45 in the changing room. Bring both kits, it may rain. Mark their no. 10 closely, he takes their set pieces."}, "changesHref": {"editor": "text", "default": "#"}, "notesHref": {"editor": "text", "default": "#"}, "debugHref": {"editor": "text", "default": "#"}, "$preview": {"width": 412, "height": 480}}'>
+// Kicksight MatchHeader pattern (19 Dec 2026, joy rework; replaces the plain header + My status + What changed card).
+// Hero: ks pitch fill, content in the dark colour scheme in light AND dark mode (M56): TopAppBar (container none),
+// OfflineBanner when offline (inside the hero, under the bar; inverse colours of the dark scheme), MatchHero.
+// YouCard overlaps the hero's bottom edge by 48 dp (space-xxxl). Then, 12 dp apart: WhatChangedLine (only when something
+// changed and online) and NotesRow (only when there are notes; "N new" until the Notes screen is opened).
+// layout phone: hero edge to edge, app bar inside it. layout tablet (M58): the hero is a card (corner extraLarge) at the
+// top of the left column, under the screen's plain app bar; M95: on tablet the YouCard does NOT overlap, it sits 12 dp below the hero card.
 class Component extends DCLogic {
 renderVals() {
-return { kind: this.props.kind ?? 'League · Home', opponent: this.props.opponent ?? 'vs. TSV Beispielhausen',
-when: this.props.when ?? 'Sun 7 March · 15:00', venue: this.props.venue ?? 'Sportplatz Am Weiher, pitch 1' };
+const total = Number(this.props.total ?? 0), notes = Number(this.props.noteCount ?? 0), tablet = (this.props.layout ?? 'phone') === 'tablet';
+return { isPhone: !tablet, isTablet: tablet, status: this.props.status ?? 'starting', number: this.props.number ?? '10',
+position: this.props.position ?? 'Attacking mid', captain: this.props.captain ?? 'true', duty: this.props.duty ?? 'Free kicks',
+tag: this.props.tag ?? 'RW', readyFrom: this.props.readyFrom ?? '60',
+offline: this.props.offline === true || this.props.offline === 'true', lastChecked: this.props.lastChecked ?? '',
+hasChanges: total > 0, total: total, forYou: this.props.forYou ?? '0', changesHref: this.props.changesHref ?? '#',
+hasNotes: notes > 0, newCount: this.props.newCount ?? '0', preview: this.props.preview ?? '', notesHref: this.props.notesHref ?? '#',
+debugHref: this.props.debugHref ?? '#' };
 }
 }
 </script>

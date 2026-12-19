@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tablet · 3.3 What changed: bottom sheet over the Match screen (opened from the What changed line)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<div class="ks-theme-light" style="position: relative; box-sizing: border-box; width: 100%; height: 100vh; overflow: hidden; display: flex; flex-direction: column; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface)">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column"><main style="flex: 1; min-height: 0; display: flex; gap: var(--ks-space-s); background: var(--md-sys-color-surface-container); padding: 0 var(--ks-space-s)"><div style="box-sizing: border-box; flex: none; width: var(--ks-layout-column-left-large); min-height: 0; display: flex; flex-direction: column; gap: var(--ks-space-s); padding-top: var(--ks-space-s)"><dc-import name="TopAppBar" title="Next match" action="debug" action-href="TabletDebug.dc.html" container="pill" hint-size="100%,56px"></dc-import><div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: var(--ks-space-s); padding: 0 0 var(--ks-space-s)"><div style="box-sizing: border-box; padding: var(--ks-space-l); border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface)"><dc-import name="MatchHeader" layout="tablet" status="starting" number="10" position="Attacking midfielder" tag="AM" captain="true" duty="Free kicks" ready-from="0" offline="false" last-checked="You’re offline · last checked today · 10:15" total="4" for-you="2" note-count="4" new-count="3" preview="Coach: Press their left back early. Free kicks from the right side are yours." changes-href="TabletChanges.dc.html" notes-href="TabletNotes.dc.html" debug-href="TabletDebug.dc.html" hint-size="100%,480px"></dc-import></div></div></div><div style="flex: 1; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: var(--ks-space-s); padding: var(--ks-space-s) 0"><div style="display: flex; align-items: flex-start; gap: var(--ks-space-s)"><div style="flex: none; width: calc(var(--ks-layout-pitch-max) + 2 * var(--ks-space-l))"><div style="box-sizing: border-box; padding: var(--ks-space-l) 0; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface)"><dc-import name="SquadSection" you="D. Weber" captain="D. Weber" view="formation" parts="starting" contained="true" formation="4-2-3-1" pitch-width="440" full-href="TabletFull.dc.html" list-href="TabletList.dc.html" pitch-href="TabletMatch.dc.html" hint-size="100%,1200px"></dc-import></div></div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ks-space-s)"><div style="box-sizing: border-box; padding: var(--ks-space-l) 0; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface)"><dc-import name="CoachSection" contained="true" hint-size="100%,110px"></dc-import></div><div style="box-sizing: border-box; padding: var(--ks-space-l) 0; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface)"><dc-import name="SquadSection" you="D. Weber" captain="D. Weber" view="formation" parts="bench" contained="true" formation="4-2-3-1" pitch-width="440" full-href="TabletFull.dc.html" list-href="TabletList.dc.html" pitch-href="TabletMatch.dc.html" hint-size="100%,1200px"></dc-import></div><div style="box-sizing: border-box; padding: var(--ks-space-l) 0; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface)"><dc-import name="TeamDutiesSection" you="D. Weber" captain="D. Weber" hint-size="100%,480px"></dc-import></div></div></div></div></main><div aria-hidden="true" style="position: absolute; inset: 0; background: var(--md-sys-color-scrim); opacity: 0.32"></div><div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center"><div style="width: 100%; max-width: var(--ks-layout-content-max)"><dc-import name="WhatChangedSheet" done-href="TabletMatch.dc.html" hint-size="100%,580px"></dc-import></div></div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

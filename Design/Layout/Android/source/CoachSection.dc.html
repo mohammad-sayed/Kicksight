@@ -15,19 +15,21 @@ body{margin:0}
 a{color:inherit}
 </style>
 </helmet>
-<section data-measure="true" aria-label="Coach" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: var(--ks-space-xs); color: var(--md-sys-color-on-surface)">
-<dc-import name="SectionHeader" title="Coach" meta="" hint-size="100%,24px"></dc-import>
-<div role="list"><dc-import name="CoachRow" coach="{{ coach }}" photo="{{ photo }}" hint-size="100%,56px"></dc-import></div>
+<section data-measure="true" aria-label="Coach" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: var(--ks-space-s); color: var(--md-sys-color-on-surface)">
+<dc-import name="SectionHeader" title="Coach" meta="" look="brand" hint-size="100%,28px"></dc-import>
+<div role="list" style="margin: 0 var(--ks-space-l); padding: var(--ks-space-xs) 0; border-radius: var(--md-sys-shape-corner-large); background: {{ listBg }}"><dc-import name="CoachRow" coach="{{ coach }}" photo="{{ photo }}" hint-size="100%,56px"></dc-import></div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"coach": {"editor": "text", "default": "M. Richter"}, "photo": {"editor": "text", "default": ""}, "$preview": {"width": 412, "height": 90}}'>
-// Kicksight CoachSection pattern (16 Dec 2026, Slice 2; wireframe decision 14 Dec): who picked the line-up.
-// SectionHeader "Coach" (a TalkBack heading) + CoachRow (picture, name), lined up with the squad rows below.
-// Same space before its title as every other section (ks-space-xl in the screen column). No role line, no contact
-// action yet (coach contact and chat come in a later slice). photo empty = initials placeholder.
+<script type="text/x-dc" data-dc-script data-props='{"coach": {"editor": "text", "default": "M. Richter"}, "photo": {"editor": "text", "default": ""}, "contained": {"editor": "boolean", "default": false}, "$preview": {"width": 412, "height": 110}}'>
+// Kicksight CoachSection pattern (19 Dec 2026, joy rework M51/M52): who picked the line-up.
+// SectionHeader look brand "COACH", then a list card (surfaceContainerLow, corner large, 4 dp top/bottom) with the CoachRow:
+// the tactics clipboard in the number column, the picture in the players' picture column, the name; no tag.
+// Sits directly under the Starting XI (pitch or list), above the Bench, so it shows only with Lineup selected (phone);
+// on a wide tablet it heads the strip beside the pitch (M58), in its own container: contained = true drops the list fill (M97). photo empty = initials.
 class Component extends DCLogic {
 renderVals() {
-return { coach: this.props.coach ?? 'M. Richter', photo: String(this.props.photo ?? '') };
+return { coach: this.props.coach ?? 'M. Richter', photo: String(this.props.photo ?? ''),
+listBg: (this.props.contained === true || this.props.contained === 'true') ? 'transparent' : 'var(--md-sys-color-surface-container-highest)' };
 }
 }
 </script>

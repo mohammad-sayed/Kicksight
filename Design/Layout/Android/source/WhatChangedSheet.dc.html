@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pattern · WhatChangedSheet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<section data-measure="true" role="dialog" aria-label="What changed" style="box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: var(--ks-space-l); padding: 0 var(--ks-space-xl) var(--ks-space-xl); border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large) 0 0; background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface)">
+<div aria-hidden="true" style="display: flex; justify-content: center; padding: var(--ks-space-l) 0 var(--ks-space-xs)"><span style="width: var(--ks-space-xxl); height: var(--ks-space-xs); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-on-surface-variant)"></span></div>
+<div style="display: flex; flex-direction: column; gap: var(--ks-space-xs)">
+<h2 class="md-typescale-title-large-emphasized" style="margin: 0; text-transform: uppercase; color: var(--md-sys-color-on-surface)">What changed</h2>
+<span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-surface-variant)">Since you last looked: {{ since }}</span>
+</div>
+<sc-if value="{{ has_forYou }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: var(--ks-space-xs)"><div style="display: flex; align-items: center; gap: var(--ks-space-s)"><span aria-hidden="true" style="flex: none; width: var(--ks-space-s); height: var(--ks-space-s); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-error)"></span><h3 class="md-typescale-label-large" style="margin: 0; color: var(--md-sys-color-on-surface-variant)">For you</h3></div><div role="list" style="display: flex; flex-direction: column; gap: var(--ks-space-xs)"><sc-for list="{{ forYou }}" as="c" hint-placeholder-count="2"><dc-import name="InfoRow" tone="surface" leading="icon" icon="{{ c.icon }}" label="{{ c.text }}" supporting="{{ c.was }}" hint-size="100%,48px"></dc-import></sc-for></div></div></sc-if>
+<sc-if value="{{ has_match }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: var(--ks-space-xs)"><div style="display: flex; align-items: center; gap: var(--ks-space-s)"><h3 class="md-typescale-label-large" style="margin: 0; color: var(--md-sys-color-on-surface-variant)">Match</h3></div><div role="list" style="display: flex; flex-direction: column; gap: var(--ks-space-xs)"><sc-for list="{{ match }}" as="c" hint-placeholder-count="2"><dc-import name="InfoRow" tone="surface" leading="icon" icon="{{ c.icon }}" label="{{ c.text }}" supporting="{{ c.was }}" hint-size="100%,48px"></dc-import></sc-for></div></div></sc-if>
+<sc-if value="{{ has_squad }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: var(--ks-space-xs)"><div style="display: flex; align-items: center; gap: var(--ks-space-s)"><h3 class="md-typescale-label-large" style="margin: 0; color: var(--md-sys-color-on-surface-variant)">Squad</h3></div><div role="list" style="display: flex; flex-direction: column; gap: var(--ks-space-xs)"><sc-for list="{{ squad }}" as="c" hint-placeholder-count="2"><dc-import name="InfoRow" tone="surface" leading="icon" icon="{{ c.icon }}" label="{{ c.text }}" supporting="{{ c.was }}" hint-size="100%,48px"></dc-import></sc-for></div></div></sc-if>
+<a href="{{ doneHref }}" style="display: block; margin-top: var(--ks-space-xs); text-decoration: none"><dc-import name="Button" variant="neutral" size="s" label="Got it" fill="{{ true }}" hint-size="100%,40px"></dc-import></a>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"since": {"editor": "text", "default": "Yesterday \u00b7 18:10"}, "forYou": {"editor": "text", "default": "ball|You take the free kicks|New duty;lock|New note from the coach|Only for you"}, "match": {"editor": "text", "default": "schedule|Kickoff moved to 15:00|Was 14:00"}, "squad": {"editor": "text", "default": "groups|Formation 4-2-3-1|Was 4-4-2"}, "doneHref": {"editor": "text", "default": "#"}, "$preview": {"width": 412, "height": 580}}'>
+// Kicksight WhatChangedSheet pattern (19 Dec 2026, joy rework M54): opened by the WhatChangedLine.
+// M3 modal bottom sheet: surfaceContainerLow, top corners extraLarge (28 dp), drag handle 32 x 4 dp onSurfaceVariant,
+// scrim behind (M3 scrim at 32 %). Title WHAT CHANGED (titleLarge Emphasized capitals) + "Since you last looked · <time>".
+// Groups in the fixed order For you (with the red dot), Match, Squad; each change an InfoRow (icon, new value, "Was …").
+// Empty groups are hidden. Expands to full height when the list is long.
+// "Got it" (19 Dec review, M68): neutral Button (ink fill), full width, at the bottom. Tapping it OR dismissing the sheet
+// (drag down, scrim tap, back) marks the changes as seen; the What changed line then disappears from the Match screen
+// (no quiet state: the screen already shows the current data). Compose: ModalBottomSheet(onDismissRequest = markSeen).
+// Times use the shared relative format (M79): "Today · 21:42", "Yesterday · 21:42", "Fri 18 Dec · 21:42".
+// Lists: "icon|text|was" items separated by ";" (the format the old WhatChangedCard used).
+class Component extends DCLogic {
+renderVals() {
+const L = (k, d) => String(this.props[k] ?? d).split(';').map((s) => s.trim()).filter((s) => s)
+.map((s) => { const p = s.split('|'); return { icon: p[0], text: p[1] ?? '', was: p[2] ?? '' }; });
+const forYou = L('forYou', 'ball|You take the free kicks|New duty;lock|New note from the coach|Only for you'), match = L('match', 'schedule|Kickoff moved to 15:00|Was 14:00'), squad = L('squad', 'groups|Formation 4-2-3-1|Was 4-4-2');
+return { doneHref: this.props.doneHref ?? '#', since: this.props.since ?? 'Yesterday · 18:10', forYou: forYou, match: match, squad: squad,
+has_forYou: forYou.length > 0, has_match: match.length > 0, has_squad: squad.length > 0 };
+}
+}
+</script>
+</body>
+</html>
