@@ -22,9 +22,9 @@ The screens are built only from the [Android design system](../../System/Android
 | Kind | Files |
 |---|---|
 | Patterns | [MatchHeader](source/MatchHeader.dc.html) · [WhatChangedSheet](source/WhatChangedSheet.dc.html) · [CoachSection](source/CoachSection.dc.html) · [SquadSection](source/SquadSection.dc.html) · [TeamDutiesSection](source/TeamDutiesSection.dc.html) · [NotesSection](source/NotesSection.dc.html) · [LoadingMotion](source/LoadingMotion.dc.html) · [DebugMenu](source/DebugMenu.dc.html) |
-| Phone screens | `source/Phone*.dc.html` |
-| Tablet screens | `source/Tablet*.dc.html` |
+| Phone screens | `source/Phone*.dc.html` · PNGs in [screens/](screens/) (`phone-*.png`) |
+| Tablet screens | `source/Tablet*.dc.html` · PNGs in [screens/](screens/) (`tablet-*.png`) |
 
-The `.dc.html` files are Claude Design canvas files, like the design system's sources: they import its components with `dc-import` and render only on the canvas. No PNGs are exported yet; they are exported when the project owner asks.
+The `.dc.html` files are Claude Design canvas files, like the design system's sources: they import its components with `dc-import` and render only on the canvas. Use the PNGs in [screens/](screens/) to look (exported 19 Dec 2026, at 1 px per dp; long phone screens show the whole scroll with a fold line at 892 dp). PNGs are exported only when the project owner asks, so one can be older than its source.
 
 All names, clubs and venues in the designs are fictional.
