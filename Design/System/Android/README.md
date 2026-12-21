@@ -53,4 +53,4 @@ All names, clubs and venues in the designs are fictional.
 
 ## Credits
 
-Stand-in player pictures on the Pitch spot and Coach boards: [football player icon from Flaticon](https://www.flaticon.com/free-icon/football-player_607445), recoloured. They are under Flaticon's licence, not this repository's Apache-2.0 licence.
+Stand-in player pictures on the Pitch spot and Coach boards: [football player icon from Flaticon](https://www.flaticon.com/free-icon/football-player_607445), recoloured. They are under Flaticon's licence, not this repository's copyright.

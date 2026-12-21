@@ -49,6 +49,6 @@ Spec Kit configuration and templates live in `.specify/`.
 
 All data in this repository, including screenshots and test fixtures, is fictional. No real player names, contact details, or photos are stored here, and no secrets are committed.
 
-## Licence
+## Copyright
 
-Licensed under the [Apache License 2.0](LICENSE).
+Copyright (c) 2026 Mohammad Sayed. All rights reserved. You are welcome to read this repository, but please do not use, copy or modify its contents without written permission.
