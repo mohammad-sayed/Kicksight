@@ -62,7 +62,8 @@ Token spend is measured per task in this folder, to show which ways of working u
 - **Start (Claude Code sessions):** before working on a task, record it with `task.py start --source cli`; the script reads the local log.
 - **Finish:** when the project owner accepts the deliverable, run `task.py finish` with the number of correction rounds. A correction round is each time the owner asked to fix or redo the delivered output; new scope is a new task, not a correction. Auto-booked rows leave correction rounds empty.
 - **Abandoned:** run `task.py abandon`. The row is kept.
-- **Current action:** before starting a task, read the latest action in `actions.md` and follow it. If its checks include `context_tokens`, check your own context after each deliverable (a cloud thread reads `context_usage.used_tokens` from its session record; in Claude Code a hook does this). When it is over the limit, tell the project owner and suggest finishing the task and continuing in a fresh thread with a handoff note.
+- **Current action:** before starting a task, read the latest action in `actions.md` and follow it. If its checks include `context_tokens`, check your own context after each deliverable (a cloud thread reads `context_usage.used_tokens` from its session record; in Claude Code a hook does this).
+- **Stop at about 200k context (A3).** When your context reaches about 200k tokens, stop working: finish or pause the current step, write a short handoff note (in project memory or the area's handoff file) with what is done, what is left and which files matter, and ask the project owner to continue in a fresh thread. Do not carry on past the limit, even to finish the task.
 - Do not read the CSV files in `data/` into the conversation. Read the latest file in `analysis/` instead.
 
 ## Reminders when an improvement is skipped
@@ -70,7 +71,7 @@ Token spend is measured per task in this folder, to show which ways of working u
 Each action in `actions.md` lists measurable **Checks**, such as `context_tokens <= 200000`. They catch a forgotten improvement in two ways:
 
 - **The same night:** the daily run tests the current action's checks and sends a message in the project thread when one fails.
-- **At once, for context size:** agents check their own context after each deliverable (a rule in `AGENTS.md`), and in Claude Code the `check_cli.py` hook does it before every prompt.
+- **At once, for context size:** agents check their own context after each deliverable and stop at about 200k (a rule in `AGENTS.md`), and in Claude Code the `check_cli.py` hook does it before every prompt.
 
 Habits that leave no trace in the numbers, such as agreeing a brief before starting, cannot be checked. They show up later as more correction rounds.
 

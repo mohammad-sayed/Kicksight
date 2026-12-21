@@ -57,6 +57,16 @@ Five working rules, applied together after the baseline showed the design-system
 
 **Checks:** `tasks_per_thread <= 1` · `context_tokens <= 200000` · `component_cost <= 3.5` · `untracked_share <= 0.3`
 
+## A3 · Stop at 200k context
+
+**From:** 2026-12-21
+
+- A thread or session checks its own context after each deliverable. At about 200k tokens it stops, writes a short handoff note (what is done, what is left, which files matter) and asks the project owner to continue in a fresh thread. Until now the limit was only reported, a day late.
+- Why: four of six Match screen threads (17 to 19 Dec) went past 200k, reaching 219k to 333k. Cache reads are about half of cloud cost, so a call at 300k costs about 1.5 times one at 200k (see `analysis/2026-12-19.md`).
+- Affects long threads most, app-screen above all. If correction rounds go up after a restart, the handoff note lost something; the fresh thread costs about $0.60 to start.
+
+**Checks:** `tasks_per_thread <= 1` · `context_tokens <= 200000` · `component_cost <= 3.5` · `untracked_share <= 0.3`
+
 <!--
 Template:
 

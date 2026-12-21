@@ -40,8 +40,8 @@ def main() -> None:
         if size > limit:
             print(f"Token usage check ({action['id']} · {action['name']}): this session carries "
                   f"{size / 1000:.0f}k tokens of context, over the {limit / 1000:.0f}k limit. "
-                  "Tell the user, and suggest finishing the current task, writing a short handoff note "
-                  "and continuing in a new session.")
+                  "Stop here: finish or pause the current step, write a short handoff note, "
+                  "and ask the user to continue in a fresh session.")
     except Exception:  # a broken check must never get in the way of the prompt
         return
 

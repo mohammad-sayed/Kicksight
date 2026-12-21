@@ -31,3 +31,5 @@ After each milestone (an assessment or Spec Kit step finished, a slice merged, a
 ## Token usage
 
 Token spend is measured per task. Before starting a task, read the **Rules for agents** in [`AIWorkflow/TokenUsage/README.md`](AIWorkflow/TokenUsage/README.md) (task start and finish, and the current optimization action) and follow them.
+
+- Check your context after each deliverable. At about 200k tokens, stop: write a short handoff note and ask the project owner to continue in a fresh thread (action A3).
