@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WhatChangedLine component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/m3-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;700;900&amp;family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#151515}a:hover{color:#5E5E5E}
+</style>
+</helmet>
+<a href="{{ href }}" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 16px; border-radius: var(--md-sys-shape-corner-medium); border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); text-decoration: none">
+<span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-error)"></span>
+<span class="md-typescale-label-large-emphasized" style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--md-sys-color-on-surface)">{{ text }}</span>
+<span aria-hidden="true" style="flex: none; display: flex; color: var(--md-sys-color-on-surface-variant)"><dc-import name="Icon" icon="chevron_right" size="24" hint-size="24px,24px"></dc-import></span>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"total": {"editor": "int", "default": 3, "min": 1, "max": 20}, "forYou": {"editor": "int", "default": 1, "min": 0, "max": 20}, "since": {"editor": "text", "default": "yesterday"}, "href": {"editor": "text", "default": "#"}, "$preview": {"width": 380, "height": 48}}'>
+// Kicksight WhatChangedLine (19 Dec 2026, joy rework M41): replaces the WhatChangedCard (360 dp) on the Match screen.
+// One 48 dp line in an M3 outlined card (outlineVariant 1 dp, corner medium): 8 dp error-colour dot (something new),
+// "N changes since <day> · N for you" labelLarge Emphasized, chevron_right. Tapping opens the What changed bottom sheet
+// (M54). Shown only when something changed since you last looked; hidden offline (state 2.8). Gone once the sheet's
+// "Got it" is tapped or the sheet is dismissed (M68, 19 Dec review).
+// The dot pairs with words (never colour alone). TalkBack: "3 changes since Friday, 1 for you. Opens details."
+class Component extends DCLogic {
+renderVals() {
+const total = Number(this.props.total ?? 3), mine = Number(this.props.forYou ?? 1), since = String(this.props.since ?? 'yesterday');
+const text = total + (total === 1 ? ' change' : ' changes') + ' since ' + since + (mine > 0 ? ' · ' + mine + ' for you' : '');
+return { text: text, href: this.props.href ?? '#', spoken: text.replace(' · ', ', ') + '. Opens details.' };
+}
+}
+</script>
+</body>
+</html>

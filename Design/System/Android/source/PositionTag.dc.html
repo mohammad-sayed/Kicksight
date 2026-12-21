@@ -21,9 +21,9 @@ a{color:#151515}a:hover{color:#5E5E5E}
 <script type="text/x-dc" data-dc-script data-props='{"tag": {"editor": "text", "default": "AM"}, "tone": {"editor": "enum", "default": "surface", "options": ["surface", "primary"]}, "$preview": {"width": 36, "height": 20}}'>
 // Kicksight PositionTag (decided 15 Dec 2026, option A "outlined, 36 dp"): position code next to a player.
 // Fixed 36 x 20 dp so every tag is the same width (CDM needs 35.7 dp), 1.5 dp border, extraSmall corners (4 dp),
-// labelMedium Bold. tone = the container it sits on: surface (onSurface) | primary (onPrimary, My status on lime).
+// labelMedium Bold. tone = the container it sits on: surface (onSurface) | primary (onPrimary, You card on lime).
 // Decorative: the row's label or merged description says the position in words. Not a chip, not tappable.
-// Used by SquadRow (trailing) and InfoRow leading="position" (My status). Not on the pitch (decided: no tag there).
+// Used by SquadRow (trailing) and InfoRow leading="position" (You card). Not on the pitch (decided: no tag there).
 class Component extends DCLogic {
 renderVals() {
 const tone = this.props.tone ?? 'surface';

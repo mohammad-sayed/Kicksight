@@ -16,12 +16,15 @@ a{color:#151515}a:hover{color:#5E5E5E}
 </style>
 </helmet>
 <sc-if value="{{ isSection }}" hint-placeholder-val="{{ true }}"><div style="box-sizing: border-box; width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: var(--ks-space-l); padding: 0 var(--ks-space-l)">
-<h2 class="md-typescale-title-medium-emphasized" style="margin: 0; color: var(--md-sys-color-on-surface)">{{ title }}</h2>
-<sc-if value="{{ hasMeta }}" hint-placeholder-val="{{ true }}"><span class="md-typescale-body-small" style="color: var(--md-sys-color-on-surface-variant); text-align: right">{{ meta }}</span></sc-if>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<h2 class="{{ titleClass }}" style="margin: 0; text-transform: {{ transform }}; color: var(--md-sys-color-on-surface)">{{ title }}</h2>
+<sc-if value="{{ hasSubtitle }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-body-medium" style="color: var(--md-sys-color-on-surface-variant)">{{ subtitle }}</span></sc-if>
+</div>
+<sc-if value="{{ hasMeta }}" hint-placeholder-val="{{ true }}"><span class="md-typescale-body-small" style="flex: none; color: var(--md-sys-color-on-surface-variant); text-align: right">{{ meta }}</span></sc-if>
 </div></sc-if>
 <sc-if value="{{ isFigure }}" hint-placeholder-val="{{ false }}"><div style="box-sizing: border-box; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--ks-space-l); padding: 0 var(--ks-space-l)">
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
-<h2 class="md-typescale-title-medium-emphasized" style="margin: 0; color: var(--md-sys-color-on-surface)">{{ title }}</h2>
+<h2 class="{{ titleClass }}" style="margin: 0; text-transform: {{ transform }}; color: var(--md-sys-color-on-surface)">{{ title }}</h2>
 <sc-if value="{{ hasMeta }}" hint-placeholder-val="{{ true }}"><span class="md-typescale-body-small" style="color: var(--md-sys-color-on-surface-variant)">{{ meta }}</span></sc-if>
 </div>
 <span class="md-typescale-headline-medium-emphasized" aria-label="{{ figureLabel }}" style="flex: none; color: var(--md-sys-color-on-surface)">{{ figure }}</span>
@@ -31,18 +34,23 @@ a{color:#151515}a:hover{color:#5E5E5E}
 <sc-if value="{{ hasMeta }}" hint-placeholder-val="{{ false }}"><span class="md-typescale-label-medium" style="color: var(--md-sys-color-on-surface-variant)">{{ meta }}</span></sc-if>
 </div></sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"title": {"editor": "text", "default": "Squad"}, "meta": {"editor": "text", "default": "Updated Fri 5 Mar, 21:42"}, "level": {"editor": "enum", "default": "section", "options": ["section", "group"]}, "figure": {"editor": "text", "default": ""}, "$preview": {"width": 412, "height": 24}}'>
+<script type="text/x-dc" data-dc-script data-props='{"title": {"editor": "text", "default": "Squad"}, "meta": {"editor": "text", "default": "Updated today \u00b7 21:42"}, "subtitle": {"editor": "text", "default": ""}, "level": {"editor": "enum", "default": "section", "options": ["section", "group"]}, "figure": {"editor": "text", "default": ""}, "look": {"editor": "enum", "default": "plain", "options": ["plain", "brand"]}, "$preview": {"width": 412, "height": 24}}'>
 // Kicksight SectionHeader (16 Dec 2026, Slice 1): level section = titleMedium Emphasized (Bold 700) onSurface, a real
 // heading for TalkBack (Modifier.semantics { heading() }); level group = labelLarge onSurfaceVariant (Starting eleven, Bench).
-// meta: right-aligned bodySmall onSurfaceVariant, e.g. "Updated Fri 5 Mar, 21:42" (always shown, the coach's time).
+// meta: right-aligned bodySmall onSurfaceVariant, e.g. "Updated today · 21:42" (always shown, the coach's time).
 // 16 dp side padding, the same as a list row, so titles line up with the names below. Sentence case, no capitals.
 // figure (16 Dec, Slice 2): a large value on the right, e.g. the formation "4-2-3-1" (headlineMedium Emphasized =
 // brand typeface 900, 28/36, onSurface); the meta then moves under the title. TalkBack: "Formation 4-2-3-1" (figureLabel).
+// look brand (19 Dec, joy rework M50): titleLarge Emphasized (brand typeface 900) in capitals, e.g. STARTING XI, BENCH, COACH,
+// TEAM DUTIES. Capitals are a style (Compose: text.uppercase()); TalkBack reads the words as written.
+// subtitle (19 Dec review, M69): bodyMedium onSurfaceVariant under the title, e.g. JUST FOR YOU / "Only you and the coach see these".
 class Component extends DCLogic {
 renderVals() {
-const meta = String(this.props.meta ?? ''), level = this.props.level ?? 'section';
+const meta = String(this.props.meta ?? ''), subtitle = String(this.props.subtitle ?? ''), level = this.props.level ?? 'section';
 const figure = String(this.props.figure ?? '');
-return { title: this.props.title ?? 'Squad', meta: meta, hasMeta: meta !== '', figure: figure, figureLabel: 'Formation ' + figure,
+const brand = (this.props.look ?? 'plain') === 'brand';
+return { titleClass: brand ? 'md-typescale-title-large-emphasized' : 'md-typescale-title-medium-emphasized', transform: brand ? 'uppercase' : 'none',
+title: this.props.title ?? 'Squad', meta: meta, hasMeta: meta !== '', subtitle: subtitle, hasSubtitle: subtitle !== '', figure: figure, figureLabel: 'Formation ' + figure,
 isSection: level !== 'group' && figure === '', isFigure: level !== 'group' && figure !== '', isGroup: level === 'group' };
 }
 }

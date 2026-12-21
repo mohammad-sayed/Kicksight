@@ -13,7 +13,7 @@ Entries are in chronological order, newest at the bottom. Each one is written at
 | [GitHub Spec Kit](https://github.com/github/spec-kit) 1.4.5 | Spec-driven development (SDD): constitution, specify, clarify, plan, tasks, analyze, implement, converge | 2026-11-30 |
 | Spec Kit `assess` extension 1.0.2 | Structured idea assessment before committing to an MVP (intake, research, define, shape, decide) | 2026-11-30 |
 | Claude Code project skills (custom) | Repeatable conventions written for this project and run by the agent: `commit-message-format` keeps every commit in a title, Reasoning, Resolution format; `journey-entry` (added 2026-12-01) drafts each entry of this log from the git history and the step's files. `logo-branding` (added 2026-12-09) takes a logo from brief to a tested, exported mark, wordmark, app icon and favicon, following Satori Graphics' logo design guides. The `speckit-*` skills come with Spec Kit | 2026-11-30 |
-| Git and GitHub | Version control, public portfolio repository (Apache-2.0) | 2026-11-30 |
+| Git and GitHub | Version control, public portfolio repository | 2026-11-30 |
 | Web search and page fetching (Claude Code) | Checking competing apps and platform rules during research, with every source cited | 2026-12-02 |
 | Claude Design | Low-fidelity wireframes and screen flows on a design canvas; from 2026-12-14 also a clickable prototype tried on a phone | 2026-12-08 |
 | Pinterest | Mood-board research for colour, logo, type and the dressing-room feel (kept out of the repository for copyright) | 2026-12-09 |
@@ -364,6 +364,34 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 **Evidence:** [layouts](Design/Layout/Android/README.md) · [decisions](Design/Layout/Android/DECISIONS.md)
 
 **Outcome:** The Android developer has one reviewed reference for the Match screen and its states before the Slice 1 spec.
+
+### 2026-12-19 · Match screen rework: joy and less scrolling
+
+**Phase:** Design
+
+- A designer's review said the Match screen had no joy and took about 3.2 phone screens of scrolling; the rework set out to fix both, phone first.
+- Phone: a pitch-green hero with the opponent as headline and a lime You card for the player's status; What changed and Notes became one-line rows that open a sheet and a screen; Lineup | Duties buttons replaced stacked sections.
+- Content icons were redrawn in the brand's digit stroke, system icons moved to Material Symbols Sharp, and the old MyStatusCard and WhatChangedCard were removed.
+- Tablet: M3 pane widths (360 / 412 dp), each section in its own container on a surfaceContainer window, and a pill app bar like the M3 search bar.
+- Claude built and logged its own calls; the project owner reviewed them one at a time, checking each value against Material 3 defaults and the 4 dp grid (decisions M39–M99).
+
+**Tools:** Claude Design canvas, Claude Code (cloud threads), Python
+
+**Evidence:** [layouts](Design/Layout/Android/README.md) · [decisions](Design/Layout/Android/DECISIONS.md) · [design system](Design/System/Android/README.md)
+
+**Outcome:** The Match screen reference shows the match, the player's status and what is new on the first phone screen.
+
+### 2026-12-21 · One repository per part
+
+**Phase:** Setup
+
+- Split the work into one repository per part, so each one has a clean history of its own: this repository keeps the product story (idea, plan, branding, design), and each client and the backend get their own repository with a `Kicksight-` prefix.
+- Created [Kicksight-players-android](https://github.com/mohammad-sayed/kicksight-players-android) with its own `AGENTS.md`, `CLAUDE.md` and journey. Removed the placeholder client folders here; the README now links to each part's repository, or says it is to be added later. The coaches get a web app.
+- Removed the Apache-2.0 licence: the repositories are public to read, but all rights are reserved.
+
+**Tools:** Claude, Git and GitHub
+
+**Outcome:** A product repository plus a separate, clean repository for the players' Android app.
 
 <!--
 Template for new entries. Copy it below the last entry.

@@ -15,24 +15,26 @@ body{margin:0}
 a{color:#151515}a:hover{color:#5E5E5E}
 </style>
 </helmet>
-<sc-if value="{{ notYou }}" hint-placeholder-val="{{ true }}"><div role="listitem" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; min-height: 56px; display: flex; align-items: center; gap: 16px; padding: 8px 16px; color: var(--md-sys-color-on-surface)">
-<dc-import name="Avatar" player="{{ name }}" captain="{{ captain }}" you="false" photo="{{ photo }}" hint-size="40px,40px"></dc-import>
+<sc-if value="{{ notYou }}" hint-placeholder-val="{{ true }}"><div role="listitem" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 8px 16px; color: var(--md-sys-color-on-surface)">
+<span aria-hidden="true" style="flex: none; width: 2ch; text-align: right; font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 24px; line-height: 1; color: var(--md-sys-color-on-surface)">{{ number }}</span>
+<span style="flex: none; display: inline-flex; padding: 0 5px"><dc-import name="Avatar" player="{{ name }}" captain="{{ captain }}" you="false" photo="{{ photo }}" hint-size="40px,40px"></dc-import></span>
 <span style="flex: 1; min-width: 0"><span class="md-typescale-body-large" style="color: var(--md-sys-color-on-surface)">{{ name }}</span></span>
-<span aria-hidden="true" style="flex: none; width: 28px; text-align: center; font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 22px; line-height: 1; color: var(--md-sys-color-on-surface)">{{ number }}</span>
 <sc-if value="{{ hasTag }}" hint-placeholder-val="{{ true }}"><dc-import name="PositionTag" tag="{{ tag }}" tone="surface" hint-size="36px,20px"></dc-import></sc-if>
 </div></sc-if>
-<sc-if value="{{ isYou }}" hint-placeholder-val="{{ false }}"><div role="listitem" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; min-height: 56px; display: flex; align-items: center; gap: 16px; padding: 8px 16px; color: var(--md-sys-color-on-surface)">
-<dc-import name="Avatar" player="{{ name }}" captain="{{ captain }}" you="true" photo="{{ photo }}" hint-size="40px,40px"></dc-import>
+<sc-if value="{{ isYou }}" hint-placeholder-val="{{ false }}"><div role="listitem" aria-label="{{ spoken }}" style="box-sizing: border-box; width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 8px 16px; color: var(--md-sys-color-on-surface)">
+<span aria-hidden="true" style="flex: none; width: 2ch; text-align: right; font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 24px; line-height: 1; color: var(--md-sys-color-on-surface)">{{ number }}</span>
+<span style="flex: none; display: inline-flex; padding: 0 5px"><dc-import name="Avatar" player="{{ name }}" captain="{{ captain }}" you="true" photo="{{ photo }}" hint-size="40px,40px"></dc-import></span>
 <span style="flex: 1; min-width: 0"><span class="md-typescale-body-large" style="color: var(--md-sys-color-on-surface); font-weight: 700">{{ name }}<span style="font-weight: 400; color: var(--md-sys-color-on-surface-variant)"> · You</span></span></span>
-<span aria-hidden="true" style="flex: none; width: 28px; text-align: center; font-family: var(--md-ref-typeface-brand); font-weight: 900; font-size: 22px; line-height: 1; color: var(--md-sys-color-on-surface)">{{ number }}</span>
 <sc-if value="{{ hasTag }}" hint-placeholder-val="{{ true }}"><dc-import name="PositionTag" tag="{{ tag }}" tone="surface" hint-size="36px,20px"></dc-import></sc-if>
 </div></sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"player": {"editor": "text", "default": "M. Weber"}, "number": {"editor": "int", "default": 10, "min": 1, "max": 99}, "tag": {"editor": "text", "default": "AM"}, "position": {"editor": "text", "default": "Attacking midfielder"}, "captain": {"editor": "boolean", "default": false}, "you": {"editor": "boolean", "default": false}, "photo": {"editor": "text", "default": ""}, "$preview": {"width": 360, "height": 56}}'>
 // Kicksight SquadRow (decided 15 Dec 2026, option C sizes): one player in the squad List view (Slice 2).
-// M3 one-line ListItem: min 56 dp, 16 dp side padding, 40 dp Avatar leading (picture first, like the coach row),
-// 16 dp gap, name in bodyLarge; trailing = shirt number (brand typeface Black 900, 22, 28 dp slot) and PositionTag (36 dp).
-// No shirt icon (decided: plain number; the shirt stays special for My status). No dividers. Not tappable yet.
+// 19 Dec (joy rework M46/M47): shirt number, picture, name, PositionTag. Number = brand typeface Black 900 at 24, in a
+// column exactly two digits wide (2ch), right-aligned. Number -> picture gap = picture -> name gap = 12 dp, measured from
+// the "you" ring's outer edge: the 40 dp Avatar sits in a 50 dp slot (5 dp ring room each side) in every row, so the
+// pictures line up. M3 one-line ListItem: min 56 dp, 16 dp padding left = right. The coach row uses the same columns (CoachRow).
+// No shirt icon (decided: plain number; the big number belongs to the You card). No dividers. Not tappable yet.
 // photo (16 Dec, Slice 2): the profile picture, passed to Avatar; empty = initials.
 // you: Avatar ring (lime with ink edges), name bold + muted "· You". TalkBack reads one merged label (spoken).
 class Component extends DCLogic {
