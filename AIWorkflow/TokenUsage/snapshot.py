@@ -25,6 +25,12 @@ thread total, role "auto" and a task type guessed from its title. Under A1 a
 thread is one task, so agents no longer need task.py for cloud threads. If the
 thread is reopened later, its auto row is updated with the new totals.
 Coordinators are never booked: they are overhead, not tasks.
+
+Late booking: a thread's spend on a day when it had no task is booked as
+untracked, and threads.csv keeps it per day in "untracked_by_day"
+("2026-12-19:16.6200;..."). When the thread is auto-booked later, that spend is
+moved from untracked to task cost on each of those days in daily.csv, so the
+task's whole cost is counted as task spend.
 """
 from __future__ import annotations
 
@@ -53,7 +59,7 @@ def guess_type(title: str) -> str:
     return next((kind for word, kind in TYPE_KEYWORDS if word in low), "general")
 
 
-def auto_book(snap: dict, date: str) -> list[str]:
+def auto_book(snap: dict, date: str) -> dict[str, str]:
     """Add or refresh tasks.csv rows for finished threads that have no manual task row."""
     tasks = t.read_rows(t.TASKS_CSV)
     open_threads = {r["thread"] for r in t.read_rows(t.OPEN_TASKS_CSV)}
@@ -64,7 +70,7 @@ def auto_book(snap: dict, date: str) -> list[str]:
     used = [int(r["task_id"][len(prefix):]) for r in tasks
             if r["task_id"].startswith(prefix) and r["task_id"][len(prefix):].isdigit()]
     seq = max(used, default=0)
-    booked = []
+    booked = {}  # thread name -> task id
     for s in snap["sessions"]:
         if s.get("kind", "thread") != "thread" or not s.get("done") or s["name"] in open_threads:
             continue
@@ -87,10 +93,42 @@ def auto_book(snap: dict, date: str) -> list[str]:
                    "correction_rounds": ""}
             tasks.append(row)
         row.update(model=s.get("model", ""), effort=s.get("effort", ""), finished=date, **counters)
-        booked.append(row["task_id"])
+        booked[s["name"]] = row["task_id"]
     if booked:
         t.write_rows(t.TASKS_CSV, t.TASK_FIELDS, tasks)
     return booked
+
+
+def parse_ledger(text: str) -> dict[str, float]:
+    """Read "date:amount;date:amount" into a dict."""
+    out = {}
+    for part in filter(None, (text or "").split(";")):
+        day, _, amount = part.partition(":")
+        out[day] = out.get(day, 0.0) + t.num(amount)
+    return out
+
+
+def format_ledger(ledger: dict[str, float]) -> str:
+    return ";".join(f"{day}:{amount:.4f}" for day, amount in sorted(ledger.items()) if amount > 0.0001)
+
+
+def move_late_bookings(threads: dict, daily: list[dict], booked: dict[str, str]) -> float:
+    """Move a newly booked thread's earlier untracked spend into task cost, day by day."""
+    moved = 0.0
+    for name in booked:
+        row = threads.get(name)
+        if not row:
+            continue
+        for day, amount in parse_ledger(row.get("untracked_by_day", "")).items():
+            d = next((r for r in daily if r["date"] == day and r["source"] == "cloud"), None)
+            if d is None:
+                continue
+            task_cost = t.num(d.get("task_cost_usd")) + amount
+            d.update(task_cost_usd=f"{task_cost:.4f}",
+                     untracked_cost_usd=f"{t.num(d.get('cost_usd')) - task_cost:.4f}")
+            moved += amount
+        row["untracked_by_day"] = ""
+    return moved
 
 
 def main() -> None:
@@ -104,7 +142,7 @@ def main() -> None:
     taken_at = t.parse_time(snap["taken_at"])
     date = args.date or t.berlin_date(taken_at)
     threads = {r["name"]: r for r in t.read_rows(t.THREADS_CSV)}
-    booked = [] if args.baseline else auto_book(snap, date)
+    booked = {} if args.baseline else auto_book(snap, date)
     task_threads = t.task_threads_on(date, "cloud")
     spent = task_spent = 0.0
     active = 0
@@ -122,7 +160,12 @@ def main() -> None:
         cost = float(delta["cost_usd"])
         if cost > 0.0001 and not args.baseline:
             spent += cost
-            task_spent += cost if s["name"] in task_threads else 0.0
+            if s["name"] in task_threads:
+                task_spent += cost
+            elif row["kind"] == "thread":
+                ledger = parse_ledger(row.get("untracked_by_day", ""))
+                ledger[date] = ledger.get(date, 0.0) + cost
+                row["untracked_by_day"] = format_ledger(ledger)
             if row.get("last_active_date") != date:
                 active += 1
             row["last_active_date"] = date
@@ -143,9 +186,12 @@ def main() -> None:
     day.update(cost_usd=f"{cost:.4f}", task_cost_usd=f"{task_cost:.4f}",
                untracked_cost_usd=f"{cost - task_cost:.4f}",
                active_threads=str(int(t.num(day.get("active_threads"))) + active))
+    moved = move_late_bookings(threads, daily, booked)
+    t.write_rows(t.THREADS_CSV, t.THREAD_FIELDS, sorted(threads.values(), key=lambda r: r["first_seen"]))
     t.write_rows(t.DAILY_CSV, t.DAILY_FIELDS, sorted(daily, key=lambda r: (r["date"], r["source"])))
     print(f"{date} cloud: ${spent:.2f} across {active} newly active threads"
-          + (f"; auto-booked {', '.join(booked)}" if booked else ""))
+          + (f"; auto-booked {', '.join(booked.values())}" if booked else "")
+          + (f"; moved ${moved:.2f} of earlier days' spend to task cost" if moved else ""))
 
 
 if __name__ == "__main__":

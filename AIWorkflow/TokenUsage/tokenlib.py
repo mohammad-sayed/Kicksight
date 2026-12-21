@@ -25,7 +25,8 @@ OPEN_TASKS_CSV = DATA / "open-tasks.csv"  # local working state, git-ignored
 COUNTERS = ["input", "output", "cache_read", "cache_write", "cost_usd", "replies"]
 
 THREAD_FIELDS = ["name", "kind", "source", "model", "effort", "first_seen",
-                 "last_snapshot", "last_active_date", "context_tokens", *COUNTERS]
+                 "last_snapshot", "last_active_date", "context_tokens", *COUNTERS,
+                 "untracked_by_day"]
 DAILY_FIELDS = ["date", "source", "cost_usd", "task_cost_usd", "untracked_cost_usd",
                 "active_threads"]
 TASK_FIELDS = ["task_id", "task_type", "title", "thread", "role", "model", "effort",
