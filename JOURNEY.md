@@ -386,7 +386,7 @@ Update this table when a tool is first used. Android, Kotlin, Ktor, testing and 
 **Phase:** Setup
 
 - Split the work into one repository per part, so each one has a clean history of its own: this repository keeps the product story (idea, plan, branding, design), and each client and the backend get their own repository with a `Kicksight-` prefix.
-- Created [Kicksight-players-android](https://github.com/mohammad-sayed/kicksight-players-android) with its own `AGENTS.md`, `CLAUDE.md` and journey. The coaches get a web app; the placeholder client folders here will go once each code repository has real code.
+- Created [Kicksight-players-android](https://github.com/mohammad-sayed/kicksight-players-android) with its own `AGENTS.md`, `CLAUDE.md` and journey. Removed the placeholder client folders here; the README now links to each part's repository, or says it is to be added later. The coaches get a web app.
 - Removed the Apache-2.0 licence: the repositories are public to read, but all rights are reserved.
 
 **Tools:** Claude, Git and GitHub

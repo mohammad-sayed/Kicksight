@@ -29,18 +29,18 @@ This is a learning-first portfolio project. The goals, in order of priority:
 
 **Pure native clients.** Each client is built with its platform's own tools. There is no shared Kotlin Multiplatform module. Clients and backend will agree on a shared API contract instead.
 
-**Monorepo.** All parts live in this repository.
+**One repository per part.** This repository holds the product story: idea, plan, specs, branding and design. Each client and the backend live in their own repository with a `Kicksight-` prefix, so each has a clean history.
 
 ## Project parts
 
-Each part has its own README with its current status.
+Each part's README has its current status.
 
-| Part | Folder |
+| Part | Where |
 |---|---|
-| Android app | [`KicksightAndroid/`](KicksightAndroid/README.md) |
-| Backend | [`KicksightBackend/`](KicksightBackend/README.md) |
-| Web app | [`KicksightWeb/`](KicksightWeb/README.md) |
-| iOS app | [`KicksightiOS/`](KicksightiOS/README.md) |
+| Players' Android app | [Kicksight-players-android](https://github.com/mohammad-sayed/kicksight-players-android) |
+| Backend | To be added later |
+| Coaches' web app | To be added later |
+| iOS app | To be added later |
 | Design | [`Design/`](Design/README.md) |
 
 Spec Kit configuration and templates live in `.specify/`.
